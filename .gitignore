@@ -155,7 +155,9 @@ abi.ts
 
 # VSCode settings
 .vscode/
-# .planning/
 
 # AI
 .claude/
+
+# GSD planning artifacts
+.planning/
