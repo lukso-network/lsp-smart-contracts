@@ -52,6 +52,7 @@
     "clean": "rm -Rf dist/ cache/ node_modules/ .turbo/ types/ build/ artifacts/ abi.ts",
     "format": "prettier --write .",
     "lint": "eslint . --ext .ts,.js",
+    "build:docs": "hardhat docs",
     "lint:solidity": "solhint 'contracts/**/*.sol' && prettier --check 'contracts/**/*.sol'"
   },
   "dependencies": {
@@ -59,6 +60,7 @@
     "@lukso/lsp2-contracts": "~0.16.0"
   },
   "devDependencies": {
+    "@lukso/hardhat-natspec-docs": "*",
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
     "hardhat": "^3.1.2",
     "eslint-config-custom": "*"

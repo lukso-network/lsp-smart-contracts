@@ -54,6 +54,7 @@
     "build": "hardhat compile --show-stack-traces",
     "build:foundry": "FOUNDRY_PROFILE=lsp23 forge build",
     "build:types": "wagmi generate",
+    "build:docs": "hardhat docs",
     "build:package": "hardhat prepare-package",
     "build:js": "unbuild",
     "clean": "rm -Rf dist/ cache/ node_modules/ .turbo/ types/ build/ artifacts/ abi.ts",
@@ -77,6 +78,7 @@
     "@openzeppelin/contracts": "^4.9.3"
   },
   "devDependencies": {
+    "@lukso/hardhat-natspec-docs": "*",
     "@lukso/hardhat-packager-v3": "*",
     "@lukso/hardhat-verify-balance": "*",
     "@nomicfoundation/hardhat-ignition-ethers": "^3.0.0",

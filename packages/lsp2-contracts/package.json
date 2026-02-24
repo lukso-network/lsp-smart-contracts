@@ -54,6 +54,7 @@
     "format": "prettier --write .",
     "lint": "eslint . --ext .ts,.js",
     "lint:solidity": "solhint 'contracts/**/*.sol' && prettier --check 'contracts/**/*.sol'",
+    "build:docs": "hardhat docs",
     "test": "hardhat test --no-compile tests/*.test.ts",
     "test:foundry": "FOUNDRY_PROFILE=lsp2 forge test -vvvv",
     "test:coverage": "hardhat test --coverage tests/*.test.ts"
@@ -63,6 +64,7 @@
     "@openzeppelin/contracts": "^4.9.3"
   },
   "devDependencies": {
+    "@lukso/hardhat-natspec-docs": "*",
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
     "hardhat": "^3.1.2",
     "eslint-config-custom": "*"
