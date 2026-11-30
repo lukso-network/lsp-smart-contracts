@@ -25,8 +25,11 @@ Deployments use deterministic CREATE2, so each contract version resolves to the 
 | Contract                                 | Version | Address                                      |
 | ---------------------------------------- | ------- | -------------------------------------------- |
 | LSP23LinkedContractsFactory              | none    | `0x2300000A84D25dF63081feAa37ba6b62C4c89a30` |
+| LSP23LinkedContractsFactoryV2            | none    | `0x2302222D55e2087a5e092E57e1D35Ed24C4123E3` |
 | UniversalProfilePostDeploymentModule     | none    | `0x0000005aD606bcFEF9Ea6D0BbE5b79847054BcD7` |
 | UniversalProfileInitPostDeploymentModule | none    | `0x000000000066093407b6704B89793beFfD0D8F00` |
+
+`LSP23LinkedContractsFactoryV2` is not deployed on any chain yet. To deploy it, see the [LSP23 package README](../packages/lsp23-contracts/README.md#deploy-the-factory-on-a-new-chain).
 
 ### LSP7/8 Token Base contracts
 

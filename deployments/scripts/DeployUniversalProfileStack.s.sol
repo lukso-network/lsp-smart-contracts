@@ -11,6 +11,7 @@ import {NickFactoryArtifactDeployer} from "./NickFactoryArtifactDeployer.sol";
 ///
 /// Singletons:
 /// - LSP23LinkedContractsFactory
+/// - LSP23LinkedContractsFactoryV2
 /// - UniversalProfileInitPostDeploymentModule
 /// - UniversalProfilePostDeploymentModule
 /// - ERCTokenCallbacks
@@ -28,8 +29,9 @@ contract DeployUniversalProfileStack is NickFactoryArtifactDeployer {
     function run() public returns (address[] memory deployed) {
         string memory json = vm.readFile("deployments/contracts.json");
 
-        string[4] memory singletons = [
+        string[5] memory singletons = [
             ".LSP23LinkedContractsFactory",
+            ".LSP23LinkedContractsFactoryV2",
             ".UniversalProfileInitPostDeploymentModule",
             ".UniversalProfilePostDeploymentModule",
             ".ERCTokenCallbacks"

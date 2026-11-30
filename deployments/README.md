@@ -45,6 +45,7 @@ Below is the step-by-step procedure for deploying each contract on a new EVM cha
 
 ## Related documentation
 
+- [Deploy the LSP23 factory](../packages/lsp23-contracts/README.md#deploy-the-factory-on-a-new-chain) — copy-paste `cast` commands to deploy the V2 or V1 factory on its own.
 - [SETTINGS.md](./SETTINGS.md) — deployment salts, compiler settings, initialization details, and `contracts.json` schema.
 - [TUTORIAL.md](./TUTORIAL.md) — guide to learn how to deploy a Universal Profile via the LSP23 factory once the smart contract infrastructure is on-chain.
 
@@ -61,7 +62,7 @@ There are two categories of contracts:
 
 ### 🏭 LSP23 Factory & Post-Deployment Modules
 
-The `LSP23LinkedContractsFactory` is the central factory for deploying linked contract pairs. See the [LSP-23 spec](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-23-LinkedContractsFactory.md#lsp23linkedcontractsfactory-deployment) for the full deployment transaction data.
+The `LSP23LinkedContractsFactoryV2` is the central factory for deploying linked contract pairs. Use it for new profiles. The previous `LSP23LinkedContractsFactory` (V1) is only needed to re-create existing V1 profiles at the same addresses on another chain. See [V1 or V2?](../packages/lsp23-contracts/README.md#v1-or-v2) for the difference, and the [LSP23 package README](../packages/lsp23-contracts/README.md#deploy-the-factory-on-a-new-chain) for the full deployment transaction data.
 
 The `UniversalProfileInitPostDeploymentModule` is called by the LSP23 after deploying a UP + KeyManager proxy pair. Sets initial data keys via `delegatecall` on the UP, then transfers ownership to the KeyManager. See [deployment details](../packages/lsp23-contracts/contracts/modules/deployment-UP-init-module.md).
 
@@ -69,7 +70,8 @@ The `UniversalProfilePostDeploymentModule` is the same role as above, but for no
 
 | Contract                                 | Address                                      | Purpose                                                                  |
 | ---------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------ |
-| LSP23LinkedContractsFactory              | `0x2300000A84D25dF63081feAa37ba6b62C4c89a30` | Factory for deploying linked contract pairs (UP + KeyManager)            |
+| LSP23LinkedContractsFactory              | `0x2300000A84D25dF63081feAa37ba6b62C4c89a30` | Previous version, to re-create existing V1 profiles on other chains      |
+| LSP23LinkedContractsFactoryV2            | `0x2302222D55e2087a5e092E57e1D35Ed24C4123E3` | Factory for deploying linked contract pairs (UP + KeyManager)            |
 | UniversalProfileInitPostDeploymentModule | `0x000000000066093407b6704B89793beFfD0D8F00` | Sets initial data keys and transfers ownership after UP proxy deployment |
 | UniversalProfilePostDeploymentModule     | `0x0000005aD606bcFEF9Ea6D0BbE5b79847054BcD7` | Same as above but for non-proxy UP deployments                           |
 
@@ -165,7 +167,7 @@ to be identical):
 cast code 0x4e59b44847b379578588920cA78FbF26c0B4956C --rpc-url "$RPC_URL"
 ```
 
-If it returns `0x`, deploy it first by funding `0x3fab184622dc19b6109349b94811493bf2a45362` with ~`0.0247 ETH` (or the native token) and broadcast the [pre-signed transaction](https://github.com/Arachnid/deterministic-deployment-proxy?tab=readme-ov-file#deployment-transaction). Some networks include the Nick Factory at genesis.
+If it returns `0x`, deploy it first by funding `0x3fab184622dc19b6109349b94811493bf2a45362` with `0.01 ETH` (or the native token) and broadcast the [pre-signed transaction](https://github.com/Arachnid/deterministic-deployment-proxy?tab=readme-ov-file#deployment-transaction). Some networks include the Nick Factory at genesis.
 
 ### Setup environment
 
@@ -200,7 +202,7 @@ source deployments/.env
 
 There are 3 different utility scripts that can be used to deploy the Universal Profile smart contract infrastructure on a new target EVM chain.
 
-- `DeployUniversalProfileStack.s.sol`: deploy the `LSP23LinkedContractsFactory`, `UniversalProfileInitPostDeploymentModule`, `UniversalProfilePostDeploymentModule`, `ERCTokenCallbacks` and the v0.14.0 of the Universal Profile base implementation contracts (`UniversalProfileInit`, `LSP6KeyManagerInit`, and `LSP1UniversalReceiverDelegateUP`).
+- `DeployUniversalProfileStack.s.sol`: deploy the `LSP23LinkedContractsFactory`, `LSP23LinkedContractsFactoryV2`, `UniversalProfileInitPostDeploymentModule`, `UniversalProfilePostDeploymentModule`, `ERCTokenCallbacks` and the v0.14.0 of the Universal Profile base implementation contracts (`UniversalProfileInit`, `LSP6KeyManagerInit`, and `LSP1UniversalReceiverDelegateUP`).
 - `DeployTokenImplementationContracts.s.sol`: deploy `LSP7MintableInit` + `LSP8MintableInit` (v0.19.0), and `LSP7CustomizableTokenInit` + `LSP8CustomizableTokenInit` (v0.18.1).
 - `DeployFromArtifact.s.sol`: use this script to deploy a single contract individually. See section **Deploy Individual artifacts** below.
 
@@ -231,6 +233,7 @@ bash deployments/write-deployment-records.sh --chain-id <chainId> --rpc-url "$RP
 This script deploys the following contracts:
 
 - `LSP23LinkedContractsFactory`
+- `LSP23LinkedContractsFactoryV2`
 - `UniversalProfileInitPostDeploymentModule`
 - `UniversalProfilePostDeploymentModule`
 - `UniversalProfileInit` (v0.14.0)
@@ -238,7 +241,7 @@ This script deploys the following contracts:
 - `LSP1UniversalReceiverDelegateUP` (v0.14.0)
 - `ERCTokenCallbacks`
 
-Once deployed, all 7 contracts can be verified in one run with the `--all-up-contracts` flag of the verification script (see [step 5](#5---verify-the-contract-on-block-explorer-with-the-standard-json-input) for details):
+Once deployed, all 8 contracts can be verified in one run with the `--all-up-contracts` flag of the verification script (see [step 5](#5---verify-the-contract-on-block-explorer-with-the-standard-json-input) for details):
 
 ```bash
 bash deployments/verify-contract.sh --all-up-contracts --chain "<chain name>"
@@ -304,6 +307,7 @@ CONTRACT_TO_DEPLOY=LSP6KeyManagerInit-v0.12.1
 
 # Flat singleton (no version suffix)
 CONTRACT_TO_DEPLOY=LSP23LinkedContractsFactory
+CONTRACT_TO_DEPLOY=LSP23LinkedContractsFactoryV2
 CONTRACT_TO_DEPLOY=UniversalProfileInitPostDeploymentModule
 ```
 
@@ -420,8 +424,8 @@ group of contracts in one run (addresses are resolved automatically from
 `contracts.json`, since CREATE2 deployments land at the same address on every
 chain):
 
-- `--all-up-contracts` — the 7 contracts of the Universal Profile stack deployed
-  by `DeployUniversalProfileStack.s.sol` (`LSP23LinkedContractsFactory`,
+- `--all-up-contracts` — the 8 contracts of the Universal Profile stack deployed
+  by `DeployUniversalProfileStack.s.sol` (`LSP23LinkedContractsFactory`, `LSP23LinkedContractsFactoryV2`,
   `UniversalProfileInitPostDeploymentModule`, `UniversalProfilePostDeploymentModule`,
   `ERCTokenCallbacks`, and the v0.14.0 `UniversalProfileInit`, `LSP6KeyManagerInit`,
   `LSP1UniversalReceiverDelegateUP`).
@@ -438,7 +442,7 @@ explorer or Sourcify are reported as successful, so batch runs can be safely
 re-run (e.g. after a partial failure).
 
 ```bash
-# Verify the whole Universal Profile stack (7 contracts) on LUKSO Mainnet
+# Verify the whole Universal Profile stack (8 contracts) on LUKSO Mainnet
 bash deployments/verify-contract.sh \
   --all-up-contracts \
   --chain "LUKSO Mainnet"
@@ -561,6 +565,7 @@ cast send 0x4e59b44847b379578588920cA78FbF26c0B4956C \
 ```bash
 # Should return non-empty bytecode
 cast code 0x2300000A84D25dF63081feAa37ba6b62C4c89a30 --rpc-url $RPC_URL
+cast code 0x2302222D55e2087a5e092E57e1D35Ed24C4123E3 --rpc-url $RPC_URL
 cast code 0x000000000066093407b6704B89793beFfD0D8F00 --rpc-url $RPC_URL
 cast code 0x0000005aD606bcFEF9Ea6D0BbE5b79847054BcD7 --rpc-url $RPC_URL
 ```
@@ -569,7 +574,7 @@ cast code 0x0000005aD606bcFEF9Ea6D0BbE5b79847054BcD7 --rpc-url $RPC_URL
 
 After deployment, verify the on-chain bytecode matches `./contracts.json`.
 
-For the LSP23 factory and the post-deployment module.
+For the LSP23 factories and the post-deployment modules, run the command below from the `deployments/` folder. Replace `LSP23LinkedContractsFactory` with the name of the contract to check, for example `LSP23LinkedContractsFactoryV2`.
 
 ```bash
 ON_CHAIN=$(cast code $CONTRACT_ADDRESS --rpc-url $RPC_URL)
@@ -594,7 +599,7 @@ On some target chains, the Nick Factory might not be deployed. The `deploy-nick-
 ```bash
 # 1. enter the private key of the address that will broadcast the transaction
 # in the `.env` file
-DEPOYER_PK=0x...
+DEPLOYER_PK=0x...
 
 # 2. export the `.env` variables in your shell
 source deployments/.env

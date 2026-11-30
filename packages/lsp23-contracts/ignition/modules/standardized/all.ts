@@ -1,5 +1,6 @@
 import { buildModule } from '@nomicfoundation/hardhat-ignition/modules';
 import LSP23LinkedContractsFactoryModule from './LSP23LinkedContractsFactory.js';
+import LSP23LinkedContractsFactoryV2Module from './LSP23LinkedContractsFactoryV2.js';
 import UniversalProfileInitPostDeploymentModuleModule from './UniversalProfileInitPostDeploymentModule.js';
 import UniversalProfilePostDeploymentModuleModule from './UniversalProfilePostDeploymentModule.js';
 
@@ -11,20 +12,19 @@ import UniversalProfilePostDeploymentModuleModule from './UniversalProfilePostDe
  *
  * ## Included Contracts
  * - LSP23LinkedContractsFactory
+ * - LSP23LinkedContractsFactoryV2
  * - UniversalProfileInitPostDeploymentModule
  * - UniversalProfilePostDeploymentModule
  *
  * @example
  * ```bash
  * # Deploy all LSP23 contracts
- * npx hardhat ignition deploy ignition/modules/all.ts
- *
- * # Deploy all with CREATE2
- * npx hardhat ignition deploy ignition/modules/all.ts --strategy create2
+ * npx hardhat ignition deploy ignition/modules/standardized/all.ts
  * ```
  */
 const LSP23AllModule = buildModule('LSP23All', (m) => {
   const { lsp23Factory } = m.useModule(LSP23LinkedContractsFactoryModule);
+  const { lsp23FactoryV2 } = m.useModule(LSP23LinkedContractsFactoryV2Module);
   const { upInitPostDeploymentModule } = m.useModule(
     UniversalProfileInitPostDeploymentModuleModule,
   );
@@ -32,6 +32,7 @@ const LSP23AllModule = buildModule('LSP23All', (m) => {
 
   return {
     lsp23Factory,
+    lsp23FactoryV2,
     upInitPostDeploymentModule,
     upPostDeploymentModule,
   };

@@ -5,6 +5,7 @@
 | Contract                                                    | Salt                                                                 |
 | ----------------------------------------------------------- | -------------------------------------------------------------------- |
 | `LSP23LinkedContractsFactory`                               | `0x12a6712f113536d8b01d99f72ce168c7e1090124db54cd16f03c20000022178c` |
+| `LSP23LinkedContractsFactoryV2`                             | `0x00000000000000000000000000000000000000000000000000000000038e431c` |
 | `UniversalProfileInitPostDeploymentModule`                  | `0x12a6712f113536d8b01d99f72ce168c7e10901240d73e80eeb821d01aa4c2b1a` |
 | `UniversalProfilePostDeploymentModule`                      | `0x42ff55d7957589c62da54a4368b10a2bc549f2038bbb6880ec6b3e0ecae2ba58` |
 | `UniversalProfileInit` (both v0.12.1 and 0.14.0)            | `0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed` |
@@ -23,6 +24,7 @@ Below are the full compiler version string and the compiler settings used for th
 | Contract                                             | solc                    | EVM version                                                 | Optimization Runs              |
 | ---------------------------------------------------- | ----------------------- | ----------------------------------------------------------- | ------------------------------ |
 | `LSP23LinkedContractsFactory`                        | v0.8.17+commit.8df45f5f | London                                                      | optimizer = ON; runs=1,000     |
+| `LSP23LinkedContractsFactoryV2`                      | v0.8.17+commit.8df45f5f | London                                                      | optimizer = ON; runs=1,000     |
 | `UniversalProfileInitPostDeploymentModule`           | v0.8.17+commit.8df45f5f | Marked as "Default" on explorers, <br/> but normally London | optimizer = ON; runs=9,999,999 |
 | `UniversalProfilePostDeploymentModule`               | v0.8.17+commit.8df45f5f | Marked as "Default" on explorers, <br/> but normally London | optimizer = ON; runs=9,999,999 |
 | `UniversalProfileInit` (v0.12.1)                     | v0.8.17+commit.8df45f5f | Marked as "Default" on explorers, <br/> but normally London | optimizer = ON; runs=1,000     |
@@ -40,6 +42,12 @@ Below are the full compiler version string and the compiler settings used for th
 | `LSP8MintableInit` (v0.19.0 with `burn()`)           | v0.8.28+commit.7893614a | Prague                                                      | optimizer = ON; runs=20,000    |
 | `LSP8CustomizableTokenInit` (v0.18.1)                | v0.8.28+commit.7893614a | Prague                                                      | optimizer = ON; runs=20,000    |
 | `ERCTokenCallbacks` (v0.17.4)                        | v0.8.28+commit.7893614a | Prague                                                      | optimizer = ON; runs=20,000    |
+
+## Note on the `LSP23LinkedContractsFactoryV2` bytecode
+
+The creation and runtime bytecode of `LSP23LinkedContractsFactoryV2` in [`contracts.json`](./contracts.json) are compiled from [`Standard-JSON-input-LSP23LinkedContractsFactoryV2.json`](./std-json-inputs/Standard-JSON-input-LSP23LinkedContractsFactoryV2.json). The Keccak-256 hash of the creation bytecode is `0xfd5d841231d4014102874b4cd762dac27c1705e91fa2fc4c2c020bfaa6b4c250`. With the salt above, the Nick Factory deploys it at `0x2302222D55e2087a5e092E57e1D35Ed24C4123E3`.
+
+A Hardhat build of `@lukso/lsp23-contracts` gives the same executable code but a different metadata hash, because the metadata includes the build's source paths and remappings. That bytecode would deploy at a different address. Do not regenerate this entry from Hardhat artifacts.
 
 ## Note on bytecode generated with Foundry (not Hardhat)
 

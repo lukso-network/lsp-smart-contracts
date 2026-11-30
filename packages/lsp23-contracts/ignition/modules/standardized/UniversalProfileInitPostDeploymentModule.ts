@@ -38,7 +38,7 @@ const UP_INIT_POST_DEPLOYMENT_BYTECODE =
  *
  * ## Prerequisites
  * - Nick's Factory must be deployed on the target network
- * - LSP23LinkedContractsFactory should be deployed first
+ * - LSP23LinkedContractsFactoryV2 (or V1) should be deployed first
  *
  * @see https://github.com/lukso-network/lsp-smart-contracts/blob/main/packages/lsp23-contracts/contracts/modules/deployment-UP-init-module.md
  *

@@ -19,4 +19,4 @@ This folder contains modules related to the deployment of LSP23 Linked Contracts
 Before deploying any of these modules, make sure that the following contracts are already deployed on the same network:
 
 - [Nick's Factory contract](https://github.com/Arachnid/deterministic-deployment-proxy/tree/master)
-- [LSP23 Linked Contracts Factory](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-23-LinkedContractsFactory.md#lsp23linkedcontractsfactory-deployment)
+- [LSP23 Linked Contracts Factory](../../../../lsp23-contracts/README.md#deploy-the-factory-on-a-new-chain) (V2 for new profiles)
