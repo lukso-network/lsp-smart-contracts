@@ -11,7 +11,10 @@ import {
   UniversalProfile__factory,
 } from '../../universalprofile-contracts/types/ethers-contracts/index.js';
 
-import type { ILSP23LinkedContractsFactory } from '../types/ethers-contracts/index.js';
+import {
+  type ILSP23LinkedContractsFactory,
+  KeyManagerInitWithExtraParams__factory,
+} from '../types/ethers-contracts/index.js';
 
 import { LSP1DataKeys } from '@lukso/lsp1-contracts/constants';
 import { LSP3DataKeys } from '@lukso/lsp3-contracts';
@@ -713,9 +716,8 @@ function shouldDeployLinkedContracts(version: FactoryVersion) {
     it('should deploy proxies with correct initialization calldata (with secondary contract contains extraParams)', async function () {
       const { LSP23LinkedContractsFactory, upInitPostDeploymentModule, universalProfileInit } =
         await deployImplementationContracts(ethers, version);
-      const KeyManagerWithExtraParamsFactory = await ethers.getContractFactory(
-        'KeyManagerInitWithExtraParams',
-      );
+      const [deployer] = await ethers.getSigners();
+      const KeyManagerWithExtraParamsFactory = new KeyManagerInitWithExtraParams__factory(deployer);
       const keyManagerWithExtraParamsFactory = await KeyManagerWithExtraParamsFactory.deploy();
       await keyManagerWithExtraParamsFactory.waitForDeployment();
       const salt = ethers.hexlify(ethers.randomBytes(32));

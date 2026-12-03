@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect } from 'chai';
 import { AbiCoder, getCreate2Address, keccak256 } from 'ethers';
-import { artifacts, network } from 'hardhat';
+import { network } from 'hardhat';
 import LSP23AllStandardizedModule from '../ignition/modules/standardized/all.js';
+import { LSP23LinkedContractsFactoryV2__factory } from '../types/ethers-contracts/index.js';
 
 const NICK_FACTORY_ADDRESS = '0x4e59b44847b379578588920cA78FbF26c0B4956C';
 const NICK_FACTORY_RUNTIME =
@@ -60,11 +61,15 @@ describe('LSP23 standardized deployment', function () {
 
   it('builds the same V2 executable code in this package as the frozen bytecode', async function () {
     // Only the metadata differs: it hashes the source paths and the compiler settings.
-    const compiled = await artifacts.readArtifact('LSP23LinkedContractsFactoryV2');
-    expect(stripSolcMetadata(compiled.bytecode)).to.equal(
+    // Use the generated typechain factory: CI runs `build:package` before the tests,
+    // which leaves only the packaged artifacts on disk.
+    expect(stripSolcMetadata(LSP23LinkedContractsFactoryV2__factory.bytecode)).to.equal(
       stripSolcMetadata(frozenV2.creationBytecode),
     );
-    expect(stripSolcMetadata(compiled.deployedBytecode)).to.equal(
+    const { ethers } = await network.connect();
+    const [deployer] = await ethers.getSigners();
+    const compiled = await new LSP23LinkedContractsFactoryV2__factory(deployer).deploy();
+    expect(stripSolcMetadata(await ethers.provider.getCode(await compiled.getAddress()))).to.equal(
       stripSolcMetadata(frozenV2.bytecode),
     );
   });
@@ -149,7 +154,7 @@ describe('LSP23 standardized deployment', function () {
     // The frozen V2 runtime code predicts the same addresses.
     const { ethers, networkHelpers } = await network.connect();
     await networkHelpers.setCode(V2_ADDRESS, frozenV2.bytecode);
-    const factory = await ethers.getContractAt('LSP23LinkedContractsFactoryV2', V2_ADDRESS);
+    const factory = LSP23LinkedContractsFactoryV2__factory.connect(V2_ADDRESS, ethers.provider);
     expect(
       await factory.computeERC1167Addresses(
         primary,
