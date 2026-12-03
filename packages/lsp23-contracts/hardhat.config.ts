@@ -16,6 +16,7 @@ const config: HardhatUserConfig = {
     contracts: [
       'ILSP23LinkedContractsFactory',
       'LSP23LinkedContractsFactory',
+      'LSP23LinkedContractsFactoryV2',
       'IPostDeploymentModule',
       'UniversalProfilePostDeploymentModule',
       'UniversalProfileInitPostDeploymentModule',

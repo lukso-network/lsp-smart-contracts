@@ -11,12 +11,16 @@ import {
   UniversalProfile__factory,
 } from '../../universalprofile-contracts/types/ethers-contracts/index.js';
 
-import type { ILSP23LinkedContractsFactory } from '../types/ethers-contracts/index.js';
+import {
+  type ILSP23LinkedContractsFactory,
+  KeyManagerInitWithExtraParams__factory,
+} from '../types/ethers-contracts/index.js';
 
 import { LSP1DataKeys } from '@lukso/lsp1-contracts/constants';
 import { LSP3DataKeys } from '@lukso/lsp3-contracts';
 import { LSP6DataKeys } from '@lukso/lsp6-contracts/constants';
 import {
+  type FactoryVersion,
   calculateProxiesAddresses,
   create16BytesUint,
   createDataKey,
@@ -24,10 +28,14 @@ import {
 } from './helpers.js';
 import { AbiCoder, EventLog, hexlify, randomBytes } from 'ethers';
 
-describe('UniversalProfileDeployer', function () {
+for (const version of ['V1', 'V2'] as const) {
+  describe(`UniversalProfileDeployer (${version})`, () => shouldDeployLinkedContracts(version));
+}
+
+function shouldDeployLinkedContracts(version: FactoryVersion) {
   let ethers: HardhatEthers;
 
-  before(async () => {
+  beforeEach(async () => {
     ({ ethers } = await network.connect());
   });
 
@@ -39,7 +47,7 @@ describe('UniversalProfileDeployer', function () {
       const universalProfileBytecode = UniversalProfile__factory.bytecode;
 
       const { upPostDeploymentModule, LSP23LinkedContractsFactory } =
-        await deployImplementationContracts();
+        await deployImplementationContracts(ethers, version);
       // universalProfileCreationCode = universalProfileBytecode + abi encoded address of upInitPostDeploymentModule
       const universalProfileCreationCode =
         universalProfileBytecode +
@@ -152,7 +160,7 @@ describe('UniversalProfileDeployer', function () {
       const universalProfileBytecode = UniversalProfile__factory.bytecode;
 
       const { upPostDeploymentModule, LSP23LinkedContractsFactory } =
-        await deployImplementationContracts();
+        await deployImplementationContracts(ethers, version);
       // universalProfileCreationCode = universalProfileBytecode + abi encoded address of upInitPostDeploymentModule
       const universalProfileCreationCode =
         universalProfileBytecode +
@@ -240,7 +248,7 @@ describe('UniversalProfileDeployer', function () {
       const universalProfileBytecode = UniversalProfile__factory.bytecode;
 
       const { upPostDeploymentModule, LSP23LinkedContractsFactory } =
-        await deployImplementationContracts();
+        await deployImplementationContracts(ethers, version);
       // universalProfileCreationCode = universalProfileBytecode + abi encoded address of upInitPostDeploymentModule
       const universalProfileCreationCode =
         universalProfileBytecode +
@@ -319,7 +327,7 @@ describe('UniversalProfileDeployer', function () {
       const universalProfileBytecode = UniversalProfile__factory.bytecode;
 
       const { upPostDeploymentModule, LSP23LinkedContractsFactory } =
-        await deployImplementationContracts();
+        await deployImplementationContracts(ethers, version);
       // universalProfileCreationCode = universalProfileBytecode + abi encoded address of upInitPostDeploymentModule
       const universalProfileCreationCode =
         universalProfileBytecode +
@@ -445,7 +453,7 @@ describe('UniversalProfileDeployer', function () {
         upInitPostDeploymentModule,
         UniversalProfileInitFactory,
         KeyManagerInitFactory,
-      } = await deployImplementationContracts();
+      } = await deployImplementationContracts(ethers, version);
       const salt = ethers.randomBytes(32);
       const primaryContractDeploymentInit: ILSP23LinkedContractsFactory.PrimaryContractDeploymentInitStruct =
         {
@@ -503,54 +511,43 @@ describe('UniversalProfileDeployer', function () {
           allPermissionsSigner.address,
         ],
       ]);
-      // get the address of the UP and the KeyManager contracts
-      const [upAddress, keyManagerAddress] =
-        await LSP23LinkedContractsFactory.deployERC1167Proxies.staticCall(
-          primaryContractDeploymentInit,
-          secondaryContractDeploymentInit,
-          await upInitPostDeploymentModule.getAddress(),
-          encodedBytes,
-        );
-      await LSP23LinkedContractsFactory.deployERC1167Proxies(
+      const args = [
         primaryContractDeploymentInit,
         secondaryContractDeploymentInit,
         await upInitPostDeploymentModule.getAddress(),
         encodedBytes,
-      );
-      const upProxy = UniversalProfileInitFactory.attach(upAddress) as UniversalProfile;
-      const keyManagerProxy = KeyManagerInitFactory.attach(
-        keyManagerAddress,
-      ) as unknown as LSP6KeyManager;
-      const upProxyOwner = await upProxy.owner();
-      const keyManagerProxyOwner = await keyManagerProxy['target()'].staticCall();
-      const [expectedUpProxyAddress, expectedKeyManagerProxyAddress] =
-        await LSP23LinkedContractsFactory.computeERC1167Addresses(
-          primaryContractDeploymentInit,
-          secondaryContractDeploymentInit,
-          await upInitPostDeploymentModule.getAddress(),
-          encodedBytes,
-        );
+      ] as const;
+      const [upAddress, keyManagerAddress] =
+        await LSP23LinkedContractsFactory.computeERC1167Addresses(...args);
       const [calculatedUpProxyAddress, calculatedKMProxyAddress] = await calculateProxiesAddresses(
         primaryContractDeploymentInit.salt,
-        primaryContractDeploymentInit.implementationContract,
-        secondaryContractDeploymentInit.implementationContract,
+        await universalProfileInit.getAddress(),
+        await keyManagerInit.getAddress(),
         secondaryContractDeploymentInit.initializationCalldata,
         secondaryContractDeploymentInit.addPrimaryContractAddress,
         secondaryContractDeploymentInit.extraInitializationParams,
         await upInitPostDeploymentModule.getAddress(),
         encodedBytes,
         await LSP23LinkedContractsFactory.getAddress(),
+        version === 'V2' ? primaryContractDeploymentInit.initializationCalldata : undefined,
       );
-      expect(upAddress).to.equal(expectedUpProxyAddress);
-      expect(upAddress).to.equal(expectedUpProxyAddress);
       expect(upAddress).to.equal(calculatedUpProxyAddress);
-      expect(keyManagerAddress).to.equal(expectedKeyManagerProxyAddress);
-      expect(keyManagerAddress).to.equal(expectedKeyManagerProxyAddress);
       expect(keyManagerAddress).to.equal(calculatedKMProxyAddress);
-      expect(upProxyOwner).to.equal(await keyManagerProxy.getAddress());
-      expect(upProxyOwner).to.equal(await keyManagerProxy.getAddress());
-      expect(keyManagerProxyOwner).to.equal(await upProxy.getAddress());
-      expect(keyManagerProxyOwner).to.equal(await upProxy.getAddress());
+      await (await LSP23LinkedContractsFactory.deployERC1167Proxies(...args)).wait();
+
+      const upProxy = UniversalProfileInitFactory.attach(upAddress) as UniversalProfile;
+      const keyManagerProxy = KeyManagerInitFactory.attach(
+        keyManagerAddress,
+      ) as unknown as LSP6KeyManager;
+      expect(await upProxy.owner()).to.equal(keyManagerAddress);
+      expect(await keyManagerProxy.getFunction('target')()).to.equal(upAddress);
+      expect(
+        await upProxy.getDataBatch([
+          universalReceiverPermissionsKey,
+          recoveryAddressPermissionsKey,
+          allPermissionsSignerPermissionsKey,
+        ]),
+      ).to.deep.equal(Array(3).fill(allPermissionsSignerPermissionsValue));
     });
 
     it('should revert if the sent value is not equal to the sum of primary and secondary funding amounts', async function () {
@@ -561,7 +558,7 @@ describe('UniversalProfileDeployer', function () {
         upInitPostDeploymentModule,
         universalProfileInit,
         keyManagerInit,
-      } = await deployImplementationContracts();
+      } = await deployImplementationContracts(ethers, version);
       const salt = ethers.randomBytes(32);
       const primaryContractDeploymentInit: ILSP23LinkedContractsFactory.PrimaryContractDeploymentInitStruct =
         {
@@ -612,13 +609,13 @@ describe('UniversalProfileDeployer', function () {
       ).to.be.revertedWithCustomError(LSP23LinkedContractsFactory, 'InvalidValueSum');
     });
 
-    it.skip('should successfully deploy primary and secondary proxies with the correct values', async function () {
+    it('should successfully deploy primary and secondary proxies with the correct values', async function () {
       const {
         LSP23LinkedContractsFactory,
         upInitPostDeploymentModule,
         universalProfileInit,
         keyManagerInit,
-      } = await deployImplementationContracts();
+      } = await deployImplementationContracts(ethers, version);
       const salt = ethers.randomBytes(32);
       const primaryFundingAmount = ethers.parseEther('1');
       const secondaryFundingAmount = ethers.parseEther('0'); // key manager does not accept funds
@@ -673,7 +670,7 @@ describe('UniversalProfileDeployer', function () {
         upInitPostDeploymentModule,
         universalProfileInit,
         keyManagerInit,
-      } = await deployImplementationContracts();
+      } = await deployImplementationContracts(ethers, version);
       const salt = ethers.randomBytes(32);
       const primaryFundingAmount = ethers.parseEther('1');
       const secondaryFundingAmount = ethers.parseEther('0');
@@ -716,12 +713,11 @@ describe('UniversalProfileDeployer', function () {
       expect(secondaryAddress).to.not.equal(ethers.ZeroAddress);
     });
 
-    it.skip('should deploy proxies with correct initialization calldata (with secondary contract contains extraParams)', async function () {
+    it('should deploy proxies with correct initialization calldata (with secondary contract contains extraParams)', async function () {
       const { LSP23LinkedContractsFactory, upInitPostDeploymentModule, universalProfileInit } =
-        await deployImplementationContracts();
-      const KeyManagerWithExtraParamsFactory = await ethers.getContractFactory(
-        'KeyManagerInitWithExtraParams',
-      );
+        await deployImplementationContracts(ethers, version);
+      const [deployer] = await ethers.getSigners();
+      const KeyManagerWithExtraParamsFactory = new KeyManagerInitWithExtraParams__factory(deployer);
       const keyManagerWithExtraParamsFactory = await KeyManagerWithExtraParamsFactory.deploy();
       await keyManagerWithExtraParamsFactory.waitForDeployment();
       const salt = ethers.hexlify(ethers.randomBytes(32));
@@ -735,12 +731,12 @@ describe('UniversalProfileDeployer', function () {
           await upInitPostDeploymentModule.getAddress(),
         ]),
       };
-      const firstAddress = ethers.hexlify(ethers.randomBytes(20));
+      const firstAddress = ethers.getAddress(ethers.hexlify(ethers.randomBytes(20)));
       const firstParam = ethers.AbiCoder.defaultAbiCoder().encode(['address'], [firstAddress]);
       const initializeWithExtraParamsSelector = '0x00dc68f1';
       const initializationDataWithSelector =
         initializeWithExtraParamsSelector + firstParam.slice(2);
-      const lastAddress = ethers.hexlify(ethers.randomBytes(20));
+      const lastAddress = ethers.getAddress(ethers.hexlify(ethers.randomBytes(20)));
       const lastParam = ethers.AbiCoder.defaultAbiCoder().encode(['address'], [lastAddress]);
       const secondaryContractDeploymentInit = {
         fundingAmount: secondaryFundingAmount,
@@ -767,7 +763,7 @@ describe('UniversalProfileDeployer', function () {
         secondaryContractDeploymentInit,
         await upInitPostDeploymentModule.getAddress(),
         encodedBytes,
-        { value: primaryFundingAmount + secondaryFundingAmount, gasLimit: 30_000_000 },
+        { value: primaryFundingAmount + secondaryFundingAmount },
       );
       const keyManagerWithExtraParams = KeyManagerWithExtraParamsFactory.attach(secondaryAddress);
       expect(await keyManagerWithExtraParams.firstParam()).to.deep.equal(firstAddress);
@@ -782,7 +778,7 @@ describe('UniversalProfileDeployer', function () {
         upInitPostDeploymentModule,
         universalProfileInit,
         keyManagerInit,
-      } = await deployImplementationContracts();
+      } = await deployImplementationContracts(ethers, version);
       const salt = ethers.randomBytes(32);
       const primaryFundingAmount = ethers.parseEther('1');
       const secondaryFundingAmount = ethers.parseEther('0');
@@ -844,7 +840,7 @@ describe('UniversalProfileDeployer', function () {
         upInitPostDeploymentModule,
         universalProfileInit,
         keyManagerInit,
-      } = await deployImplementationContracts();
+      } = await deployImplementationContracts(ethers, version);
       const salt = ethers.randomBytes(32);
       const primaryFundingAmount = ethers.parseEther('1');
       const secondaryFundingAmount = 0;
@@ -886,4 +882,4 @@ describe('UniversalProfileDeployer', function () {
       ).to.be.revertedWith('ERC1167: create2 failed');
     });
   });
-});
+}

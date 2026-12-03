@@ -1,8 +1,9 @@
-import { network } from 'hardhat';
+import type { HardhatEthers } from '@nomicfoundation/hardhat-ethers/types';
 import { BytesLike, keccak256, AbiCoder, toBeHex, zeroPadValue, getCreate2Address } from 'ethers';
 
 import {
   LSP23LinkedContractsFactory__factory,
+  LSP23LinkedContractsFactoryV2__factory,
   UniversalProfileInitPostDeploymentModule__factory,
   UniversalProfilePostDeploymentModule__factory,
 } from '../types/ethers-contracts/index.js';
@@ -20,12 +21,23 @@ export async function calculateProxiesAddresses(
   upPostDeploymentModuleAddress: string,
   postDeploymentCalldata: BytesLike,
   linkedContractsFactoryAddress: string,
+  primaryInitializationCalldata?: BytesLike,
 ): Promise<[string, string]> {
   const generatedSalt = keccak256(
     AbiCoder.defaultAbiCoder().encode(
-      ['bytes32', 'address', 'bytes', 'bool', 'bytes', 'address', 'bytes'],
+      [
+        'bytes32',
+        ...(primaryInitializationCalldata === undefined ? [] : ['bytes']),
+        'address',
+        'bytes',
+        'bool',
+        'bytes',
+        'address',
+        'bytes',
+      ],
       [
         salt,
+        ...(primaryInitializationCalldata === undefined ? [] : [primaryInitializationCalldata]),
         secondaryImplementationContractAddress,
         secondaryContractInitializationCalldata,
         secondaryContractAddControlledContractAddress,
@@ -67,9 +79,12 @@ export const create16BytesUint = (value: number) => {
   return zeroPadValue(toBeHex(value), 16).slice(2);
 };
 
-export async function deployImplementationContracts() {
-  const { ethers } = await network.connect();
+export type FactoryVersion = 'V1' | 'V2';
 
+export async function deployImplementationContracts(
+  ethers: HardhatEthers,
+  version: FactoryVersion,
+) {
   const [deployer] = await ethers.getSigners();
 
   const KeyManagerInitFactory = new LSP6KeyManagerInit__factory(deployer);
@@ -78,8 +93,11 @@ export async function deployImplementationContracts() {
   const UniversalProfileInitFactory = new UniversalProfileInit__factory(deployer);
   const universalProfileInit = await UniversalProfileInitFactory.deploy();
 
-  const LinkedContractsFactoryFactory = new LSP23LinkedContractsFactory__factory(deployer);
-  const LSP23LinkedContractsFactory = await LinkedContractsFactoryFactory.deploy();
+  const Factory =
+    version === 'V2'
+      ? LSP23LinkedContractsFactoryV2__factory
+      : LSP23LinkedContractsFactory__factory;
+  const LSP23LinkedContractsFactory = await new Factory(deployer).deploy();
 
   const UPPostDeploymentManagerFactory = new UniversalProfilePostDeploymentModule__factory(
     deployer,

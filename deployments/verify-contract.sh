@@ -21,6 +21,7 @@ TESTNET=false
 
 readonly UP_STACK_CONTRACTS=(
     "LSP23LinkedContractsFactory"
+    "LSP23LinkedContractsFactoryV2"
     "UniversalProfileInitPostDeploymentModule"
     "UniversalProfilePostDeploymentModule"
     "ERCTokenCallbacks"
@@ -47,8 +48,8 @@ To submit to Sourcify only for the specified chain, use `--sourcify-only`.
 Options (required at least one of the following):
   --address                        Address of the deployed contract to verify the source code on-chain
 
-  --all-up-contracts               Verify all the 7 x contracts of the Universal Profile stack 
-                                   (LSP23LinkedContractsFactory, UniversalProfileInitPostDeploymentModule, UniversalProfilePostDeploymentModule, 
+  --all-up-contracts               Verify all the 8 x contracts of the Universal Profile stack 
+                                   (LSP23LinkedContractsFactory, LSP23LinkedContractsFactoryV2, UniversalProfileInitPostDeploymentModule, UniversalProfilePostDeploymentModule, 
                                    ERCTokenCallbacks, UniversalProfile (v0.14.0), LSP6KeyManager (v0.14.0), LSP1UniversalReceiverDelegate (v0.14.0))
                                    
   --all-token-contracts            Verify all the 4 x contracts of the LSP7/8 token stack (LSP7/8 Mintable + LSP7/8 Customizable Token)
