@@ -17,7 +17,7 @@ Use V2 for all new profiles. Use V1 only to re-create an existing V1 profile at 
 | V2      | `LSP23LinkedContractsFactoryV2` | `0x2302222D55e2087a5e092E57e1D35Ed24C4123E3` |
 | V1      | `LSP23LinkedContractsFactory`   | `0x2300000A84D25dF63081feAa37ba6b62C4c89a30` |
 
-Each factory has the same address on every chain where it is deployed. V2 is deployed on [LUKSO mainnet](https://explorer.execution.mainnet.lukso.network/address/0x2302222D55e2087a5e092E57e1D35Ed24C4123E3) and [LUKSO testnet](https://explorer.execution.testnet.lukso.network/address/0x2302222D55e2087a5e092E57e1D35Ed24C4123E3). To deploy it on another chain, follow the steps in [Deploy the factory on a new chain](#deploy-the-factory-on-a-new-chain).
+Each factory has the same address on every chain where it is deployed. V2 is deployed on LUKSO and most other chains where the Universal Profile contracts exist. See [`deployments/DEPLOYED_CHAINS.md`](https://github.com/lukso-network/lsp-smart-contracts/blob/main/deployments/DEPLOYED_CHAINS.md) for the full list. To deploy it on another chain, follow the steps in [Deploy the factory on a new chain](#deploy-the-factory-on-a-new-chain).
 
 The factory deploys two linked ERC1167 proxies, for example a Universal Profile (the primary contract) and its Key Manager (the secondary contract). It computes both addresses in advance from a salt. Both versions have the same ABI. V2 also includes the primary contract's initialization calldata in this salt.
 
