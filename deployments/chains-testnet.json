@@ -12,7 +12,8 @@
       }
     ],
     "bridges": [],
-    "slug": "arbitrum-sepolia"
+    "slug": "arbitrum-sepolia",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 84532,
@@ -27,7 +28,8 @@
       }
     ],
     "bridges": [],
-    "slug": "base-sepolia"
+    "slug": "base-sepolia",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 560048,
@@ -42,7 +44,8 @@
       }
     ],
     "bridges": [],
-    "slug": "ethereum-hoodi"
+    "slug": "ethereum-hoodi",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 11155111,
@@ -57,7 +60,8 @@
       }
     ],
     "bridges": [],
-    "slug": "ethereum-sepolia"
+    "slug": "ethereum-sepolia",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 4201,
@@ -72,7 +76,8 @@
       }
     ],
     "bridges": [],
-    "slug": "lukso-testnet"
+    "slug": "lukso-testnet",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 80002,
@@ -87,7 +92,8 @@
       }
     ],
     "bridges": [],
-    "slug": "polygon-amoy"
+    "slug": "polygon-amoy",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 300,
@@ -102,6 +108,7 @@
       }
     ],
     "bridges": [],
-    "slug": "zksync-sepolia"
+    "slug": "zksync-sepolia",
+    "lsp23FactoryV2": true
   }
 ]
