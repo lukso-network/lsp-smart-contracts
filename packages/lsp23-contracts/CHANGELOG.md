@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp23-contracts-v0.16.3...lsp23-contracts-v0.17.0) (2026-12-04)
+
+
+### Features
+
+* **lsp23:** add LSP23LinkedContractsFactoryV2 with init calldata in the proxy salt ([7f34506](https://github.com/lukso-network/lsp-smart-contracts/commit/7f34506b84dbbb94ac51e38d99092bb93fd42a18))
+
 ## [0.16.3](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp23-contracts-v0.16.2...lsp23-contracts-v0.16.3) (2026-05-25)
 
 

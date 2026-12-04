@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.18.0](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp-smart-contracts-v0.17.4...lsp-smart-contracts-v0.18.0) (2026-12-04)
+
+
+### Features
+
+* **lsp23:** add LSP23LinkedContractsFactoryV2 with init calldata in the proxy salt ([7f34506](https://github.com/lukso-network/lsp-smart-contracts/commit/7f34506b84dbbb94ac51e38d99092bb93fd42a18))
+
 ## [0.17.4](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp-smart-contracts-v0.17.3...lsp-smart-contracts-v0.17.4) (2026-06-02)
 
 
