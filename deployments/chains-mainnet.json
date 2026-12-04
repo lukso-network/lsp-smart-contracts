@@ -14,7 +14,8 @@
     "bridges": [
       "https://xswap.link/bridge?fromChain=1&toChain=16661&fromToken=USDC&toToken=USDC"
     ],
-    "slug": "0g"
+    "slug": "0g",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 33139,
@@ -33,7 +34,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "apechain"
+    "slug": "apechain",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 5042,
@@ -46,7 +48,8 @@
         "category": "blockscout"
       }
     ],
-    "slug": "arc"
+    "slug": "arc",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 42161,
@@ -69,7 +72,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "arbitrum-one"
+    "slug": "arbitrum-one",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 592,
@@ -88,7 +92,8 @@
       }
     ],
     "bridges": ["https://portal.astar.network/astar/bridge"],
-    "slug": "astar-evm"
+    "slug": "astar-evm",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 43114,
@@ -115,7 +120,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "avalanche-c-chain"
+    "slug": "avalanche-c-chain",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 8453,
@@ -143,7 +149,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "base"
+    "slug": "base",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 80094,
@@ -166,7 +173,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "berachain"
+    "slug": "berachain",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 81457,
@@ -189,7 +197,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "blast"
+    "slug": "blast",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 56,
@@ -208,7 +217,8 @@
       }
     ],
     "bridges": ["https://jumper.exchange/", "https://relay.link/bridge"],
-    "slug": "bnb-smart-chain"
+    "slug": "bnb-smart-chain",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 42220,
@@ -231,7 +241,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "celo"
+    "slug": "celo",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 88888,
@@ -250,7 +261,8 @@
       }
     ],
     "bridges": ["https://bridge.chiliz.com"],
-    "slug": "chiliz"
+    "slug": "chiliz",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 1030,
@@ -265,7 +277,8 @@
       }
     ],
     "bridges": ["https://confluxhub.io/espace-bridge/cross-space"],
-    "slug": "conflux-evm-espace"
+    "slug": "conflux-evm-espace",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 1116,
@@ -280,7 +293,8 @@
       }
     ],
     "bridges": ["https://bridge.coredao.org"],
-    "slug": "core-blockchain"
+    "slug": "core-blockchain",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 2632500,
@@ -295,7 +309,8 @@
       }
     ],
     "bridges": ["https://bridge.coti.io"],
-    "slug": "coti"
+    "slug": "coti",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 25,
@@ -314,7 +329,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "cronos"
+    "slug": "cronos",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 666666666,
@@ -329,7 +345,8 @@
       }
     ],
     "bridges": ["https://relay.link/bridge"],
-    "slug": "degen-chain"
+    "slug": "degen-chain",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 1,
@@ -352,7 +369,8 @@
       }
     ],
     "bridges": [],
-    "slug": "ethereum"
+    "slug": "ethereum",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 61,
@@ -383,7 +401,8 @@
       }
     ],
     "bridges": [],
-    "slug": "ethereum-classic"
+    "slug": "ethereum-classic",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 42793,
@@ -398,7 +417,8 @@
       }
     ],
     "bridges": ["https://bridge.etherlink.com", "https://jumper.exchange/"],
-    "slug": "etherlink"
+    "slug": "etherlink",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 14,
@@ -420,7 +440,8 @@
       "https://portal.flare.network/bridge",
       "https://jumper.exchange/"
     ],
-    "slug": "flare"
+    "slug": "flare",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 747,
@@ -433,7 +454,8 @@
         "category": "blockscout"
       }
     ],
-    "slug": "flow-evm"
+    "slug": "flow-evm",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 100,
@@ -460,7 +482,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "gnosis"
+    "slug": "gnosis",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 1625,
@@ -483,7 +506,8 @@
       }
     ],
     "bridges": ["https://gravity.xyz", "https://jumper.exchange/"],
-    "slug": "gravity-alpha"
+    "slug": "gravity-alpha",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 177,
@@ -498,7 +522,8 @@
       }
     ],
     "bridges": ["https://global.hashkey.com/en-US/bridge"],
-    "slug": "hashkey-chain"
+    "slug": "hashkey-chain",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 999,
@@ -511,7 +536,8 @@
         "category": "etherscan"
       }
     ],
-    "slug": "hyperevm"
+    "slug": "hyperevm",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 13371,
@@ -529,7 +555,8 @@
       "https://toolkit.immutable.com/bridge",
       "https://jumper.exchange/"
     ],
-    "slug": "immutable-zkevm"
+    "slug": "immutable-zkevm",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 57073,
@@ -548,7 +575,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "ink"
+    "slug": "ink",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 8217,
@@ -561,7 +589,8 @@
         "category": "other"
       }
     ],
-    "slug": "kaia"
+    "slug": "kaia",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 747474,
@@ -584,7 +613,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "katana"
+    "slug": "katana",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 2222,
@@ -599,7 +629,8 @@
       }
     ],
     "bridges": ["https://app.kava.io/bridge"],
-    "slug": "kava-evm"
+    "slug": "kava-evm",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 232,
@@ -614,7 +645,8 @@
       }
     ],
     "bridges": ["https://relay.link/bridge/lens", "https://jumper.exchange/"],
-    "slug": "lens"
+    "slug": "lens",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 59144,
@@ -637,7 +669,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "linea"
+    "slug": "linea",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 42,
@@ -652,7 +685,8 @@
       }
     ],
     "bridges": [],
-    "slug": "lukso"
+    "slug": "lukso",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 5000,
@@ -671,7 +705,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "mantle"
+    "slug": "mantle",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 4326,
@@ -694,7 +729,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "megaeth"
+    "slug": "megaeth",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 34443,
@@ -713,7 +749,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "mode"
+    "slug": "mode",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 143,
@@ -732,7 +769,8 @@
       }
     ],
     "bridges": ["https://jumper.exchange/", "https://relay.link/bridge"],
-    "slug": "monad"
+    "slug": "monad",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 1284,
@@ -750,7 +788,8 @@
       "https://apps.moonbeam.network/moonbeam/bridge",
       "https://jumper.exchange/"
     ],
-    "slug": "moonbeam"
+    "slug": "moonbeam",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 1285,
@@ -765,7 +804,8 @@
       }
     ],
     "bridges": ["https://apps.moonbeam.network/moonriver/bridge"],
-    "slug": "moonriver"
+    "slug": "moonriver",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 204,
@@ -778,7 +818,8 @@
         "category": "etherscan"
       }
     ],
-    "slug": "opbnb"
+    "slug": "opbnb",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 10,
@@ -810,7 +851,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "optimism"
+    "slug": "optimism",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 9745,
@@ -825,7 +867,8 @@
       }
     ],
     "bridges": ["https://jumper.exchange/", "https://relay.link/bridge"],
-    "slug": "plasma"
+    "slug": "plasma",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 98866,
@@ -844,7 +887,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "plume"
+    "slug": "plume",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 137,
@@ -867,7 +911,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "polygon"
+    "slug": "polygon",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 369,
@@ -897,7 +942,8 @@
       "https://bridge.pulsechain.com/",
       "https://ipfs.bridge.pulsechain.com/"
     ],
-    "slug": "pulsechain"
+    "slug": "pulsechain",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 4663,
@@ -910,7 +956,8 @@
         "category": "blockscout"
       }
     ],
-    "slug": "robinhood-chain"
+    "slug": "robinhood-chain",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 2020,
@@ -929,7 +976,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "ronin"
+    "slug": "ronin",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 534352,
@@ -948,7 +996,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "scroll"
+    "slug": "scroll",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 1329,
@@ -961,7 +1010,8 @@
         "category": "etherscan"
       }
     ],
-    "slug": "sei"
+    "slug": "sei",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 5031,
@@ -979,7 +1029,8 @@
       "https://somnia.network/ecosystem",
       "https://relay.link/bridge"
     ],
-    "slug": "somnia"
+    "slug": "somnia",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 1868,
@@ -1002,7 +1053,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "soneium"
+    "slug": "soneium",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 146,
@@ -1025,7 +1077,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "sonic"
+    "slug": "sonic",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 988,
@@ -1044,7 +1097,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "stable"
+    "slug": "stable",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 1514,
@@ -1059,7 +1113,8 @@
       }
     ],
     "bridges": ["https://relay.link/bridge"],
-    "slug": "story"
+    "slug": "story",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 105105,
@@ -1074,7 +1129,8 @@
       }
     ],
     "bridges": ["https://www.stratisplatform.com"],
-    "slug": "stratis-xertra"
+    "slug": "stratis-xertra",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 167000,
@@ -1093,7 +1149,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "taiko-alethia"
+    "slug": "taiko-alethia",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 40,
@@ -1108,7 +1165,8 @@
       }
     ],
     "bridges": ["https://jumper.exchange/"],
-    "slug": "telos-evm"
+    "slug": "telos-evm",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 4217,
@@ -1128,7 +1186,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "tempo"
+    "slug": "tempo",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 130,
@@ -1151,7 +1210,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "unichain"
+    "slug": "unichain",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 1111,
@@ -1166,7 +1226,8 @@
       }
     ],
     "bridges": ["https://wemix.fi/bridge"],
-    "slug": "wemix3-0"
+    "slug": "wemix3-0",
+    "lsp23FactoryV2": false
   },
   {
     "chainId": 480,
@@ -1189,7 +1250,8 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "world-chain"
+    "slug": "world-chain",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 196,
@@ -1204,7 +1266,8 @@
       }
     ],
     "bridges": ["https://web3.okx.com/xlayer/bridge"],
-    "slug": "x-layer"
+    "slug": "x-layer",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 660279,
@@ -1219,7 +1282,8 @@
       }
     ],
     "bridges": ["https://bridge.xai.games"],
-    "slug": "xai"
+    "slug": "xai",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 50,
@@ -1238,7 +1302,8 @@
       }
     ],
     "bridges": ["https://bridge.xdc.org", "https://jumper.exchange/"],
-    "slug": "xdc-network"
+    "slug": "xdc-network",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 7000,
@@ -1253,7 +1318,8 @@
       }
     ],
     "bridges": ["https://hub.zetachain.com"],
-    "slug": "zetachain"
+    "slug": "zetachain",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 7777777,
@@ -1268,7 +1334,8 @@
       }
     ],
     "bridges": ["https://superbridge.app/zora", "https://relay.link/bridge"],
-    "slug": "zora"
+    "slug": "zora",
+    "lsp23FactoryV2": true
   },
   {
     "chainId": 324,
@@ -1287,6 +1354,7 @@
       "https://jumper.exchange/",
       "https://relay.link/bridge"
     ],
-    "slug": "zksync"
+    "slug": "zksync",
+    "lsp23FactoryV2": true
   }
 ]
