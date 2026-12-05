@@ -2,6 +2,11 @@
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 
+// Both scripts are needed to deploy a package. Packages without them
+// (e.g. the umbrella `lsp-smart-contracts` package or interface-only packages)
+// have nothing to deploy and are skipped.
+const REQUIRED_SCRIPTS = ['verify-balance', 'deploy:base'];
+
 function run(cmd) {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, { shell: true, stdio: 'inherit' });
@@ -23,6 +28,17 @@ for (const key in outputs) {
   if (!match || !value) continue;
 
   const workspace = match[1];
+
+  const { scripts = {} } = JSON.parse(
+    await readFile(`./${workspace}/package.json`, 'utf-8'),
+  );
+  const missing = REQUIRED_SCRIPTS.filter((script) => !(script in scripts));
+  if (missing.length > 0) {
+    console.log(
+      `Skipping ${workspace} on ${network}: no ${missing.join(' / ')} script`,
+    );
+    continue;
+  }
 
   await run(
     `npm run verify-balance --workspace=./${workspace} -- --network ${network}`,
