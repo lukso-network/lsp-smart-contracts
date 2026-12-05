@@ -9,6 +9,10 @@
     "url": "https://github.com/lukso-network/lsp-smart-contracts.git",
     "directory": "packages/lsp-smart-contracts"
   },
+  "homepage": "https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp-smart-contracts#readme",
+  "bugs": {
+    "url": "https://github.com/lukso-network/lsp-smart-contracts/issues"
+  },
   "type": "module",
   "keywords": [
     "LUKSO",
