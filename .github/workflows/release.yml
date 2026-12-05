@@ -48,11 +48,11 @@ jobs:
           scope: "@lukso"
           cache: "npm"
 
-      # Trusted publishing (OIDC) requires npm >= 11.5.1.
-      # Node 24 ships with npm 11, but pin to latest to guarantee the version.
+      # Trusted publishing (OIDC) requires npm >= 11.5.1. Pin to npm 11: npm 12 (now `latest`) refuses
+      # git dependencies by default (EALLOWGIT), and the lockfile has one (ethereumjs-abi), so `npm ci` fails.
       - name: Upgrade npm
         if: ${{ steps.release.outputs.releases_created }}
-        run: npm install -g npm@latest
+        run: npm install -g npm@11
 
       - name: Install Dependencies
         if: ${{ steps.release.outputs.releases_created }}
