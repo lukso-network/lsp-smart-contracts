@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.1](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp8-contracts-v0.19.0...lsp8-contracts-v0.19.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* add homepage and bugs links to package metadata ([#1158](https://github.com/lukso-network/lsp-smart-contracts/issues/1158)) ([e6636e4](https://github.com/lukso-network/lsp-smart-contracts/commit/e6636e42b688e01dbf274afb003da6c5e77463ff))
+
 ## [0.19.0](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp8-contracts-v0.18.1...lsp8-contracts-v0.19.0) (2026-12-04)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.5](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp17-contracts-v0.17.4...lsp17-contracts-v0.17.5) (2026-12-05)
+
+
+### Bug Fixes
+
+* add homepage and bugs links to package metadata ([#1158](https://github.com/lukso-network/lsp-smart-contracts/issues/1158)) ([e6636e4](https://github.com/lukso-network/lsp-smart-contracts/commit/e6636e42b688e01dbf274afb003da6c5e77463ff))
+
 ## [0.17.4](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp17-contracts-v0.17.3...lsp17-contracts-v0.17.4) (2026-12-04)
 
 
