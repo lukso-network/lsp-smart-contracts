@@ -101,18 +101,16 @@ jobs:
       CONTRACT_VERIFICATION_MAINNET_PK: ${{ secrets.CONTRACT_VERIFICATION_MAINNET_PK }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Use Node.js v22
         uses: actions/setup-node@v4
         with:
           node-version: "22.x"
-          cache: "npm"
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build contract artifacts
-        run: npm run build
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
 
       - name: Deploy & verify contracts on ${{ matrix.network }}
         run: |
