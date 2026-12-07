@@ -23,9 +23,7 @@ import { ALL_PERMISSIONS } from '@lukso/lsp6-contracts';
 import { combinePermissions } from '../../utils/helpers.js';
 import { fillAndSign } from '../helpers/UserOp.js';
 
-// Deploying NickFactory currently fails with latest Hardhat version. Commenting out temporarily until resolved
-// See following issue: https://github.com/NomicFoundation/hardhat/issues/4939
-describe.skip('4337', function () {
+describe('4337', function () {
   let ethers: HardhatEthers;
   let bundler: HardhatEthersSigner;
   let deployer: Signer;

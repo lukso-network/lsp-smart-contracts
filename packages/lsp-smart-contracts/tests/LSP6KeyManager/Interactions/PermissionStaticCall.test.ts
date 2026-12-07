@@ -810,12 +810,12 @@ export const shouldBehaveLikePermissionStaticCall = (
         ]);
 
         const result = await context.keyManager
-          .connect(addressCanMakeStaticCall)
+          .connect(addressWithSuperCallAndStaticCall)
           .execute.staticCall(executePayload);
 
         const [decodedBytes] = abiCoder.decode(['bytes'], result);
 
-        const expectedName = await targetContract.getName();
+        const expectedName = await allowedTargetContracts[0].getName();
 
         const [decodedString] = abiCoder.decode(['string'], decodedBytes);
         expect(decodedString).to.equal(expectedName);
@@ -841,7 +841,7 @@ export const shouldBehaveLikePermissionStaticCall = (
     });
 
     describe('when interacting with `view` function of 2nd allowed contract', () => {
-      it.skip('should pass and return data when `value` param is 0', async () => {
+      it('should pass and return data when `value` param is 0', async () => {
         const targetPayload = allowedTargetContracts[1].interface.getFunction('getName').selector;
 
         const executePayload = context.universalProfile.interface.encodeFunctionData('execute', [
@@ -852,12 +852,12 @@ export const shouldBehaveLikePermissionStaticCall = (
         ]);
 
         const result = await context.keyManager
-          .connect(addressCanMakeStaticCall)
+          .connect(addressWithSuperCallAndStaticCall)
           .execute.staticCall(executePayload);
 
         const [decodedResult] = abiCoder.decode(['bytes'], result);
 
-        const expectedName = await targetContract.getName();
+        const expectedName = await allowedTargetContracts[1].getName();
 
         const [decodedString] = abiCoder.decode(['string'], decodedResult);
         expect(decodedString).to.equal(expectedName);
