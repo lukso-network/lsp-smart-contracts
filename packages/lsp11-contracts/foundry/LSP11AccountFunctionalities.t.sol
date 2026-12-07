@@ -1439,6 +1439,167 @@ contract LSP11AccountFunctionalities is Test {
         assertEq(newRecoveryCounter, 1);
     }
 
+    function testBatchCallsRevertsWithBatchCallsFailedWhenInnerCallHasNoRevertData()
+        public
+    {
+        bytes memory addGuardianData = abi.encodeWithSelector(
+            LSP11SocialRecovery.addGuardian.selector,
+            address(this),
+            address(0xABC)
+        );
+
+        bytes[] memory calls = new bytes[](2);
+        calls[0] = addGuardianData;
+        // No matching function and no fallback, so the inner delegatecall reverts with empty data.
+        calls[1] = hex"12345678";
+
+        vm.expectRevert(
+            abi.encodeWithSelector(BatchCallsFailed.selector, uint256(1))
+        );
+        lsp11.batchCalls(calls);
+    }
+
+    function testExecuteRelayCallRevertsWhenFunctionIsNotSupported() public {
+        bytes4 unsupportedSelector = lsp11.addGuardian.selector;
+        bytes memory payload = abi.encodeWithSelector(
+            unsupportedSelector,
+            address(this),
+            address(0xABC)
+        );
+
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                RelayCallNotSupported.selector,
+                unsupportedSelector
+            )
+        );
+        lsp11.executeRelayCall("", 0, 0, payload);
+    }
+
+    function testExecuteRelayCallRevertsOnInvalidNonce() public {
+        (address votedAddress, uint256 votedAddressPK) = makeAddrAndKey(
+            "invalidNonceSigner"
+        );
+        uint256 invalidNonce = 1;
+        uint256 recoveryCounter = lsp11.getRecoveryCounterOf(address(this));
+        bytes memory commitPayload = abi.encodeWithSelector(
+            lsp11.commitToRecover.selector,
+            address(this),
+            votedAddress,
+            bytes32(uint256(1))
+        );
+        bytes memory signature = signRelayCall(
+            votedAddressPK,
+            invalidNonce,
+            0,
+            0,
+            recoveryCounter,
+            commitPayload
+        );
+
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                InvalidRelayNonce.selector,
+                votedAddress,
+                invalidNonce,
+                signature
+            )
+        );
+        lsp11.executeRelayCall(signature, invalidNonce, 0, commitPayload);
+    }
+
+    function testExecuteRelayCallBatchRevertsOnLengthMismatch() public {
+        bytes[] memory signatures = new bytes[](1);
+        uint256[] memory nonces = new uint256[](0);
+        uint256[] memory validityTimestamps = new uint256[](0);
+        uint256[] memory values = new uint256[](0);
+        bytes[] memory payloads = new bytes[](0);
+
+        vm.expectRevert(BatchExecuteRelayCallParamsLengthMismatch.selector);
+        lsp11.executeRelayCallBatch(
+            signatures,
+            nonces,
+            validityTimestamps,
+            values,
+            payloads
+        );
+    }
+
+    function testExecuteRelayCallBatchRevertsWhenValueIsInsufficient() public {
+        bytes[] memory signatures = new bytes[](1);
+        uint256[] memory nonces = new uint256[](1);
+        uint256[] memory validityTimestamps = new uint256[](1);
+        uint256[] memory values = new uint256[](1);
+        values[0] = 1;
+        bytes[] memory payloads = new bytes[](1);
+        payloads[0] = abi.encodeWithSelector(
+            lsp11.commitToRecover.selector,
+            address(this),
+            address(this),
+            bytes32(0)
+        );
+
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                LSP11BatchInsufficientValueSent.selector,
+                uint256(1),
+                uint256(0)
+            )
+        );
+        lsp11.executeRelayCallBatch(
+            signatures,
+            nonces,
+            validityTimestamps,
+            values,
+            payloads
+        );
+    }
+
+    function testExecuteRelayCallBatchRevertsWhenValueIsExcessive() public {
+        (address votedAddress, uint256 votedAddressPK) = makeAddrAndKey(
+            "excessiveValueSigner"
+        );
+        uint256 recoveryCounter = lsp11.getRecoveryCounterOf(address(this));
+        bytes memory commitPayload = abi.encodeWithSelector(
+            lsp11.commitToRecover.selector,
+            address(this),
+            votedAddress,
+            bytes32(uint256(2))
+        );
+        bytes memory signature = signRelayCall(
+            votedAddressPK,
+            0,
+            0,
+            0,
+            recoveryCounter,
+            commitPayload
+        );
+
+        bytes[] memory signatures = new bytes[](1);
+        signatures[0] = signature;
+        uint256[] memory nonces = new uint256[](1);
+        uint256[] memory validityTimestamps = new uint256[](1);
+        uint256[] memory values = new uint256[](1);
+        bytes[] memory payloads = new bytes[](1);
+        payloads[0] = commitPayload;
+
+        vm.deal(address(this), 1 ether);
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                LSP11BatchExcessiveValueSent.selector,
+                uint256(0),
+                uint256(1)
+            )
+        );
+        lsp11.executeRelayCallBatch{value: 1}(
+            signatures,
+            nonces,
+            validityTimestamps,
+            values,
+            payloads
+        );
+    }
+
     function testLSP11InterfaceIdConstruction() public {
         bytes4 lsp11InterfaceId = type(ILSP11SocialRecovery).interfaceId ^
             type(ILSP25ExecuteRelayCall).interfaceId;
@@ -1465,6 +1626,31 @@ contract LSP11AccountFunctionalities is Test {
             mstore(add(signature, 64), s)
             mstore8(add(signature, 96), v)
         }
+    }
+
+    function signRelayCall(
+        uint256 privateKey,
+        uint256 nonce,
+        uint256 validityTimestamps,
+        uint256 msgValue,
+        uint256 recoveryCounter,
+        bytes memory payload
+    ) internal view returns (bytes memory) {
+        bytes memory encodedMessage = abi.encodePacked(
+            uint256(11),
+            block.chainid,
+            nonce,
+            validityTimestamps,
+            msgValue,
+            recoveryCounter,
+            payload
+        );
+        bytes32 eip191Hash = ECDSA.toDataWithIntendedValidatorHash(
+            address(lsp11),
+            encodedMessage
+        );
+        (uint8 v, bytes32 r, bytes32 s) = vm.sign(privateKey, eip191Hash);
+        return toBytesSignature(v, r, s);
     }
 
     function recoverLSP11Signer(
