@@ -43,7 +43,13 @@ contract LSP11AccountFunctionalities is Test {
         address differentAccount = address(0xDEF);
 
         // Expect a revert when trying to add a guardian with a different account parameter
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CallerIsNotTheAccount.selector,
+                differentAccount,
+                address(this)
+            )
+        );
         lsp11.addGuardian(differentAccount, newGuardian);
     }
 
@@ -54,7 +60,13 @@ contract LSP11AccountFunctionalities is Test {
         lsp11.addGuardian(address(this), existingGuardian);
 
         // Expect a revert when trying to add the same guardian again
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                GuardianAlreadyExists.selector,
+                address(this),
+                existingGuardian
+            )
+        );
         lsp11.addGuardian(address(this), existingGuardian);
     }
 
@@ -62,7 +74,13 @@ contract LSP11AccountFunctionalities is Test {
         address nonExistentGuardian = address(0xABC);
 
         // Expect a revert when trying to remove a guardian that does not exist
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                GuardianNotFound.selector,
+                address(this),
+                nonExistentGuardian
+            )
+        );
         lsp11.removeGuardian(address(this), nonExistentGuardian);
     }
 
@@ -91,7 +109,13 @@ contract LSP11AccountFunctionalities is Test {
         lsp11.addGuardian(address(this), existingGuardian);
 
         // Expect a revert when trying to remove a guardian from a different account
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CallerIsNotTheAccount.selector,
+                differentAccount,
+                address(this)
+            )
+        );
         lsp11.removeGuardian(differentAccount, existingGuardian);
     }
 
@@ -109,7 +133,13 @@ contract LSP11AccountFunctionalities is Test {
         lsp11.setGuardiansThreshold(address(this), 2);
 
         // Expect a revert when trying to remove a guardian, since it would violate the threshold
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                GuardianNumberCannotGoBelowThreshold.selector,
+                address(this),
+                2
+            )
+        );
         lsp11.removeGuardian(address(this), guardian1);
     }
 
@@ -137,7 +167,13 @@ contract LSP11AccountFunctionalities is Test {
         uint256 newThreshold = 2;
 
         // Expect a revert when trying to set the guardian threshold for a different account
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CallerIsNotTheAccount.selector,
+                differentAccount,
+                address(this)
+            )
+        );
         lsp11.setGuardiansThreshold(differentAccount, newThreshold);
     }
 
@@ -150,7 +186,13 @@ contract LSP11AccountFunctionalities is Test {
         uint256 newThreshold = 2; // Setting threshold higher than the number of guardians (1 in this case)
 
         // Expect a revert when trying to set a threshold higher than the number of guardians
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                ThresholdExceedsGuardianNumber.selector,
+                address(this),
+                newThreshold
+            )
+        );
         lsp11.setGuardiansThreshold(address(this), newThreshold);
     }
 
@@ -183,7 +225,13 @@ contract LSP11AccountFunctionalities is Test {
         bytes32 newSecretHash = keccak256("newSecret");
 
         // Expect a revert when trying to set the recovery secret hash for a different account
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CallerIsNotTheAccount.selector,
+                differentAccount,
+                address(this)
+            )
+        );
         lsp11.setRecoverySecretHash(differentAccount, newSecretHash);
     }
 
@@ -192,7 +240,13 @@ contract LSP11AccountFunctionalities is Test {
         uint256 newRecoveryDelay = 3600; // Example delay of 1 hour
 
         // Expect a revert when trying to set the recovery delay for a different account
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CallerIsNotTheAccount.selector,
+                differentAccount,
+                address(this)
+            )
+        );
         lsp11.setRecoveryDelay(differentAccount, newRecoveryDelay);
     }
 
@@ -212,7 +266,13 @@ contract LSP11AccountFunctionalities is Test {
         address differentAccount = address(0xDEF);
 
         // Expect a revert when trying to cancel recovery from a different account
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CallerIsNotTheAccount.selector,
+                differentAccount,
+                address(this)
+            )
+        );
         lsp11.cancelRecoveryProcess(differentAccount);
     }
 
@@ -310,7 +370,13 @@ contract LSP11AccountFunctionalities is Test {
         calls[3] = setDelayData;
 
         // Batch call
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                ThresholdExceedsGuardianNumber.selector,
+                address(this),
+                newThreshold
+            )
+        );
         lsp11.batchCalls(calls);
     }
 
@@ -323,8 +389,14 @@ contract LSP11AccountFunctionalities is Test {
         address guardian = address(0x123);
         lsp11.addGuardian(recoveryAccount, guardian);
 
-        // Expect a revert when nonGuardian tries to vote
-        vm.expectRevert();
+        // The caller is the test contract, not `nonGuardian`
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CallerIsNotGuardian.selector,
+                nonGuardian,
+                address(this)
+            )
+        );
         lsp11.voteForRecovery(
             recoveryAccount,
             nonGuardian,
@@ -650,7 +722,14 @@ contract LSP11AccountFunctionalities is Test {
         lsp11.voteForRecovery(recoveryAccount, guardian, votedAddress);
 
         // Expect a revert when the same guardian tries to vote for the same address again
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CannotVoteToAddressTwice.selector,
+                recoveryAccount,
+                guardian,
+                votedAddress
+            )
+        );
         vm.prank(guardian);
         lsp11.voteForRecovery(recoveryAccount, guardian, votedAddress);
     }
@@ -670,7 +749,13 @@ contract LSP11AccountFunctionalities is Test {
         lsp11.removeGuardian(recoveryAccount, guardian);
 
         // Expect a revert when the removed guardian tries to change their vote
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                NotAGuardianOfTheAccount.selector,
+                recoveryAccount,
+                guardian
+            )
+        );
         vm.prank(guardian);
         lsp11.voteForRecovery(recoveryAccount, guardian, secondVotedAddress);
     }
@@ -726,7 +811,7 @@ contract LSP11AccountFunctionalities is Test {
         lsp11.setRecoveryDelay(address(this), 0);
 
         // Attempt recovery process with no guardians set
-        vm.expectRevert();
+        vm.expectRevert(AccountNotSetupYet.selector);
         vm.prank(address(0xABC));
         lsp11.recoverAccess(recoveryAccount, address(0xABC), 0x0, 0x0, "");
     }
@@ -740,7 +825,13 @@ contract LSP11AccountFunctionalities is Test {
         assertEq(lsp11.getRecoveryDelayOf(recoveryAccount), recoveryDelay);
 
         // Attempt recovery before delay period
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CannotRecoverBeforeDelay.selector,
+                recoveryAccount,
+                recoveryDelay
+            )
+        );
         vm.prank(address(0xABC));
         lsp11.recoverAccess(recoveryAccount, address(0xABC), 0x0, 0x0, "");
     }
@@ -751,7 +842,13 @@ contract LSP11AccountFunctionalities is Test {
         assertEq(lsp11.getRecoveryDelayOf(recoveryAccount), 40 minutes);
 
         // Attempt recovery before delay period
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CannotRecoverBeforeDelay.selector,
+                recoveryAccount,
+                lsp11.DEFAULT_RECOVERY_DELAY()
+            )
+        );
         vm.prank(address(0xABC));
         lsp11.recoverAccess(recoveryAccount, address(0xABC), 0x0, 0x0, "");
     }
@@ -759,7 +856,13 @@ contract LSP11AccountFunctionalities is Test {
     function testCannotCommitForADifferentAddress() public {
         address recoveryAccount = address(this);
 
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CallerIsNotVotedAddress.selector,
+                address(0xABC),
+                address(0x123)
+            )
+        );
         vm.prank(address(0x123));
         lsp11.commitToRecover(recoveryAccount, address(0xABC), 0x0);
     }
@@ -772,7 +875,7 @@ contract LSP11AccountFunctionalities is Test {
         assertEq(lsp11.getGuardiansThresholdOf(recoveryAccount), 0);
 
         // Attempt recovery process
-        vm.expectRevert();
+        vm.expectRevert(AccountNotSetupYet.selector);
         vm.prank(address(0xABC));
         lsp11.recoverAccess(recoveryAccount, address(0xABC), 0x0, 0x0, "");
     }
@@ -785,7 +888,13 @@ contract LSP11AccountFunctionalities is Test {
         bytes32 commitment = keccak256(abi.encode(realVotedAddress, secret));
 
         // Expect a revert due to incorrect votedAddress
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CallerIsNotVotedAddress.selector,
+                fakeVotedAddress,
+                address(this)
+            )
+        );
         lsp11.commitToRecover(recoveryAccount, fakeVotedAddress, commitment);
     }
 
@@ -862,8 +971,21 @@ contract LSP11AccountFunctionalities is Test {
         );
         (uint8 v, bytes32 r, bytes32 s) = vm.sign(votedAddressPK, eip191Hash); // Signature with wrong recovery counter
         bytes memory signature = toBytesSignature(v, r, s);
-        // Expect revert due to recovery counter mismatch
-        vm.expectRevert();
+        address recoveredAddress = recoverLSP11Signer(
+            signature,
+            0,
+            commitPayload
+        );
+
+        // The signature was produced for a different recovery counter, so the
+        // signer recovered with the stored counter is not the voted address.
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                SignerIsNotVotedAddress.selector,
+                votedAddess,
+                recoveredAddress
+            )
+        );
         lsp11.executeRelayCall(signature, 0, 0, commitPayload);
     }
 
@@ -897,8 +1019,6 @@ contract LSP11AccountFunctionalities is Test {
         );
         (uint8 v, bytes32 r, bytes32 s) = vm.sign(votedAddressPK, eip191Hash); // Signature with wrong recovery counter
         bytes memory signature = toBytesSignature(v, r, s);
-        // Expect revert due to recovery counter mismatch
-        // vm.expectRevert();
         lsp11.executeRelayCall(signature, 0, 0, commitPayload);
 
         (bytes32 returnedCommitment, ) = lsp11.getCommitmentInfoOf(
@@ -975,7 +1095,13 @@ contract LSP11AccountFunctionalities is Test {
         lsp11.voteForRecovery(recoveryAccount, guardian1, address(0xDEF));
 
         // Attempt recovery with votes below threshold
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CallerVotesHaveNotReachedThreshold.selector,
+                recoveryAccount,
+                address(0xDEF)
+            )
+        );
         vm.prank(address(0xDEF));
         lsp11.recoverAccess(recoveryAccount, address(0xDEF), 0x0, 0x0, "");
     }
@@ -1017,7 +1143,7 @@ contract LSP11AccountFunctionalities is Test {
         lsp11.setRecoveryDelay(address(this), 0);
 
         // Attempt recovery with zero threshold
-        vm.expectRevert();
+        vm.expectRevert(AccountNotSetupYet.selector);
         vm.prank(address(0xDEF));
         lsp11.recoverAccess(recoveryAccount, address(0xDEF), 0x0, 0x0, "");
     }
@@ -1058,7 +1184,13 @@ contract LSP11AccountFunctionalities is Test {
         vm.warp(block.timestamp + 101);
         // Attempt recovery with votes equal to threshold
 
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                InvalidCommitment.selector,
+                recoveryAccount,
+                address(0xDEF)
+            )
+        );
         vm.prank(address(0xDEF));
         lsp11.recoverAccess(
             recoveryAccount,
@@ -1096,7 +1228,13 @@ contract LSP11AccountFunctionalities is Test {
         lsp11.commitToRecover(recoveryAccount, address(0xDEF), commitment);
 
         // Attempt recovery with votes equal to threshold
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                CannotRecoverAfterDirectCommit.selector,
+                recoveryAccount,
+                address(0xDEF)
+            )
+        );
         vm.prank(address(0xDEF));
         lsp11.recoverAccess(
             recoveryAccount,
@@ -1135,7 +1273,13 @@ contract LSP11AccountFunctionalities is Test {
 
         vm.warp(block.timestamp + 101);
         // Attempt recovery with votes equal to threshold
-        vm.expectRevert();
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                InvalidSecretHash.selector,
+                recoveryAccount,
+                keccak256(abi.encodePacked("secret"))
+            )
+        );
         vm.prank(address(0xDEF));
         lsp11.recoverAccess(
             recoveryAccount,
@@ -1321,5 +1465,30 @@ contract LSP11AccountFunctionalities is Test {
             mstore(add(signature, 64), s)
             mstore8(add(signature, 96), v)
         }
+    }
+
+    function recoverLSP11Signer(
+        bytes memory signature,
+        uint256 recoveryCounter,
+        bytes memory payload
+    ) internal view returns (address) {
+        bytes memory encodedMessage = abi.encodePacked(
+            uint256(11),
+            block.chainid,
+            uint256(0),
+            uint256(0),
+            uint256(0),
+            recoveryCounter,
+            payload
+        );
+
+        return
+            ECDSA.recover(
+                ECDSA.toDataWithIntendedValidatorHash(
+                    address(lsp11),
+                    encodedMessage
+                ),
+                signature
+            );
     }
 }

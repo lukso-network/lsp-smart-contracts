@@ -1,11 +1,13 @@
 import { expect } from 'chai';
-import { AbiCoder, id, parseEther, ZeroAddress } from 'ethers';
+import { AbiCoder, id, parseEther, Signature, ZeroAddress } from 'ethers';
 import { network } from 'hardhat';
 import type { HardhatEthers, HardhatEthersSigner } from '@nomicfoundation/hardhat-ethers/types';
 import type { NetworkHelpers } from '@nomicfoundation/hardhat-network-helpers/types';
 import {
   type MyVotingToken,
   MyVotingToken__factory,
+  type MyVotingTokenInit,
+  MyVotingTokenInit__factory,
   type MyGovernor,
   MyGovernor__factory,
   type MockUniversalReceiver,
@@ -301,5 +303,87 @@ describe('Comprehensive Governor and Token Tests', () => {
         .to.be.revertedWithCustomError(token, 'LSP7VotesFutureLookup')
         .withArgs(futureBlock);
     });
+  });
+
+  const delegationTypes = {
+    Delegation: [
+      { name: 'delegatee', type: 'address' },
+      { name: 'nonce', type: 'uint256' },
+      { name: 'expiry', type: 'uint256' },
+    ],
+  };
+
+  function registerDelegateBySigTests(
+    label: string,
+    deployToken: (signer: HardhatEthersSigner) => Promise<MyVotingToken | MyVotingTokenInit>,
+  ) {
+    describe(`delegateBySig (${label})`, () => {
+      let votingToken: MyVotingToken | MyVotingTokenInit;
+
+      beforeEach(async () => {
+        votingToken = await deployToken(owner);
+        await votingToken.mint(voter1.address, parseEther('10'));
+      });
+
+      async function signDelegation(delegatee: string, nonce: bigint, expiry: bigint) {
+        const { chainId } = await ethers.provider.getNetwork();
+        const signature = await voter1.signTypedData(
+          {
+            name: 'MyVotingToken',
+            version: '1',
+            chainId,
+            verifyingContract: await votingToken.getAddress(),
+          },
+          delegationTypes,
+          { delegatee, nonce, expiry },
+        );
+        return Signature.from(signature);
+      }
+
+      it('delegates the signer votes and consumes the nonce', async () => {
+        const nonce = await votingToken.nonces(voter1.address);
+        const expiry = BigInt((await networkHelpers.time.latest()) + 3600);
+        const { v, r, s } = await signDelegation(voter2.address, nonce, expiry);
+
+        await expect(votingToken.delegateBySig(voter2.address, nonce, expiry, v, r, s))
+          .to.emit(votingToken, 'DelegateChanged')
+          .withArgs(voter1.address, ZeroAddress, voter2.address);
+
+        expect(await votingToken.delegates(voter1.address)).to.equal(voter2.address);
+        expect(await votingToken.getVotes(voter2.address)).to.equal(parseEther('10'));
+        expect(await votingToken.nonces(voter1.address)).to.equal(nonce + 1n);
+      });
+
+      it('reverts when the signature is expired and does not consume the nonce', async () => {
+        const nonce = await votingToken.nonces(voter1.address);
+        const expiry = BigInt(await networkHelpers.time.latest()) - 1n;
+        const { v, r, s } = await signDelegation(voter2.address, nonce, expiry);
+
+        await expect(votingToken.delegateBySig(voter2.address, nonce, expiry, v, r, s))
+          .to.be.revertedWithCustomError(votingToken, 'LSP7VotesSignatureExpired')
+          .withArgs(expiry);
+        expect(await votingToken.nonces(voter1.address)).to.equal(nonce);
+      });
+
+      it('reverts when the signed nonce is not the current nonce', async () => {
+        const nonce = (await votingToken.nonces(voter1.address)) + 1n;
+        const expiry = BigInt((await networkHelpers.time.latest()) + 3600);
+        const { v, r, s } = await signDelegation(voter2.address, nonce, expiry);
+
+        await expect(votingToken.delegateBySig(voter2.address, nonce, expiry, v, r, s))
+          .to.be.revertedWithCustomError(votingToken, 'LSP7VotesInvalidNonce')
+          .withArgs(voter1.address, nonce);
+      });
+    });
+  }
+
+  registerDelegateBySigTests('LSP7Votes', async (signer) =>
+    new MyVotingToken__factory(signer).deploy(),
+  );
+
+  registerDelegateBySigTests('LSP7VotesInitAbstract', async (signer) => {
+    const deployed = await new MyVotingTokenInit__factory(signer).deploy();
+    await deployed.initialize('MyVotingToken', 'MYVTKN', signer.address, 0, false, '1');
+    return deployed;
   });
 });
