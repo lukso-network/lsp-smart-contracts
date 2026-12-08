@@ -5,17 +5,14 @@ pragma solidity ^0.8.27;
 import {Test} from "forge-std/Test.sol";
 
 // modules
-import {
-    LSP8Enumerable
-} from "../contracts/extensions/LSP8Enumerable/LSP8Enumerable.sol";
-import {
-    LSP8IdentifiableDigitalAsset
-} from "../contracts/LSP8IdentifiableDigitalAsset.sol";
+import {LSP8Enumerable} from "../contracts/extensions/LSP8Enumerable/LSP8Enumerable.sol";
+import {LSP8IdentifiableDigitalAsset} from "../contracts/LSP8IdentifiableDigitalAsset.sol";
+
+// errors
+import {LSP8EnumerableIndexOutOfBounds} from "../contracts/extensions/LSP8Enumerable/LSP8EnumerableErrors.sol";
 
 // constants
-import {
-    _LSP4_TOKEN_TYPE_NFT
-} from "@lukso/lsp4-contracts/contracts/LSP4Constants.sol";
+import {_LSP4_TOKEN_TYPE_NFT} from "@lukso/lsp4-contracts/contracts/LSP4Constants.sol";
 import {_LSP8_TOKENID_FORMAT_NUMBER} from "../contracts/LSP8Constants.sol";
 
 // Mock contract to test LSP8Enumerable functionality
@@ -103,28 +100,67 @@ contract LSP8EnumerableTest is Test {
         );
     }
 
-    // Test tokenAt returns bytes32(0) for invalid index
-    function test_TokenAtReturnsZeroForInvalidIndex() public {
+    // Helper to expect `tokenAt(index)` to revert with the out of bounds error
+    function _expectTokenAtOutOfBounds(uint256 index) internal {
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                LSP8EnumerableIndexOutOfBounds.selector,
+                index,
+                lsp8Enumerable.totalSupply()
+            )
+        );
+        lsp8Enumerable.tokenAt(index);
+    }
+
+    // Test tokenAt reverts for invalid index
+    function test_TokenAtRevertsForInvalidIndex() public {
         lsp8Enumerable.mint(user1, tokenId1, true, "");
 
         assertEq(lsp8Enumerable.tokenAt(0), tokenId1);
-        assertEq(
-            lsp8Enumerable.tokenAt(1),
-            bytes32(0),
-            "Should return bytes32(0) for invalid index"
-        );
-        assertEq(
-            lsp8Enumerable.tokenAt(999),
-            bytes32(0),
-            "Should return bytes32(0) for large invalid index"
-        );
         // Verify totalSupply matches expected count
         assertEq(lsp8Enumerable.totalSupply(), 1, "Total supply should be 1");
-        // Verify only valid indices return tokens
-        assertTrue(
-            lsp8Enumerable.tokenAt(0) != bytes32(0),
-            "Valid index should return non-zero token"
-        );
+
+        _expectTokenAtOutOfBounds(1);
+        _expectTokenAtOutOfBounds(999);
+    }
+
+    // Test tokenAt reverts for an index equal to the total supply (first index past the end)
+    function test_TokenAtRevertsWhenIndexEqualsTotalSupply() public {
+        lsp8Enumerable.mint(user1, tokenId1, true, "");
+        lsp8Enumerable.mint(user1, tokenId2, true, "");
+        lsp8Enumerable.mint(user2, tokenId3, true, "");
+
+        uint256 supply = lsp8Enumerable.totalSupply();
+        assertEq(supply, 3);
+        assertEq(lsp8Enumerable.tokenAt(supply - 1), tokenId3);
+
+        _expectTokenAtOutOfBounds(supply);
+    }
+
+    // Test tokenAt reverts for an index one larger than the total supply
+    function test_TokenAtRevertsWhenIndexIsOneLargerThanTotalSupply() public {
+        lsp8Enumerable.mint(user1, tokenId1, true, "");
+        lsp8Enumerable.mint(user1, tokenId2, true, "");
+        lsp8Enumerable.mint(user2, tokenId3, true, "");
+
+        uint256 supply = lsp8Enumerable.totalSupply();
+        assertEq(supply, 3);
+
+        _expectTokenAtOutOfBounds(supply + 1);
+    }
+
+    // Test tokenAt reverts instead of returning token `0` (a valid tokenId in the Number format)
+    function test_TokenAtDoesNotReturnTokenZeroPastTheEnd() public {
+        bytes32 tokenIdZero = bytes32(0);
+        lsp8Enumerable.mint(user1, tokenIdZero, true, "");
+        lsp8Enumerable.mint(user1, tokenId1, true, "");
+
+        assertEq(lsp8Enumerable.tokenAt(0), tokenIdZero);
+        assertEq(lsp8Enumerable.tokenAt(1), tokenId1);
+
+        // burning a token shrinks the supply: the previous last index must now revert
+        lsp8Enumerable.burn(tokenId1, "");
+        _expectTokenAtOutOfBounds(1);
     }
 
     // Test enumeration maintains correct indices after minting
@@ -166,11 +202,7 @@ contract LSP8EnumerableTest is Test {
             tokenId2,
             "tokenId2 should remain at index 1"
         );
-        assertEq(
-            lsp8Enumerable.tokenAt(2),
-            bytes32(0),
-            "Index 2 should be empty"
-        );
+        _expectTokenAtOutOfBounds(2);
     }
 
     // Test no gaps in enumeration after burns
@@ -206,17 +238,13 @@ contract LSP8EnumerableTest is Test {
         assertEq(lsp8Enumerable.totalSupply(), 2);
         assertEq(lsp8Enumerable.tokenAt(0), tokenId1);
         assertEq(lsp8Enumerable.tokenAt(1), tokenId2);
-        assertEq(lsp8Enumerable.tokenAt(2), bytes32(0));
+        _expectTokenAtOutOfBounds(2);
     }
 
     // Test boundary conditions (index 0, last index)
     function test_BoundaryConditions() public {
         // Empty state
-        assertEq(
-            lsp8Enumerable.tokenAt(0),
-            bytes32(0),
-            "Index 0 should be empty initially"
-        );
+        _expectTokenAtOutOfBounds(0);
 
         // Mint single token
         lsp8Enumerable.mint(user1, tokenId1, true, "");
@@ -225,19 +253,11 @@ contract LSP8EnumerableTest is Test {
             tokenId1,
             "Index 0 should have tokenId1"
         );
-        assertEq(
-            lsp8Enumerable.tokenAt(1),
-            bytes32(0),
-            "Index 1 should be empty"
-        );
+        _expectTokenAtOutOfBounds(1);
 
         // Burn single token
         lsp8Enumerable.burn(tokenId1, "");
-        assertEq(
-            lsp8Enumerable.tokenAt(0),
-            bytes32(0),
-            "Index 0 should be empty after burn"
-        );
+        _expectTokenAtOutOfBounds(0);
     }
 
     // Test multiple burns
@@ -357,8 +377,9 @@ contract LSP8EnumerableTest is Test {
             );
         }
 
-        // Verify index beyond supply is empty
-        assertEq(lsp8Enumerable.tokenAt(expectedSupply), bytes32(0));
+        // Verify index beyond supply reverts
+        _expectTokenAtOutOfBounds(expectedSupply);
+        _expectTokenAtOutOfBounds(expectedSupply + 1);
     }
 
     function testFuzz_RandomBurns(uint256 seed) public {

@@ -1,6 +1,6 @@
 import { expect } from 'chai';
 import type { HardhatEthers, HardhatEthersSigner } from '@nomicfoundation/hardhat-ethers/types';
-import { hexlify, randomBytes, toBeHex, zeroPadValue } from 'ethers';
+import { hexlify, randomBytes } from 'ethers';
 
 import { LSP8EnumerableTester } from '../../types/ethers-contracts/index.js';
 
@@ -41,11 +41,11 @@ export const shouldBehaveLikeLSP8Enumerable = (
   });
 
   describe('when no minted tokens', () => {
-    it('should not get token', async () => {
+    it('should revert when querying index 0', async () => {
       const tokenSupply = await context.lsp8Enumerable.totalSupply();
-      expect(await context.lsp8Enumerable.tokenAt(tokenSupply)).to.equal(
-        zeroPadValue(toBeHex(BigInt(0)), 32),
-      );
+      await expect(context.lsp8Enumerable.tokenAt(tokenSupply))
+        .to.be.revertedWithCustomError(context.lsp8Enumerable, 'LSP8EnumerableIndexOutOfBounds')
+        .withArgs(tokenSupply, tokenSupply);
     });
   });
 
@@ -67,9 +67,25 @@ export const shouldBehaveLikeLSP8Enumerable = (
       await context.lsp8Enumerable.burn(tokenId);
       expect(await context.lsp8Enumerable.totalSupply()).to.equal(tokenSupply + BigInt(1));
       expect(await context.lsp8Enumerable.tokenAt(tokenSupply)).to.equal(hexlify(anotherTokenId));
-      expect(await context.lsp8Enumerable.tokenAt(tokenSupply + BigInt(1))).to.equal(
-        zeroPadValue(toBeHex(BigInt(0)), 32),
-      );
+      await expect(context.lsp8Enumerable.tokenAt(tokenSupply + BigInt(1)))
+        .to.be.revertedWithCustomError(context.lsp8Enumerable, 'LSP8EnumerableIndexOutOfBounds')
+        .withArgs(tokenSupply + BigInt(1), tokenSupply + BigInt(1));
+    });
+
+    it('should revert when querying an index equal to the total supply', async () => {
+      await context.lsp8Enumerable.mint(context.accounts.tokenReceiver.address, randomBytes(32));
+      const tokenSupply = await context.lsp8Enumerable.totalSupply();
+      await expect(context.lsp8Enumerable.tokenAt(tokenSupply))
+        .to.be.revertedWithCustomError(context.lsp8Enumerable, 'LSP8EnumerableIndexOutOfBounds')
+        .withArgs(tokenSupply, tokenSupply);
+    });
+
+    it('should revert when querying an index one larger than the total supply', async () => {
+      await context.lsp8Enumerable.mint(context.accounts.tokenReceiver.address, randomBytes(32));
+      const tokenSupply = await context.lsp8Enumerable.totalSupply();
+      await expect(context.lsp8Enumerable.tokenAt(tokenSupply + BigInt(1)))
+        .to.be.revertedWithCustomError(context.lsp8Enumerable, 'LSP8EnumerableIndexOutOfBounds')
+        .withArgs(tokenSupply + BigInt(1), tokenSupply);
     });
 
     it('should access by index after removed', async () => {
