@@ -55,8 +55,8 @@
   "dependencies": {
     "@erc725/smart-contracts-v8": "npm:@erc725/smart-contracts@8.0.1"
   },
-  "resolutions": {
-    "solidity-bytes-utils": "0.8.4"
+  "overrides": {
+    "solidity-bytes-utils": "0.8.3"
   },
   "devDependencies": {
     "@actions/github-script": "github:actions/github-script",

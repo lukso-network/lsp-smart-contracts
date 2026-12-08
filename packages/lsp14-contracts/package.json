@@ -65,9 +65,6 @@
     "@erc725/smart-contracts": "^7.0.0",
     "@lukso/lsp1-contracts": "~0.16.0"
   },
-  "resolutions": {
-    "solidity-bytes-utils": "0.8.4"
-  },
   "devDependencies": {
     "@lukso/hardhat-packager-v3": "*",
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3.0.0",

@@ -69,9 +69,6 @@
     "@lukso/lsp1-contracts": "~0.16.0",
     "@openzeppelin/contracts": "^4.9.6"
   },
-  "resolutions": {
-    "solidity-bytes-utils": "0.8.4"
-  },
   "devDependencies": {
     "@lukso/hardhat-packager-v3": "*",
     "@lukso/hardhat-verify-balance": "*",
