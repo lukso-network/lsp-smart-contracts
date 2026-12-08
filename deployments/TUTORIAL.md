@@ -1,6 +1,6 @@
 # Tutorial - Deploy a Universal Profile with the LSP23 Factory
 
-Use `LSP23LinkedContractsFactoryV2` (`0x2302222D55e2087a5e092E57e1D35Ed24C4123E3`) for new profiles. Use V1 (`0x2300000A84D25dF63081feAa37ba6b62C4c89a30`) only to re-create an existing V1 profile at the same address on another chain. Both versions have the same functions. See [V1 or V2?](../packages/lsp23-contracts/README.md#v1-or-v2).
+Use `LSP23LinkedContractsFactoryV2` (`0x2302222D55e2087a5e092E57e1D35Ed24C4123E3`). See the [LSP23 package README](../packages/lsp23-contracts/README.md#factory-address). The funding sent at creation is [not part of the address](../packages/lsp23-contracts/README.md#funding-is-not-part-of-the-address).
 
 Once singletons and implementations are deployed, create Universal Profile + Key Manager pairs using `deployERC1167Proxies`:
 
