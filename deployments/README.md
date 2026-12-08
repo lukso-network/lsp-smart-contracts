@@ -475,6 +475,7 @@ The [`validate-deployments-registry`](../.github/workflows/validate-deployments-
 
 1. the `CREATE2` address computed from `salt` and `creationBytecode` (deployed through the Nick Factory) equals the recorded `address`;
 2. the archived Standard JSON input recompiles to **exactly** the recorded `creationBytecode` and `bytecode`. A partial match (only the metadata hash differs) is a failure.
+3. `sourceCommit` is a full commit hash that exists in the repository.
 
 The recompilation is skipped only for the older entries that have no archived Standard JSON input, listed in `ENTRIES_WITHOUT_STD_JSON_INPUT` in [`python/contracts.py`](./python/contracts.py). Any new entry must come with its Standard JSON input in [`std-json-inputs/`](./std-json-inputs/).
 

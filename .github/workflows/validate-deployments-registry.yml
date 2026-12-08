@@ -2,7 +2,8 @@
 #
 # For every entry, the job fails unless:
 # - the CREATE2 address computed from `salt` and `creationBytecode` equals `address`;
-# - the archived Standard JSON input recompiles to exactly `creationBytecode` and `bytecode`.
+# - the archived Standard JSON input recompiles to exactly `creationBytecode` and `bytecode`;
+# - `sourceCommit` is a commit that exists in the repository.
 #
 # See `deployments/validate-registry.sh`.
 name: Validate deployments registry
@@ -31,6 +32,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # full history, so that the `sourceCommit` of every entry can be found
+          fetch-depth: 0
 
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2

@@ -1,5 +1,7 @@
 from pathlib import Path
 import json
+import re
+import subprocess
 import sys
 import argparse
 
@@ -127,7 +129,8 @@ class ContractRegistry:
         For each entry, check that:
         1. the CREATE2 address computed from `salt` and `creationBytecode` equals `address`;
         2. the archived Standard JSON input recompiles to exactly `creationBytecode`
-           and `bytecode` (no partial match accepted).
+           and `bytecode` (no partial match accepted);
+        3. `sourceCommit` is a full commit hash that exists in the repository.
 
         Check 2 is skipped only for the entries listed in ENTRIES_WITHOUT_STD_JSON_INPUT.
         """
@@ -166,6 +169,9 @@ class ContractRegistry:
             else:
                 errors.extend(self._validate_recompilation(entry))
 
+            # 3. Source commit
+            errors.extend(self._validate_source_commit(entry))
+
             if errors:
                 failures.append(option_name)
                 for error in errors:
@@ -184,6 +190,29 @@ class ContractRegistry:
     @staticmethod
     def _contract_option_name(name, entry):
         return f"{name}-v{version}" if (version := entry.get("version")) else name
+
+    @staticmethod
+    def _validate_source_commit(entry):
+        """Check that `sourceCommit` names a commit of the repository. Return a list of errors."""
+        source_commit = entry.get("sourceCommit")
+        if not source_commit:
+            return ["missing field: sourceCommit"]
+        if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
+            return [f"sourceCommit must be a full 40 characters lowercase commit hash: {source_commit}"]
+
+        result = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "cat-file", "-e", f"{source_commit}^{{commit}}"],
+            capture_output=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            return [
+                f"sourceCommit {source_commit} not found in the repository "
+                "(it must be pushed, and the clone must not be shallow)"
+            ]
+
+        print(f"   ✅ sourceCommit        : {source_commit}")
+        return []
 
     @classmethod
     def _validate_recompilation(cls, entry):

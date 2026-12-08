@@ -9,6 +9,8 @@ set -euo pipefail
 # 2. the archived Standard JSON input in `deployments/std-json-inputs/`
 #    recompiles to exactly the recorded `creationBytecode` and `bytecode`.
 #    A partial match (only the metadata hash differs) is a failure.
+# 3. `sourceCommit` is a full commit hash that exists in the repository
+#    (requires a clone with full history).
 #
 # Check 2 is skipped only for the older entries that have no archived Standard
 # JSON input (see `ENTRIES_WITHOUT_STD_JSON_INPUT` in `python/contracts.py`).
