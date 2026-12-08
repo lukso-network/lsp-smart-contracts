@@ -30,9 +30,7 @@ abstract contract LSP8EnumerableInitAbstract is
      */
     function tokenAt(uint256 index) public view returns (bytes32) {
         uint256 supply = totalSupply();
-        if (index >= supply) {
-            revert LSP8EnumerableIndexOutOfBounds(index, supply);
-        }
+        require(index < supply, LSP8EnumerableIndexOutOfBounds(index, supply));
         return _indexToken[index];
     }
 
