@@ -2,6 +2,7 @@
 pragma solidity ^0.8.4;
 
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
+import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 import {_KECCAK256_BYTES} from "@lukso/lsp2-contracts/contracts/LSP2Constants.sol";
 
 struct Link {
@@ -65,17 +66,94 @@ struct Images {
 
 // solhint-disable quotes
 
+/**
+ * @title LSP4Utils
+ * @dev Helpers to build LSP4 Metadata JSON on-chain.
+ *
+ * Every caller-supplied string is escaped with {escapeJSONString} before being placed
+ * between quotes, so the strings cannot add, change or break JSON keys. Bytes at or
+ * above 0x80 pass through unchanged, so callers must still supply valid UTF-8.
+ */
 library LSP4Utils {
     using Strings for uint256;
     using Strings for address;
+
+    /// @dev Prefix of the data URI returned by {toLSP4MetadataJSON}.
+    /// Must not contain any other `;` parameter (e.g. `charset`), as some clients
+    /// (e.g. erc725.js) only detect base64 when it directly follows the first `;`.
+    string internal constant _JSON_BASE64_DATA_URI_PREFIX =
+        "data:application/json;base64,";
+
+    /**
+     * @dev Escape `input` so it can be safely placed between double quotes in a JSON document
+     * (RFC 8259, section 7): `"` and `\` are backslash escaped, and control characters
+     * (U+0000 to U+001F) are escaped as `\b`, `\t`, `\n`, `\f`, `\r` or `\u00XX`.
+     * Returns `input` unchanged (no allocation) when nothing needs escaping.
+     */
+    function escapeJSONString(
+        string memory input
+    ) internal pure returns (string memory) {
+        bytes memory buffer = bytes(input);
+
+        uint256 extraLength;
+        for (uint256 index; index < buffer.length; ++index) {
+            uint8 char = uint8(buffer[index]);
+            if (_shortEscape(char) != 0) {
+                ++extraLength; // `\X`
+            } else if (char < 0x20) {
+                extraLength += 5; // `\u00XX`
+            }
+        }
+
+        if (extraLength == 0) return input;
+
+        bytes memory output = new bytes(buffer.length + extraLength);
+        uint256 cursor;
+        for (uint256 index; index < buffer.length; ++index) {
+            uint8 char = uint8(buffer[index]);
+            bytes1 shortEscape = _shortEscape(char);
+
+            if (shortEscape != 0) {
+                output[cursor] = "\\";
+                output[cursor + 1] = shortEscape;
+                cursor += 2;
+            } else if (char < 0x20) {
+                output[cursor] = "\\";
+                output[cursor + 1] = "u";
+                output[cursor + 2] = "0";
+                output[cursor + 3] = "0";
+                output[cursor + 4] = char < 0x10 ? bytes1("0") : bytes1("1");
+                output[cursor + 5] = bytes("0123456789abcdef")[char & 0x0f];
+                cursor += 6;
+            } else {
+                output[cursor] = bytes1(char);
+                ++cursor;
+            }
+        }
+
+        return string(output);
+    }
+
+    /// @dev Return the character following `\` in the two-character escape sequence of `char`
+    /// (RFC 8259), or `0x00` when `char` has none.
+    function _shortEscape(uint8 char) private pure returns (bytes1) {
+        if (char == 0x22) return '"';
+        if (char == 0x5c) return "\\";
+        if (char == 0x08) return "b";
+        if (char == 0x09) return "t";
+        if (char == 0x0a) return "n";
+        if (char == 0x0c) return "f";
+        if (char == 0x0d) return "r";
+        return 0;
+    }
 
     function toJSON(Link memory link) internal pure returns (string memory) {
         return
             string.concat(
                 '{"title":"',
-                link.title,
+                escapeJSONString(link.title),
                 '","url":"',
-                link.url,
+                escapeJSONString(link.url),
                 '"}'
             );
     }
@@ -98,11 +176,11 @@ library LSP4Utils {
         return
             string.concat(
                 '{"key":"',
-                attribute.key,
+                escapeJSONString(attribute.key),
                 '","value":"',
-                attribute.value,
+                escapeJSONString(attribute.value),
                 '","type":"',
-                attribute.valueType,
+                escapeJSONString(attribute.valueType),
                 '"}'
             );
     }
@@ -127,9 +205,9 @@ library LSP4Utils {
                 ',"height":',
                 image.height.toString(),
                 ',"url":"',
-                image.url,
+                escapeJSONString(image.url),
                 '","verification":{"method":"',
-                image.verification.method,
+                escapeJSONString(image.verification.method),
                 '","data":"',
                 uint256(image.verification.data).toHexString(32),
                 '"}}'
@@ -164,11 +242,11 @@ library LSP4Utils {
         return
             string.concat(
                 '{"url":"',
-                asset.url,
+                escapeJSONString(asset.url),
                 '","fileType":"',
-                asset.fileType,
+                escapeJSONString(asset.fileType),
                 '","verification":{"method":"',
-                asset.verification.method,
+                escapeJSONString(asset.verification.method),
                 '","data":"',
                 uint256(asset.verification.data).toHexString(32),
                 '"}}'
@@ -318,7 +396,11 @@ library LSP4Utils {
         );
     }
 
-    function toLSP4MetadataJSON(
+    /**
+     * @dev Build the LSP4 Metadata JSON document `{"LSP4Metadata":{...}}`.
+     * This is the content that must be hashed in a VerifiableURI.
+     */
+    function toLSP4MetadataJSONContent(
         string memory name,
         string memory description,
         Link[] memory links,
@@ -326,14 +408,13 @@ library LSP4Utils {
         Icons memory icons,
         Images memory images,
         Assets memory assets
-    ) public pure returns (string memory) {
+    ) internal pure returns (string memory) {
         return
-            // solhint-disable-next-line gas-small-strings
             string.concat(
-                'data:application/json;charset=UTF-8,{"LSP4Metadata":{"name":"',
-                name,
+                '{"LSP4Metadata":{"name":"',
+                escapeJSONString(name),
                 '","description":"',
-                description,
+                escapeJSONString(description),
                 '","links":[',
                 toJSON(links),
                 '],"attributes":[',
@@ -348,16 +429,105 @@ library LSP4Utils {
             );
     }
 
+    /**
+     * @dev Build the LSP4 Metadata JSON and return it as a base64 encoded data URI
+     * `data:application/json;base64,<base64(JSON)>`.
+     *
+     * @custom:warning To store it as a VerifiableURI, use {toLSP4MetadataVerifiableURI}:
+     * the hash must be computed over the JSON content, not over this data URI.
+     */
+    function toLSP4MetadataJSON(
+        string memory name,
+        string memory description,
+        Link[] memory links,
+        Attribute[] memory attributes,
+        Icons memory icons,
+        Images memory images,
+        Assets memory assets
+    ) internal pure returns (string memory) {
+        return
+            toJSONDataURI(
+                toLSP4MetadataJSONContent(
+                    name,
+                    description,
+                    links,
+                    attributes,
+                    icons,
+                    images,
+                    assets
+                )
+            );
+    }
+
+    /**
+     * @dev Build the LSP4 Metadata JSON and encode it as a VerifiableURI whose hash is
+     * `keccak256(JSON)` and whose URL is the base64 data URI of that JSON.
+     * The result can be set directly as the value of the `LSP4Metadata` data key.
+     */
+    function toLSP4MetadataVerifiableURI(
+        string memory name,
+        string memory description,
+        Link[] memory links,
+        Attribute[] memory attributes,
+        Icons memory icons,
+        Images memory images,
+        Assets memory assets
+    ) internal pure returns (bytes memory) {
+        string memory json = toLSP4MetadataJSONContent(
+            name,
+            description,
+            links,
+            attributes,
+            icons,
+            images,
+            assets
+        );
+        return toVerifiableURI(json, toJSONDataURI(json));
+    }
+
+    /**
+     * @dev Wrap `json` in a base64 encoded data URI `data:application/json;base64,...`.
+     */
+    function toJSONDataURI(
+        string memory json
+    ) internal pure returns (string memory) {
+        return
+            string.concat(
+                _JSON_BASE64_DATA_URI_PREFIX,
+                Base64.encode(bytes(json))
+            );
+    }
+
+    /**
+     * @dev Encode a VerifiableURI with keccak256 verification, where `data` is used as
+     * both the hashed content and the URL.
+     *
+     * @custom:warning `data` is hashed exactly as given. Clients verify the hash against the
+     * content behind the URL (for a data URI: its decoded payload), so do not pass a data URI
+     * here. Use {toVerifiableURI(string,string)} or {toLSP4MetadataVerifiableURI} instead.
+     */
     function toVerifiableURI(
         string memory data
+    ) internal pure returns (bytes memory verifiableURI) {
+        return toVerifiableURI(data, data);
+    }
+
+    /**
+     * @dev Encode a VerifiableURI with keccak256 verification: the hash is computed over
+     * `content` (e.g. a JSON file) and `url` is where this content can be retrieved
+     * (e.g. `ipfs://...` or a data URI from {toJSONDataURI}).
+     */
+    function toVerifiableURI(
+        string memory content,
+        string memory url
     ) internal pure returns (bytes memory verifiableURI) {
         return
             bytes.concat(
                 bytes2(0),
                 _KECCAK256_BYTES,
                 bytes2(0x0020),
-                keccak256(bytes(data)),
-                bytes(data)
+                keccak256(bytes(content)),
+                bytes(url)
             );
     }
 }
