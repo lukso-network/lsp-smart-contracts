@@ -135,7 +135,7 @@ contract LSP4MetadataTester {
         Assets memory assets
     ) public pure returns (string memory) {
         return
-            toLSP4MetadataJSON(
+            LSP4Utils.toLSP4MetadataJSON(
                 name,
                 description,
                 links,
@@ -146,9 +146,70 @@ contract LSP4MetadataTester {
             );
     }
 
+    function toLSP4MetadataJSONContent(
+        string memory name,
+        string memory description,
+        Link[] memory links,
+        Attribute[] memory attributes,
+        Icons memory icons,
+        Images memory images,
+        Assets memory assets
+    ) public pure returns (string memory) {
+        return
+            LSP4Utils.toLSP4MetadataJSONContent(
+                name,
+                description,
+                links,
+                attributes,
+                icons,
+                images,
+                assets
+            );
+    }
+
+    function toLSP4MetadataVerifiableURI(
+        string memory name,
+        string memory description,
+        Link[] memory links,
+        Attribute[] memory attributes,
+        Icons memory icons,
+        Images memory images,
+        Assets memory assets
+    ) public pure returns (bytes memory) {
+        return
+            LSP4Utils.toLSP4MetadataVerifiableURI(
+                name,
+                description,
+                links,
+                attributes,
+                icons,
+                images,
+                assets
+            );
+    }
+
+    function escapeJSONString(
+        string memory input
+    ) public pure returns (string memory) {
+        return LSP4Utils.escapeJSONString(input);
+    }
+
+    function toJSONDataURI(
+        string memory json
+    ) public pure returns (string memory) {
+        return LSP4Utils.toJSONDataURI(json);
+    }
+
     function toVerifiableURI(
         string memory data
     ) public pure returns (bytes memory verifiableUri) {
         return data.toVerifiableURI();
+    }
+
+    function toVerifiableURI(
+        string memory content,
+        string memory url
+    ) public pure returns (bytes memory verifiableUri) {
+        return LSP4Utils.toVerifiableURI(content, url);
     }
 }
