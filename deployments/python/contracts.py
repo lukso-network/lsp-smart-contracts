@@ -111,7 +111,12 @@ class ContractRegistry:
         if compiled_bytecode == expected_bytecode:
             print("Result : ✅ EXACT MATCH"); sys.exit(0)
         if strip_cbor_metadata(compiled_bytecode) == strip_cbor_metadata(expected_bytecode):
-            print("Result : ⚠️  PARTIAL MATCH (metadata hash differs)"); sys.exit(0)
+            # The executable code is identical, but the metadata hash is part of the
+            # creation bytecode, and therefore of the CREATE2 address. The archived
+            # input does not prove which sources produced the recorded bytecode.
+            print("Result : ❌ PARTIAL MATCH (metadata hash differs)")
+            print("         The Standard JSON input does not reproduce the recorded creationBytecode exactly.")
+            sys.exit(1)
         
         print(f"Result : ❌ MISMATCH (compiled={len(compiled_bytecode)} bytes, expected={len(expected_bytecode)} bytes)")
         sys.exit(1)
