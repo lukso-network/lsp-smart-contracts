@@ -68,6 +68,11 @@ optimizer_runs = 20000
 solc = "0.8.28"
 evm_version = "prague"
 
+[profile.lsp23]
+src = 'packages/lsp23-contracts/contracts'
+test = 'packages/lsp23-contracts/foundry'
+out = 'packages/lsp23-contracts/contracts/foundry_artifacts'
+
 [profile.lsp_smart_contracts]
 src = 'packages/lsp-smart-contracts/contracts'
 test = 'packages/lsp-smart-contracts/tests/foundry'

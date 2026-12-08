@@ -52,6 +52,7 @@
   },
   "scripts": {
     "build": "hardhat compile --show-stack-traces",
+    "build:foundry": "FOUNDRY_PROFILE=lsp23 forge build",
     "build:types": "wagmi generate",
     "build:package": "hardhat prepare-package",
     "build:js": "unbuild",
@@ -64,7 +65,8 @@
     "deploy:all": "npx hardhat ignition deploy ignition/modules/all.ts --verify",
     "deploy:all:standardized": "npx hardhat ignition deploy ignition/modules/standardized/all.ts --verify",
     "test": "hardhat test tests/*.test.ts",
-    "test:coverage": "hardhat test --coverage tests/*.test.ts"
+    "test:coverage": "hardhat test --coverage tests/*.test.ts",
+    "test:foundry": "FOUNDRY_PROFILE=lsp23 forge test -vvv"
   },
   "dependencies": {
     "@erc725/smart-contracts": "^7.0.0",

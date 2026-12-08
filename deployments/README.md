@@ -45,7 +45,7 @@ Below is the step-by-step procedure for deploying each contract on a new EVM cha
 
 ## Related documentation
 
-- [Deploy the LSP23 factory](../packages/lsp23-contracts/README.md#deploy-the-factory-on-a-new-chain) — copy-paste `cast` commands to deploy the V2 or V1 factory on its own.
+- [Deploy the LSP23 factory](../packages/lsp23-contracts/README.md#deploy-the-factory-on-a-new-chain) — copy-paste `cast` commands to deploy the factory on its own.
 - [SETTINGS.md](./SETTINGS.md) — deployment salts, compiler settings, initialization details, and `contracts.json` schema.
 - [TUTORIAL.md](./TUTORIAL.md) — guide to learn how to deploy a Universal Profile via the LSP23 factory once the smart contract infrastructure is on-chain.
 
@@ -62,7 +62,7 @@ There are two categories of contracts:
 
 ### 🏭 LSP23 Factory & Post-Deployment Modules
 
-The `LSP23LinkedContractsFactoryV2` is the central factory for deploying linked contract pairs. Use it for new profiles. The previous `LSP23LinkedContractsFactory` (V1) is only needed to re-create existing V1 profiles at the same addresses on another chain. See [V1 or V2?](../packages/lsp23-contracts/README.md#v1-or-v2) for the difference, and the [LSP23 package README](../packages/lsp23-contracts/README.md#deploy-the-factory-on-a-new-chain) for the full deployment transaction data.
+The `LSP23LinkedContractsFactoryV2` is the central factory for deploying linked contract pairs. The funding sent at creation is [not part of the address](../packages/lsp23-contracts/README.md#funding-is-not-part-of-the-address). See the [LSP23 package README](../packages/lsp23-contracts/README.md#deploy-the-factory-on-a-new-chain) for the full deployment transaction data.
 
 The `UniversalProfileInitPostDeploymentModule` is called by the LSP23 after deploying a UP + KeyManager proxy pair. Sets initial data keys via `delegatecall` on the UP, then transfers ownership to the KeyManager. See [deployment details](../packages/lsp23-contracts/contracts/modules/deployment-UP-init-module.md).
 
@@ -70,7 +70,6 @@ The `UniversalProfilePostDeploymentModule` is the same role as above, but for no
 
 | Contract                                 | Address                                      | Purpose                                                                  |
 | ---------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------ |
-| LSP23LinkedContractsFactory              | `0x2300000A84D25dF63081feAa37ba6b62C4c89a30` | Previous version, to re-create existing V1 profiles on other chains      |
 | LSP23LinkedContractsFactoryV2            | `0x2302222D55e2087a5e092E57e1D35Ed24C4123E3` | Factory for deploying linked contract pairs (UP + KeyManager)            |
 | UniversalProfileInitPostDeploymentModule | `0x000000000066093407b6704B89793beFfD0D8F00` | Sets initial data keys and transfers ownership after UP proxy deployment |
 | UniversalProfilePostDeploymentModule     | `0x0000005aD606bcFEF9Ea6D0BbE5b79847054BcD7` | Same as above but for non-proxy UP deployments                           |
