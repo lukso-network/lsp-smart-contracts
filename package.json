@@ -49,7 +49,7 @@
     "lint:solidity": "turbo lint:solidity",
     "test": "turbo test",
     "test:foundry": "turbo test:foundry --filter='!@lukso/lsp16-contracts'",
-    "test:coverage": "turbo test:coverage",
+    "test:coverage": "turbo test:coverage --concurrency=1",
     "test:benchmark": "turbo test:benchmark"
   },
   "dependencies": {
