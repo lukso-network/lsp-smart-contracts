@@ -42,6 +42,17 @@ jobs:
             exit 1
           fi
 
+      # Fail on high or critical advisories in the runtime (non-dev) dependency tree,
+      # which is what consumers of the published packages install. No exceptions here.
+      - name: 🔒 Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      # Audit the whole tree, dev tooling included. Fails on any high or critical advisory that is
+      # not listed, with a reason, in `.github/audit-allowlist.json` (advisories with no compatible
+      # upstream fix). Lower severities and stale allowlist entries are reported as warnings.
+      - name: 🔒 Audit all dependencies against the allowlist
+        run: node .github/scripts/checkAudit.mjs
+
       - name: 🎨 Run ESLint on JS/TS files
         run: npm run lint
 
@@ -59,7 +70,7 @@ jobs:
       # The PR comment is only created / updated for PRs opened from a branch of this repository,
       # as PRs opened from forks only get a read-only `GITHUB_TOKEN`.
       - name: 💬 Update PR Comment with Solhint Output
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           SOLHINT_EXIT_CODE: ${{ steps.solhint.outputs.exit-code }}
         with:
