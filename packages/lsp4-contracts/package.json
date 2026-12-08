@@ -69,7 +69,7 @@
   },
   "devDependencies": {
     "@lukso/hardhat-packager-v3": "*",
-    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3.0.0",
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
     "eslint-config-custom": "*",
     "hardhat": "^3.1.2"
   }

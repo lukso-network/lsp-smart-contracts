@@ -63,7 +63,7 @@
     "@openzeppelin/contracts": "^4.9.3"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3.0.0",
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
     "hardhat": "^3.1.2",
     "eslint-config-custom": "*"
   }
