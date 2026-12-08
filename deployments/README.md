@@ -33,6 +33,7 @@ Below is the step-by-step procedure for deploying each contract on a new EVM cha
     - [4 — ⛓️ Confirm the contract is on-chain](#4--️-confirm-the-contract-is-on-chain)
     - [5 — 📄 Verify the contract on Block explorer with the standard JSON input](#5---verify-the-contract-on-block-explorer-with-the-standard-json-input)
     - [6 — ✅ Confirm verification](#6---confirm-verification)
+  - [Registry validation (CI)](#registry-validation-ci)
   - [Per-chain deployment records](#per-chain-deployment-records)
     - [Deployment Record schema](#deployment-record-schema)
     - [Save records after broadcast](#save-records-after-broadcast)
@@ -467,6 +468,21 @@ curl -sS "https://sourcify.dev/server/v2/contract/$CHAIN_ID/$ADDRESS?fields=matc
 ```
 
 ---
+
+## Registry validation (CI)
+
+The [`validate-deployments-registry`](../.github/workflows/validate-deployments-registry.yml) workflow runs on every pull request that changes `deployments/`. It fails unless, for **every** entry of `contracts.json`:
+
+1. the `CREATE2` address computed from `salt` and `creationBytecode` (deployed through the Nick Factory) equals the recorded `address`;
+2. the archived Standard JSON input recompiles to **exactly** the recorded `creationBytecode` and `bytecode`. A partial match (only the metadata hash differs) is a failure.
+
+The recompilation is skipped only for the older entries that have no archived Standard JSON input, listed in `ENTRIES_WITHOUT_STD_JSON_INPUT` in [`python/contracts.py`](./python/contracts.py). Any new entry must come with its Standard JSON input in [`std-json-inputs/`](./std-json-inputs/).
+
+Run the same check locally from the repository root (needs `python3` and Foundry):
+
+```bash
+bash deployments/validate-registry.sh
+```
 
 ## Per-chain deployment records
 
