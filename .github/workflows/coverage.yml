@@ -11,14 +11,14 @@ env:
 on:
   pull_request:
     branches:
-      - "develop"
-    types:
-      - closed
+      - "main"
+
+permissions:
+  contents: read
 
 jobs:
   coverage:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.merged == true
     steps:
       - uses: actions/checkout@v4
 
@@ -29,18 +29,32 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        if: steps.build-cache.outputs.cache-hit != 'true'
         run: npm ci
 
-      # This will also generate the types used by the Chai tests
+      # The tests import the typed contract factories and constants of the other packages.
       - name: Build contract artifacts
-        run: npx hardhat compile
+        run: |
+          npm run build
+          npm run build:package
+          npm run build:types
+          npm run build:js
 
+      # Runs `hardhat test --coverage` in every package that has a `test:coverage` script.
       - name: Run tests with coverage
         run: npm run test:coverage
 
+      # Each package writes `coverage/lcov.info` with paths relative to the package.
+      # Prefix them with the package folder so that Coveralls can find the source files.
+      - name: Merge coverage reports
+        run: |
+          mkdir -p coverage
+          for report in packages/*/coverage/lcov.info; do
+            sed "s#^SF:#SF:${report%/coverage/lcov.info}/#" "$report"
+          done > coverage/lcov.info
+
       - name: Upload to Coveralls
-        uses: coverallsapp/github-action@master
+        uses: coverallsapp/github-action@v2
         with:
-          path-to-lcov: ./coverage/lcov.info
+          file: coverage/lcov.info
+          format: lcov
           github-token: ${{ secrets.GITHUB_TOKEN }}

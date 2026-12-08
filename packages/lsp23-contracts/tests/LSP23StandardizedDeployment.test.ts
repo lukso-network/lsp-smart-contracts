@@ -60,6 +60,9 @@ describe('LSP23 standardized deployment', function () {
   });
 
   it('builds the same V2 executable code in this package as the frozen bytecode', async function () {
+    // `hardhat test --coverage` compiles instrumented bytecode, which cannot match the frozen one.
+    if (process.env.HARDHAT_COVERAGE === 'true') this.skip();
+
     // Only the metadata differs: it hashes the source paths and the compiler settings.
     // Use the generated typechain factory: CI runs `build:package` before the tests,
     // which leaves only the packaged artifacts on disk.

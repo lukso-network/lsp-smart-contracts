@@ -60,7 +60,7 @@
     "lint": "eslint . --ext .ts,.js",
     "lint:solidity": "solhint 'contracts/**/*.sol' && prettier --check 'contracts/**/*.sol'",
     "test": "hardhat test --no-compile tests/*.test.ts",
-    "test:coverage": "hardhat coverage",
+    "test:coverage": "hardhat test --coverage tests/*.test.ts",
     "build:package": "hardhat prepare-package",
     "verify-balance": "npx hardhat verify-balance",
     "deploy": "npx hardhat ignition deploy --verify"
