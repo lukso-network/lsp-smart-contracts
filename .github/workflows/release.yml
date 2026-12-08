@@ -208,13 +208,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        network: ["luksoTestnet", "luksoMainnet"]
+        include:
+          - network: luksoTestnet
+            environment: testnet
+          - network: luksoMainnet
+            environment: mainnet
     runs-on: ubuntu-latest
-    env:
-      # 0x983aBC616f2442bAB7a917E6bb8660Df8b01F3bF
-      CONTRACT_VERIFICATION_TESTNET_PK: ${{ secrets.CONTRACT_VERIFICATION_TESTNET_PK }}
-      # 0xF0efeD8d49c0FA6CFC861Bf0311b6B3a4414e4b7
-      CONTRACT_VERIFICATION_MAINNET_PK: ${{ secrets.CONTRACT_VERIFICATION_MAINNET_PK }}
+    # Each network deploys from its own environment, so that protection rules
+    # (required reviewers, allowed branches) can be set per network in the repository settings.
+    environment: ${{ matrix.environment }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -229,10 +231,16 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
 
+      # The deployer private key is only available to this step (not to the checkout, Node.js and
+      # Foundry setup steps above), and each network only gets its own key.
       - name: Deploy & verify contracts on ${{ matrix.network }}
         env:
           RELEASE_OUTPUTS: ${{ needs.release-please.outputs.release_outputs_json }}
           NETWORK: ${{ matrix.network }}
+          # 0x983aBC616f2442bAB7a917E6bb8660Df8b01F3bF
+          CONTRACT_VERIFICATION_TESTNET_PK: ${{ matrix.network == 'luksoTestnet' && secrets.CONTRACT_VERIFICATION_TESTNET_PK || '' }}
+          # 0xF0efeD8d49c0FA6CFC861Bf0311b6B3a4414e4b7
+          CONTRACT_VERIFICATION_MAINNET_PK: ${{ matrix.network == 'luksoMainnet' && secrets.CONTRACT_VERIFICATION_MAINNET_PK || '' }}
         run: |
           printf '%s' "$RELEASE_OUTPUTS" > outputs.json
           node ./deploy-verify.mjs outputs.json "$NETWORK"
