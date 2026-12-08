@@ -63,7 +63,8 @@
     "deploy": "npx hardhat ignition deploy --verify",
     "deploy:all": "npx hardhat ignition deploy ignition/modules/all.ts --verify",
     "deploy:all:standardized": "npx hardhat ignition deploy ignition/modules/standardized/all.ts --verify",
-    "test": "hardhat test tests/*.test.ts"
+    "test": "hardhat test tests/*.test.ts",
+    "test:coverage": "hardhat test --coverage tests/*.test.ts"
   },
   "dependencies": {
     "@erc725/smart-contracts": "^7.0.0",

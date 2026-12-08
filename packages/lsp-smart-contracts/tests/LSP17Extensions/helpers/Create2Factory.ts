@@ -120,15 +120,8 @@ export class Create2Factory {
     });
     await tx.wait();
 
-    // TODO: this transaction keeps failing with the following error, although the deployment transaction
-    // for the Create2Factory has not changed:
-    // `Error: VM Exception while processing transaction: invalid opcode`
-
-    await this.provider.send('eth_sendTransaction', [
-      {
-        data: Create2Factory.factoryTx,
-      },
-    ]);
+    // `factoryTx` is a pre-signed (keyless) transaction: broadcast it as a raw transaction.
+    await this.provider.send('eth_sendRawTransaction', [Create2Factory.factoryTx]);
     if (!(await this._isFactoryDeployed())) {
       throw new Error('fatal: failed to deploy deterministic deployer');
     }

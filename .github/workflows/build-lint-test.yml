@@ -4,6 +4,9 @@ name: Node.js CI - Build + Lint + Test
 
 on: pull_request
 
+permissions:
+  contents: read
+
 jobs:
   build-lint-test:
     permissions:
@@ -17,11 +20,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
       - name: Use Node.js v24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.10.0"
           cache: "npm"
@@ -70,7 +73,7 @@ jobs:
       # The PR comment is only created / updated for PRs opened from a branch of this repository,
       # as PRs opened from forks only get a read-only `GITHUB_TOKEN`.
       - name: 💬 Update PR Comment with Solhint Output
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           SOLHINT_EXIT_CODE: ${{ steps.solhint.outputs.exit-code }}
         with:

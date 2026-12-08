@@ -61,7 +61,6 @@
     "lint": "eslint . --ext .ts,.js",
     "lint:solidity": "solhint 'contracts/**/*.sol' && prettier --check 'contracts/**/*.sol'",
     "test:foundry": "FOUNDRY_PROFILE=lsp11 forge test -vvvv",
-    "test:coverage": "hardhat coverage",
     "build:package": "hardhat prepare-package"
   },
   "dependencies": {

@@ -932,11 +932,11 @@ export const shouldBehaveLikeExecuteRelayCall = (
           });
 
           describe('(tx can be executed) `now` is greater than `startingTimestamp` and `now` is equal to `endingTimestamp`', () => {
-            it.skip('passes', async () => {
+            it('passes', async () => {
               const now = await context.networkHelpers.time.latest();
 
               const startingTimestamp = now - 1000;
-              const endingTimestamp = now;
+              const endingTimestamp = now + 1;
 
               const nonce = await context.keyManager.getNonce(signer.address, 10);
 
@@ -961,7 +961,7 @@ export const shouldBehaveLikeExecuteRelayCall = (
                 calldata,
               );
 
-              // await context.networkHelpers.time.setNextBlockTimestamp(now);
+              await context.networkHelpers.time.setNextBlockTimestamp(endingTimestamp);
 
               await context.keyManager
                 .connect(relayer)
@@ -1036,11 +1036,11 @@ export const shouldBehaveLikeExecuteRelayCall = (
           });
 
           describe('start timestamp = end timestamp = now', () => {
-            it.skip('passes', async () => {
+            it('passes', async () => {
               const now = await context.networkHelpers.time.latest();
 
-              const startingTimestamp = now;
-              const endingTimestamp = now;
+              const startingTimestamp = now + 1;
+              const endingTimestamp = now + 1;
 
               const nonce = await context.keyManager.getNonce(signer.address, 13);
               const validityTimestamps = createValidityTimestamps(
@@ -1064,7 +1064,7 @@ export const shouldBehaveLikeExecuteRelayCall = (
                 calldata,
               );
 
-              await context.networkHelpers.time.setNextBlockTimestamp(now);
+              await context.networkHelpers.time.setNextBlockTimestamp(endingTimestamp);
 
               await context.keyManager
                 .connect(relayer)

@@ -42,7 +42,7 @@
       "env": ["COVERAGE"]
     },
     "test:coverage": {
-      "dependsOn": ["build:js", "^test"],
+      "dependsOn": ["build:js"],
       "cache": false
     },
     "test:foundry": {

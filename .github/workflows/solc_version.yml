@@ -5,60 +5,46 @@ name: Solidity Compiler Versions
 
 on:
   workflow_dispatch:
-  push:
-    # Used to check before releasing
-    branches:
-      - "develop"
+  pull_request:
     # Only run when `.sol` files have been changed
     paths:
-      - "*.sol"
+      - "packages/*/contracts/**/*.sol"
 
-  pull_request:
-    paths:
-      - "*.sol"
+permissions:
+  contents: read
 
 jobs:
   solc_version:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: packages/lsp-smart-contracts
     strategy:
+      fail-fast: false
       matrix:
-        solc: [
-            "0.8.5",
-            "0.8.6",
-            "0.8.7",
-            "0.8.8",
-            "0.8.9",
-            "0.8.10",
-            "0.8.11",
-            "0.8.12",
-            "0.8.13",
-            "0.8.14",
-            "0.8.15",
-            "0.8.16",
-            # 0.8.17 skipped as default in hardhat.config.ts
-            "0.8.18",
-            "0.8.19",
-            "0.8.20",
-            "0.8.21",
-            "0.8.22",
-            "0.8.23",
-            "0.8.24",
-            "0.8.25",
-            "0.8.26",
-            "0.8.27",
-          ]
+        # Starts at 0.8.27: below it, some contracts with a lower `pragma solidity` import contracts
+        # that require `^0.8.27` (e.g. LSP1 delegates importing LSP7), so they cannot compile.
+        solc:
+          - "0.8.27"
+          - "0.8.28"
+          - "0.8.29"
+          - "0.8.30"
+          - "0.8.31"
+          - "0.8.32"
+          - "0.8.33"
+          - "0.8.34"
+          - "0.8.35"
+          - "0.8.36"
+          - "0.8.37"
+          - "0.8.38"
+          - "0.8.39"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js '24.x'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.x"
           cache: "npm"
 
+      # The contracts import the other packages and their dependencies from `node_modules/`.
       - name: 📦 Install dependencies
         run: npm ci
 
@@ -70,26 +56,26 @@ jobs:
           solc-select install ${{ matrix.solc }}
           solc-select use ${{ matrix.solc }}
 
-      - name: Compare versions to filter contracts to compile
-        uses: madhead/semver-utils@latest
-        id: comparison
-        with:
-          version: ${{ matrix.solc }}
-          compare-to: 0.8.12
-
-      # In the pattern matching of the `grep` command below, we use a path for LSP8 contracts with `pragma solidity ^0.8.12`
-      # instead of just the word "LSP8IdentifiableDigitalAsset" to prevent the whole `contracts/LSP8IdentifiableDigitalAsset/**/*.sol` folder from being discarded.
+      # Compile every contract of every package whose `pragma solidity ^0.8.x` allows this compiler version.
+      # A contract that allows it but imports a contract that requires a newer version makes the job fail.
+      # Mocks are only used by the tests and are not checked.
       - name: Compile Smart Contracts
         run: |
-          if [[ "<" == "${{ steps.comparison.outputs.comparison-result }}" ]]
-          then
-            solc $(ls contracts/**/*.sol | grep -v "Extension4337\|contracts/LSP8IdentifiableDigitalAsset/LSP8IdentifiableDigitalAsset") \
-              --allow-paths $(pwd)/node_modules/,$(pwd)/packages/ \
-              ../=$(pwd)/contracts/ \
-              @=node_modules/@ \
-              solidity-bytes-utils/=node_modules/solidity-bytes-utils/
-          else
-            solc contracts/**/*.sol \
-              @=node_modules/@ \
-              solidity-bytes-utils/=node_modules/solidity-bytes-utils/
-          fi;
+          patch=${SOLC_VERSION##*.}
+          files=()
+          while IFS= read -r file; do
+            min=$(grep -m1 -oE 'pragma solidity \^0\.8\.[0-9]+' "$file" | grep -oE '[0-9]+$' || true)
+            if [ -z "$min" ]; then
+              echo "::error file=$file::no 'pragma solidity ^0.8.x' statement found"
+              exit 1
+            fi
+            if [ "$min" -le "$patch" ]; then files+=("$file"); fi
+          done < <(git ls-files 'packages/*/contracts/*.sol' | grep -viE '/mocks?/')
+
+          echo "Compiling ${#files[@]} files with solc $SOLC_VERSION"
+          solc --base-path . --include-path node_modules \
+            @=node_modules/@ \
+            solidity-bytes-utils/=node_modules/solidity-bytes-utils/ \
+            "${files[@]}"
+        env:
+          SOLC_VERSION: ${{ matrix.solc }}

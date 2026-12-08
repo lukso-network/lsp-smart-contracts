@@ -63,7 +63,8 @@
     "format": "prettier --write .",
     "lint": "eslint . --ext .ts,.js",
     "lint:solidity": "solhint 'contracts/**/*.sol' && prettier --check 'contracts/**/*.sol'",
-    "build:package": "hardhat prepare-package"
+    "build:package": "hardhat prepare-package",
+    "test": "hardhat test --no-compile tests/*.test.ts"
   },
   "dependencies": {
     "@account-abstraction/contracts": "^0.6.0",

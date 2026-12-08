@@ -2,13 +2,16 @@
 name: Spellcheck
 on: [pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Check Grammar and Spelling errors
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -16,14 +19,14 @@ jobs:
         run: npm ci
 
       - name: Check spelling errors in code snippets 🔍
-        uses: codespell-project/actions-codespell@v2
+        uses: codespell-project/actions-codespell@e3258cca84ce02b0bb36a3d41f2c18f719a0cc1a # v2.4.3
         with:
           path: packages/lsp-smart-contracts/docs
           check_filenames: true
           ignore_words_list: datas
 
       - name: Output Spellcheck Results 📝
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Spellcheck Output
           path: spellcheck-output.txt

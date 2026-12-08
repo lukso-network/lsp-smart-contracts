@@ -633,7 +633,7 @@ export const shouldBehaveLikeLSP3 = (
           value: 5,
         });
 
-        expect(tx).to.emit(context.universalProfile, 'UniversalReceiver');
+        await expect(tx).to.emit(context.universalProfile, 'UniversalReceiver');
 
         const result =
           await universalReceiverDelegateLYX.lastValueReceived(universalProfileAddress);
@@ -648,7 +648,7 @@ export const shouldBehaveLikeLSP3 = (
           to: universalProfileAddress,
         });
 
-        expect(tx).to.not.emit(context.universalProfile, 'UniversalReceiver');
+        await expect(tx).to.not.emit(context.universalProfile, 'UniversalReceiver');
 
         const result =
           await universalReceiverDelegateLYX.lastValueReceived(universalProfileAddress);
@@ -665,7 +665,7 @@ export const shouldBehaveLikeLSP3 = (
           value: 7,
         });
 
-        expect(tx).to.emit(context.universalProfile, 'UniversalReceiver');
+        await expect(tx).to.emit(context.universalProfile, 'UniversalReceiver');
 
         const result =
           await universalReceiverDelegateLYX.lastValueReceived(universalProfileAddress);
@@ -700,8 +700,9 @@ export const shouldBehaveLikeLSP3 = (
           value: 10,
         });
 
-        expect(tx).to.emit(context.universalProfile, 'UniversalReceiver');
-        expect(tx).to.emit(emitEventExtension, 'EventEmittedInExtension');
+        await expect(tx)
+          .to.emit(context.universalProfile, 'UniversalReceiver')
+          .to.emit(emitEventExtension, 'EventEmittedInExtension');
 
         const result =
           await universalReceiverDelegateLYX.lastValueReceived(universalProfileAddress);

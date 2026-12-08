@@ -616,7 +616,6 @@ export const shouldBehaveLikePermissionSetData = (buildContext: () => Promise<LS
 
       // define UPs
       aliceUP = context.universalProfile;
-      aliceKeyManager = context.keyManager;
 
       bobUP = await new UniversalProfile__factory(bobMainController).deploy(
         bobMainController.address,

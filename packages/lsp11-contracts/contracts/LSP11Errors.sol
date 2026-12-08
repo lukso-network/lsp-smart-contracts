@@ -57,20 +57,6 @@ error ThresholdExceedsGuardianNumber(address account, uint256 threshold);
 error GuardianNumberCannotGoBelowThreshold(address account, uint256 threshold);
 
 /**
- * @dev The secret guardian hash already exists for the account.
- * @param account The account trying to add the secret guardian.
- * @param secretGuardian The secret guardian hash that already exists.
- */
-error SecretGuardianAlreadyExists(address account, bytes32 secretGuardian);
-
-/**
- * @dev The specified secret guardian hash does not exist for the account.
- * @param account The account trying to remove the secret guardian.
- * @param secretGuardian The secret guardian hash that was not found.
- */
-error SecretGuardianNotFound(address account, bytes32 secretGuardian);
-
-/**
  * @dev Guardian is not authorized to vote for the account.
  * @param account The account for which the vote is being cast.
  * @param recoverer the caller
@@ -100,13 +86,6 @@ error CannotVoteToAddressTwice(
     address guardian,
     address guardianVotedAddress
 );
-
-/**
- * @dev The voted address did not meet the recovery requirements.
- * @param account The account for which recovery is being attempted.
- * @param votedAddress The address that was voted for recovery.
- */
-error InvalidRecovery(address account, address votedAddress);
 
 /**
  * @dev The commitment provided is not valid.
