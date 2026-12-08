@@ -22,25 +22,22 @@ jobs:
     environment: publish
 
     steps:
-      - uses: google-github-actions/release-please-action@v3
+      # Manifest mode is the default when release-type is unset. Per-package
+      # options and changelog sections live in release-please-config.json.
+      - uses: googleapis/release-please-action@21a2b05a5faf3c5fea4996318c611f7d506ce848 # v5.0.1
         id: release
         with:
-          release-type: node
-          package-name: "@lukso/lsp-smart-contracts"
-          bump-minor-pre-major: true
-          default-branch: main
-          changelog-types: '[{"type": "feat!","section":"BREAKING CHANGES","hidden": false},{"type": "refactor!","section":"BREAKING CHANGES","hidden": false},{"type": "build!","section":"BREAKING CHANGES","hidden": false},{"type":"feat","section":"Features","hidden":false},{"type":"fix","section":"Bug Fixes","hidden":false},{"type":"chore","section":"Miscellaneous","hidden":false}]'
-          command: manifest
+          target-branch: main
 
       # The logic below handles the npm publication.
       # The `if` statements ensure that a publication only occurs when
       # a new release is created:
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: ${{ steps.release.outputs.releases_created }}
 
       - name: Use Node.js v24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ steps.release.outputs.releases_created }}
         with:
           node-version: "24.x"
@@ -100,17 +97,17 @@ jobs:
       # 0xF0efeD8d49c0FA6CFC861Bf0311b6B3a4414e4b7
       CONTRACT_VERIFICATION_MAINNET_PK: ${{ secrets.CONTRACT_VERIFICATION_MAINNET_PK }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
 
       - name: Use Node.js v22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22.x"
 
       - name: Install Foundry
-        uses: foundry-rs/foundry-toolchain@v1
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
 
       - name: Deploy & verify contracts on ${{ matrix.network }}
         run: |
