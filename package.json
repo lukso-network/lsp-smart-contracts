@@ -59,6 +59,8 @@
   "overrides": {
     "solidity-bytes-utils": "0.8.3",
     "ws": "^8.23.0",
+    "glob@^13": "^14.0.8",
+    "minimatch@^10": "^11.0.8",
     "@actions/http-client": {
       "undici": "^6.29.2"
     }
