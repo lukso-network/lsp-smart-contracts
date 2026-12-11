@@ -35,31 +35,24 @@ jobs:
       - name: 🎨 Run ESLint on JS/TS files
         run: npm run lint
 
+      # Runs `solhint` + `prettier` on the Solidity files of each package, and reports the issues as:
+      # - annotations in the "Files changed" tab of the PR (for the files changed in the PR)
+      # - a report in the job summary
+      # - a PR comment, with a toggle per package. Only created / updated for PRs opened from a branch
+      #   of this repository, as PRs opened from forks only get a read-only `GITHUB_TOKEN`.
+      #
+      # Lint failures do not fail this step, so that the build + tests still run (see last step).
       - name: 🔍 Run Solidity Linter
         id: solhint
-        run: |
-          # Run lint and save output to a file
-          # Keep the exit code, so that lint failures still fail the job (see last step)
-          exit_code=0
-          npm run lint:solidity > solhint-output.txt || exit_code=$?
-          cat solhint-output.txt
-          echo "exit-code=$exit_code" >> "$GITHUB_OUTPUT"
-
-      # The report is always added to the job summary.
-      # The PR comment is only created / updated for PRs opened from a branch of this repository,
-      # as PRs opened from forks only get a read-only `GITHUB_TOKEN`.
-      - name: 💬 Update PR Comment with Solhint Output
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          SOLHINT_EXIT_CODE: ${{ steps.solhint.outputs.exit-code }}
         with:
           script: |
             // Build the TS script
             const { build } = require("unbuild");
-            await build("./.github/scripts", false, {entries: ["./parseSolhintOutput.ts"], outDir: "./"});
+            await build("./.github/scripts", false, {entries: ["./lintSolidity.ts"], outDir: "./"});
             // Run the script
-            const { githubScript: parseSolhintOutput } = require("./.github/scripts/parseSolhintOutput.mjs");
-            await parseSolhintOutput({github, context, core});
+            const { githubScript: lintSolidity } = require("./.github/scripts/lintSolidity.mjs");
+            await lintSolidity({github, context, core});
 
       # This will also generate the types and the files with the constants used by the Chai tests
       # The turbo configs in `turbo.json` is setup to run `npm run build` command first before `npm run build:js`.
@@ -90,6 +83,6 @@ jobs:
           SOLHINT_EXIT_CODE: ${{ steps.solhint.outputs.exit-code }}
         run: |
           if [ "$SOLHINT_EXIT_CODE" != "0" ]; then
-            echo "::error::Solidity Linter failed with exit code ${SOLHINT_EXIT_CODE:-unknown}. See the '🔍 Run Solidity Linter' step for details."
+            echo "::error::Solidity Linter failed with exit code ${SOLHINT_EXIT_CODE:-unknown}. See the Solidity Lint Report in the PR comment or the job summary."
             exit "${SOLHINT_EXIT_CODE:-1}"
           fi
