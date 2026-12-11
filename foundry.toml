@@ -26,6 +26,13 @@ src = 'packages/lsp2-contracts/contracts'
 test = 'packages/lsp2-contracts/foundry'
 out = 'packages/lsp2-contracts/contracts/foundry_artifacts'
 
+[profile.lsp4]
+src = 'packages/lsp4-contracts/contracts'
+test = 'packages/lsp4-contracts/foundry'
+out = 'packages/lsp4-contracts/contracts/foundry_artifacts'
+solc = "0.8.27"
+via_ir = true
+
 [profile.lsp6]
 src = 'packages/lsp6-contracts/contracts'
 test = 'packages/lsp6-contracts/foundry'

@@ -567,9 +567,10 @@ describe('testing LSP4MetadataTester', () => {
     );
   });
 
-  it.skip('testing `toLSP4MetadataJSON(...)`', async () => {
-    const name = 'Some Name';
-    const desription = 'Some Description';
+  it('testing `toLSP4MetadataJSON(...)`', async () => {
+    // contains characters that must be escaped in JSON (`"`, `\\`, `\n`) or encoded in a data URI (`#`, `%`)
+    const name = 'Some "Name" #1 100%';
+    const desription = 'Some\nDescription \\ with a backslash';
 
     // Sample Verification Data
     const verificationExample = {
@@ -717,8 +718,72 @@ describe('testing LSP4MetadataTester', () => {
       assets,
     );
 
-    console.log(result);
+    const prefix = 'data:application/json;base64,';
+    expect(result.startsWith(prefix)).to.be.true;
 
-    // expect(result).to.equal(data);
+    const json = Buffer.from(result.slice(prefix.length), 'base64').toString('utf8');
+    const metadata = JSON.parse(json).LSP4Metadata;
+
+    expect(Object.keys(metadata)).to.deep.equal([
+      'name',
+      'description',
+      'links',
+      'attributes',
+      'icon',
+      'images',
+      'assets',
+    ]);
+    expect(metadata.name).to.equal(name);
+    expect(metadata.description).to.equal(desription);
+    expect(metadata.links).to.deep.equal(links);
+    expect(metadata.attributes).to.deep.equal(
+      attributes.map(({ key, value, valueType }) => ({ key, value, type: valueType })),
+    );
+
+    expect(
+      await lspMetadataTester.toLSP4MetadataJSONContent(
+        name,
+        desription,
+        links,
+        attributes,
+        icons,
+        images,
+        assets,
+      ),
+    ).to.equal(json);
+
+    // the VerifiableURI hash must be computed over the JSON content, not over the data URI
+    const verifiableURI = await lspMetadataTester.toLSP4MetadataVerifiableURI(
+      name,
+      desription,
+      links,
+      attributes,
+      icons,
+      images,
+      assets,
+    );
+
+    expect(verifiableURI).to.equal(
+      concat([
+        toBeHex(0, 2),
+        hexlify(keccak256(toUtf8Bytes('keccak256(bytes)'))).substring(0, 10),
+        toBeHex(32, 2),
+        keccak256(toUtf8Bytes(json)),
+        toUtf8Bytes(result),
+      ]),
+    );
+  });
+
+  it('testing `toJSON(Attribute)` cannot inject a new attribute', async () => {
+    const payload = 'string"},{"key":"verified","value":"true","type":"boolean';
+    const result = await lspMetadataTester['toJSON((string,string,string))']({
+      key: 'rarity',
+      value: 'common',
+      valueType: payload,
+    });
+
+    expect(JSON.parse(`[${result}]`)).to.deep.equal([
+      { key: 'rarity', value: 'common', type: payload },
+    ]);
   });
 });
