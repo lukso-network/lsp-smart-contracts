@@ -16,6 +16,8 @@ The factory has the same address on every chain where it is deployed. It is depl
 
 The factory deploys two linked ERC1167 proxies, for example a Universal Profile (the primary contract) and its Key Manager (the secondary contract). It computes both addresses in advance from a salt that includes the primary contract's initialization calldata.
 
+[Who can call `executePostDeployment`](./contracts/modules/README.md#who-can-call-executepostdeployment), and [how to use the post-deployment modules outside the factory](./contracts/modules/README.md#using-the-modules-outside-the-lsp23-factory), is documented in [contracts/modules/README.md](./contracts/modules/README.md#additional-notes).
+
 ## Funding is not part of the address
 
 `fundingAmount` (primary and secondary) is intentionally not included in the salt. The same deployment gets the same addresses on every chain, whether it sends 100 LYX, 0.01 ETH or nothing at creation. Otherwise a profile funded on one chain would need exactly the same amount of native tokens on every other chain.
