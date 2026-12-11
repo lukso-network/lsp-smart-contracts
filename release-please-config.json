@@ -248,5 +248,13 @@
       "prerelease-type": "rc"
     }
   },
+  "changelog-sections": [
+    { "type": "feat!", "section": "BREAKING CHANGES", "hidden": false },
+    { "type": "refactor!", "section": "BREAKING CHANGES", "hidden": false },
+    { "type": "build!", "section": "BREAKING CHANGES", "hidden": false },
+    { "type": "feat", "section": "Features", "hidden": false },
+    { "type": "fix", "section": "Bug Fixes", "hidden": false },
+    { "type": "chore", "section": "Miscellaneous", "hidden": false }
+  ],
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json"
 }

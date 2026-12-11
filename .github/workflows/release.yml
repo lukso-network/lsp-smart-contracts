@@ -4,58 +4,102 @@ on:
   push:
     branches:
       - "main"
+  # Manual retry of a publication that failed, without creating a dummy release.
+  # Run it from `main`. Versions that are already on npm are skipped, and a version
+  # is only published if its release tag exists. The packages are built from the commit
+  # of their release tag, not from the latest commit of `main`.
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: 'Workspaces to publish again, separated by spaces (e.g. "packages/lsp7-contracts packages/lsp8-contracts")'
+        required: true
+        type: string
 
-permissions:
-  contents: write
-  pull-requests: write
-  id-token: write
+# Two runs of this workflow never run at the same time (e.g. two merges on `main` in a row):
+# the second run waits for the first to finish, and a running release is never cancelled.
+# This is about workflow runs, not packages. Within one run, all the packages are released
+# together, and a package that fails to publish does not block the others (see `publish.mjs`).
+concurrency:
+  group: release
+  cancel-in-progress: false
 
+# No permissions by default: each job below declares the minimum it needs.
+permissions: {}
+
+# Order of the jobs:
+#
+#   plan -> build (build, test, pack) -> release-please (tags + GitHub releases) -> publish (npm)
+#
+# Nothing is made public before the packages were built, tested and packed. If `publish` fails,
+# use "Re-run failed jobs" (the tarballs of the run are reused), or start the workflow manually.
 jobs:
-  release-please:
+  # Lists the workspaces to release: the ones whose current version has no release tag yet
+  # (the release pull request was just merged), or the ones requested for a manual retry.
+  plan:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
     outputs:
-      # GitHub Actions job-level outputs only accept scalars, so expose
-      # `releases_created` directly and stringify the full step-outputs
-      # mapping as JSON for downstream jobs that iterate over per-package keys.
-      releases_created: ${{ steps.release.outputs.releases_created }}
-      release_outputs_json: ${{ toJSON(steps.release.outputs) }}
+      packages: ${{ steps.plan.outputs.packages }}
+      # The commit to build: the commit of this run, or the commit of the release tag on a manual retry.
+      commit: ${{ steps.plan.outputs.commit }}
     runs-on: ubuntu-latest
-    environment: publish
 
     steps:
-      - uses: google-github-actions/release-please-action@v3
-        id: release
-        with:
-          release-type: node
-          package-name: "@lukso/lsp-smart-contracts"
-          bump-minor-pre-major: true
-          default-branch: main
-          changelog-types: '[{"type": "feat!","section":"BREAKING CHANGES","hidden": false},{"type": "refactor!","section":"BREAKING CHANGES","hidden": false},{"type": "build!","section":"BREAKING CHANGES","hidden": false},{"type":"feat","section":"Features","hidden":false},{"type":"fix","section":"Bug Fixes","hidden":false},{"type":"chore","section":"Miscellaneous","hidden":false}]'
-          command: manifest
-
-      # The logic below handles the npm publication.
-      # The `if` statements ensure that a publication only occurs when
-      # a new release is created:
-
-      - uses: actions/checkout@v4
-        if: ${{ steps.release.outputs.releases_created }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js v24
-        uses: actions/setup-node@v4
-        if: ${{ steps.release.outputs.releases_created }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.x"
-          registry-url: "https://registry.npmjs.org"
-          scope: "@lukso"
+
+      - name: List the packages to release
+        id: plan
+        env:
+          REQUESTED_PACKAGES: ${{ inputs.packages }}
+        run: node ./publish.mjs plan
+
+  # Building and publishing are split in two jobs, so that the code that runs during
+  # install and build (dependencies, build scripts) never runs in the job that can
+  # obtain the npm identity token.
+  build:
+    needs: plan
+    if: ${{ needs.plan.outputs.packages != '[]' }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+          persist-credentials: false
+
+      # The release scripts always come from the commit of this run, also when an older
+      # commit is built (manual retry), which may not have them or have an older version.
+      - name: Checkout the release scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: .release-tools
+          sparse-checkout: |
+            publish.mjs
+            release-please-config.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Use Node.js v24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.x"
           cache: "npm"
 
-      # Trusted publishing (OIDC) requires npm >= 11.5.1. Pin to npm 11: npm 12 (now `latest`) refuses
-      # git dependencies by default (EALLOWGIT), and the lockfile has one (ethereumjs-abi), so `npm ci` fails.
-      - name: Upgrade npm
-        if: ${{ steps.release.outputs.releases_created }}
-        run: npm install -g npm@11
+      # Stay on npm 11: npm 12 (now `latest`) refuses git dependencies by default (EALLOWGIT),
+      # and the lockfile has one (`@actions/github-script`, a dev dependency), so `npm ci` fails.
+      # Pinned to an exact version, so that a release never runs on an npm version nobody tried.
+      - name: Install pinned npm version
+        run: npm install -g npm@11.21.3
 
       - name: Install Dependencies
-        if: ${{ steps.release.outputs.releases_created }}
         run: npm ci
 
       # `npm run build:package` will generate the artifacts with abis for release (artifacts/*.json)
@@ -70,52 +114,152 @@ jobs:
       #   - state variables (`StateVariables`)
       #   - the typed ABIs that can be exported in ESM / common JS
       - name: Prepare artifacts to publish
-        if: ${{ steps.release.outputs.releases_created }}
         run: |
           npm run build
-          npm run build:package 
+          npm run build:package
           npm run build:types
           npm run build:js
 
+      - name: Run tests for each package
+        run: npm run test
+
+      - name: Pack the packages to release
+        env:
+          RELEASE_PACKAGES: ${{ needs.plan.outputs.packages }}
+        run: node ./.release-tools/publish.mjs pack tarballs
+
+      - name: 📤 Upload the tarballs for the publish job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-tarballs
+          path: tarballs/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # Creates the tags and GitHub releases when the release pull request is merged, and keeps the
+  # release pull request up to date otherwise. Only runs once `build` passed (or had nothing to do).
+  release-please:
+    needs: [plan, build]
+    if: >-
+      ${{
+        !cancelled() &&
+        github.event_name == 'push' &&
+        needs.plan.result == 'success' &&
+        (needs.build.result == 'success' || needs.build.result == 'skipped')
+      }}
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      # GitHub Actions job-level outputs only accept scalars, so expose
+      # `releases_created` directly and stringify the full step-outputs
+      # mapping as JSON for downstream jobs that iterate over per-package keys.
+      #
+      # This JSON contains the release notes, which are built from commit subjects.
+      # Treat it as untrusted text: only ever hand it to a step through `env:`,
+      # never by writing `${{ ... }}` inside a `run:` script.
+      releases_created: ${{ steps.release.outputs.releases_created }}
+      release_outputs_json: ${{ toJSON(steps.release.outputs) }}
+    runs-on: ubuntu-latest
+
+    steps:
+      # Manifest mode is the default when release-type is unset. Per-package
+      # options and changelog sections live in release-please-config.json.
+      - uses: googleapis/release-please-action@21a2b05a5faf3c5fea4996318c611f7d506ce848 # v5.0.1
+        id: release
+        with:
+          target-branch: main
+
+  # Only publishes the tarballs built above: no dependency is installed and no build script runs here.
+  publish:
+    needs: [plan, build, release-please]
+    # `release-please` is skipped on a manual retry.
+    if: >-
+      ${{
+        !cancelled() &&
+        needs.build.result == 'success' &&
+        (needs.release-please.result == 'success' || needs.release-please.result == 'skipped')
+      }}
+    environment: publish
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js v24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.x"
+          registry-url: "https://registry.npmjs.org"
+          scope: "@lukso"
+
+      # Trusted publishing (OIDC) requires npm >= 11.5.1.
+      - name: Install pinned npm version
+        run: npm install -g npm@11.21.3
+
+      - name: 📥 Download the tarballs built by the build job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-tarballs
+          path: tarballs
+
+      # A version is only published if its release tag points to the commit it was built from.
       - name: Publish on NPM
-        if: ${{ steps.release.outputs.releases_created }}
-        run: |
-          (cat <<END > outputs.json
-          ${{toJSON(steps.release.outputs)}}
-          END
-          )
-          node ./publish.mjs outputs.json
+        env:
+          BUILD_COMMIT: ${{ needs.plan.outputs.commit }}
+        run: node ./publish.mjs publish tarballs
 
   deploy-verify:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created }}
+    if: >-
+      ${{
+        !cancelled() &&
+        needs.release-please.result == 'success' &&
+        needs.release-please.outputs.releases_created == 'true'
+      }}
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
-        network: ["luksoTestnet", "luksoMainnet"]
+        include:
+          - network: luksoTestnet
+            environment: testnet
+          - network: luksoMainnet
+            environment: mainnet
     runs-on: ubuntu-latest
-    env:
-      # 0x983aBC616f2442bAB7a917E6bb8660Df8b01F3bF
-      CONTRACT_VERIFICATION_TESTNET_PK: ${{ secrets.CONTRACT_VERIFICATION_TESTNET_PK }}
-      # 0xF0efeD8d49c0FA6CFC861Bf0311b6B3a4414e4b7
-      CONTRACT_VERIFICATION_MAINNET_PK: ${{ secrets.CONTRACT_VERIFICATION_MAINNET_PK }}
+    # Each network deploys from its own environment, so that protection rules
+    # (required reviewers, allowed branches) can be set per network in the repository settings.
+    environment: ${{ matrix.environment }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
+          persist-credentials: false
 
-      - name: Use Node.js v22
-        uses: actions/setup-node@v4
+      - name: Use Node.js v24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22.x"
+          node-version: "24.x"
 
       - name: Install Foundry
-        uses: foundry-rs/foundry-toolchain@v1
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
 
+      # The deployer private key is only available to this step (not to the checkout, Node.js and
+      # Foundry setup steps above), and each network only gets its own key.
       - name: Deploy & verify contracts on ${{ matrix.network }}
+        env:
+          RELEASE_OUTPUTS: ${{ needs.release-please.outputs.release_outputs_json }}
+          NETWORK: ${{ matrix.network }}
+          # 0x983aBC616f2442bAB7a917E6bb8660Df8b01F3bF
+          CONTRACT_VERIFICATION_TESTNET_PK: ${{ matrix.network == 'luksoTestnet' && secrets.CONTRACT_VERIFICATION_TESTNET_PK || '' }}
+          # 0xF0efeD8d49c0FA6CFC861Bf0311b6B3a4414e4b7
+          CONTRACT_VERIFICATION_MAINNET_PK: ${{ matrix.network == 'luksoMainnet' && secrets.CONTRACT_VERIFICATION_MAINNET_PK || '' }}
         run: |
-          (cat <<'END' > outputs.json
-          ${{ needs.release-please.outputs.release_outputs_json }}
-          END
-          )
-          node ./deploy-verify.mjs outputs.json ${{ matrix.network }}
+          printf '%s' "$RELEASE_OUTPUTS" > outputs.json
+          node ./deploy-verify.mjs outputs.json "$NETWORK"
