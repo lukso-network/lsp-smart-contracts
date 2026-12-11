@@ -2,9 +2,7 @@
 pragma solidity ^0.8.11;
 
 // libraries
-import {
-    ERC165Checker
-} from "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol";
+import {ERC165Checker} from "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol";
 import {LSP2Utils} from "@lukso/lsp2-contracts/contracts/LSP2Utils.sol";
 
 // constants
@@ -123,7 +121,7 @@ library LSP1Utils {
             revert LSP1NotEnoughGasForNotification(forwardedGas);
         }
 
-        // solhint-disable-next-line no-inline-assembly
+        // solhint-disable no-inline-assembly
         /// @solidity memory-safe-assembly
         assembly {
             // `retOffset` and `retSize` are set to 0, so no returned data is copied into memory
