@@ -61,7 +61,14 @@ function parseArgs(argv) {
   };
 }
 
-function runCommand(command, args, env = process.env) {
+// Environment given to child processes (forge, verification script): the deployer private keys
+// are removed from it. Only `forge script --broadcast` receives the key, as an argument.
+const CHILD_ENV = { ...process.env };
+for (const { privateKeyEnv } of Object.values(NETWORKS)) {
+  delete CHILD_ENV[privateKeyEnv];
+}
+
+function runCommand(command, args, env = CHILD_ENV) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, {
       cwd: REPO_ROOT,
@@ -213,7 +220,7 @@ async function main() {
     }
 
     const deployRes = await runCommand('forge', forgeArgs, {
-      ...process.env,
+      ...CHILD_ENV,
       FOUNDRY_PROFILE: 'deployments',
       CONTRACT_TO_DEPLOY: target.id,
     });
