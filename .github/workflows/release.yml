@@ -14,7 +14,10 @@ on:
         required: true
         type: string
 
-# Releases never run in parallel and a running release is never cancelled.
+# Two runs of this workflow never run at the same time (e.g. two merges on `main` in a row):
+# the second run waits for the first to finish, and a running release is never cancelled.
+# This is about workflow runs, not packages. Within one run, all the packages are released
+# together, and a package that fails to publish does not block the others (see `publish.mjs`).
 concurrency:
   group: release
   cancel-in-progress: false
@@ -75,7 +78,7 @@ jobs:
           cache: "npm"
 
       # Stay on npm 11: npm 12 (now `latest`) refuses git dependencies by default (EALLOWGIT),
-      # and the lockfile has one (ethereumjs-abi), so `npm ci` fails.
+      # and the lockfile has one (`@actions/github-script`, a dev dependency), so `npm ci` fails.
       # Pinned to an exact version, so that a release never runs on an npm version nobody tried.
       - name: Install pinned npm version
         run: npm install -g npm@11.21.3
@@ -109,7 +112,8 @@ jobs:
           RELEASE_PACKAGES: ${{ needs.plan.outputs.packages }}
         run: node ./publish.mjs pack tarballs
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: 📤 Upload the tarballs for the publish job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-tarballs
           path: tarballs/*.tgz
@@ -182,7 +186,8 @@ jobs:
       - name: Install pinned npm version
         run: npm install -g npm@11.21.3
 
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - name: 📥 Download the tarballs built by the build job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: npm-tarballs
           path: tarballs
@@ -216,10 +221,10 @@ jobs:
           submodules: recursive
           persist-credentials: false
 
-      - name: Use Node.js v22
+      - name: Use Node.js v24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22.x"
+          node-version: "24.x"
 
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
