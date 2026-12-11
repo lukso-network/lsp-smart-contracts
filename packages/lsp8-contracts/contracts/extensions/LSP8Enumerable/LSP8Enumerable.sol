@@ -4,6 +4,9 @@ pragma solidity ^0.8.27;
 // modules
 import {LSP8IdentifiableDigitalAsset} from "../../LSP8IdentifiableDigitalAsset.sol";
 
+// errors
+import {LSP8EnumerableIndexOutOfBounds} from "./LSP8EnumerableErrors.sol";
+
 /**
  * @dev LSP8 extension that enables to enumerate over all the `tokenIds` ever minted.
  *
@@ -21,9 +24,13 @@ abstract contract LSP8Enumerable is LSP8IdentifiableDigitalAsset {
      *
      * @dev Returns a token id at index. See {totalSupply} to get total number of minted tokens.
      * @param index The index to search to search in the enumerable mapping.
-     * @return TokenId or `bytes32(0)` if no tokenId exist at `index`.
+     * @return The tokenId stored at `index`. Reverts with {LSP8EnumerableIndexOutOfBounds} if no tokenId exists at `index`.
+     *
+     * @custom:requirements `index` MUST be strictly below {totalSupply}, otherwise reverts with {LSP8EnumerableIndexOutOfBounds}.
      */
     function tokenAt(uint256 index) public view returns (bytes32) {
+        uint256 supply = totalSupply();
+        require(index < supply, LSP8EnumerableIndexOutOfBounds(index, supply));
         return _indexToken[index];
     }
 
