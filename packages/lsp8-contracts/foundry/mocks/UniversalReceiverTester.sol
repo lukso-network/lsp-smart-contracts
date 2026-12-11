@@ -10,12 +10,14 @@ contract UniversalReceiverTester {
     enum Behaviour {
         Accept, // accept all notifications
         Revert, // revert with a custom error
-        ReturnLargeData, // return 1 MB of data
+        ReturnLargeData, // return 64 KiB of data (~14k gas of memory, well within the gas limit given on `revoke`)
         UseAllGas, // use all the gas it receives
         ReturnInvalidData // return data that cannot be ABI-decoded as `bytes`
     }
 
     error UniversalReceiverTesterReverted();
+
+    uint256 public constant LARGE_RETURN_DATA_SIZE = 65536;
 
     bytes32 public immutable senderTypeId;
     Behaviour public behaviour;
@@ -67,7 +69,7 @@ contract UniversalReceiverTester {
         if (currentBehaviour == Behaviour.ReturnLargeData) {
             // solhint-disable-next-line no-inline-assembly
             assembly {
-                return(0, 1000000)
+                return(0, 65536) // LARGE_RETURN_DATA_SIZE
             }
         }
 
