@@ -97,6 +97,9 @@ abstract contract LSP7RevokableInitAbstract is
     }
 
     /// @inheritdoc ILSP7Revokable
+    /// @custom:warning If `from` is a contract that supports LSP1, this function requires about 513,000 gas to be left when `from` is notified
+    /// (`_NOTIFY_TOKEN_SENDER_NO_REVERT_GAS_LIMIT * 64 / 63 + 5,000`, with a limit of 500,000 gas), otherwise it reverts with {LSP1NotEnoughGasForNotification}.
+    /// Wallets that estimate gas include this automatically. Contracts that call `revoke` with a fixed amount of gas must account for it.
     function revoke(
         address from,
         address to,
