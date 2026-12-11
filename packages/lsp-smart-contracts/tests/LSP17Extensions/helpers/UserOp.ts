@@ -11,7 +11,6 @@ import {
 } from 'ethers';
 import { Wallet } from 'ethers';
 import { callDataCost } from './utils.js';
-import { ecsign, toRpcSig, keccak256 as keccak256_buffer } from 'ethereumjs-util';
 import { Create2Factory } from './Create2Factory.js';
 import { AbiCoder } from 'ethers';
 import { HardhatEthers, HardhatEthersSigner } from '@nomicfoundation/hardhat-ethers/types';
@@ -130,15 +129,10 @@ export function signUserOp(
   chainId: number,
 ): UserOperationStruct {
   const message = getUserOpHash(op, entryPoint, chainId);
-  const msg1 = Buffer.concat([
-    Buffer.from('\x19Ethereum Signed Message:\n32', 'ascii'),
-    Buffer.from(getBytes(message)),
-  ]);
 
-  const sig = ecsign(keccak256_buffer(msg1), Buffer.from(getBytes(signer.privateKey)));
-  // that's equivalent of:  await signer.signMessage(message);
-  // (but without "async"
-  const signedMessage1 = toRpcSig(sig.v, sig.r, sig.s);
+  // synchronous equivalent of: await signer.signMessage(getBytes(message));
+  // (EIP-191 prefix + keccak256 + secp256k1 signature, serialized as r || s || v)
+  const signedMessage1 = signer.signMessageSync(getBytes(message));
   return {
     ...op,
     signature: signedMessage1,

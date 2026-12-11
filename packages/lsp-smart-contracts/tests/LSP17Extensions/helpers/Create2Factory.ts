@@ -11,7 +11,7 @@ import {
   keccak256,
 } from 'ethers';
 
-import { TransactionRequest } from '@ethersproject/abstract-provider';
+import type { TransactionRequest } from 'ethers';
 
 export class Create2Factory {
   factoryDeployed = false;
