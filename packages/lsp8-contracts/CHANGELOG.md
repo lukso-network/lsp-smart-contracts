@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.2](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp8-contracts-v0.19.1...lsp8-contracts-v0.19.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* add revert in `LSP8Enumerable` when `index` is out of bound for `tokenAt(...)` function ([#1170](https://github.com/lukso-network/lsp-smart-contracts/issues/1170)) ([d4e6b1c](https://github.com/lukso-network/lsp-smart-contracts/commit/d4e6b1c0a61e8677cd4bb59cba6afaba5d3a1a55))
+* remove `truffle-hdwallet` from dependency tree, cleanup and upgrade dependencies ([#1165](https://github.com/lukso-network/lsp-smart-contracts/issues/1165)) ([cf36bce](https://github.com/lukso-network/lsp-smart-contracts/commit/cf36bce37f4eb9b9dfcfdaf4b3803a9ef7845b21))
+
 ## [0.19.1](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp8-contracts-v0.19.0...lsp8-contracts-v0.19.1) (2026-12-05)
 
 

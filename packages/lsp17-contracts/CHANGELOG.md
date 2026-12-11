@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.6](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp17-contracts-v0.17.5...lsp17-contracts-v0.17.6) (2026-12-11)
+
+
+### Bug Fixes
+
+* remove `truffle-hdwallet` from dependency tree, cleanup and upgrade dependencies ([#1165](https://github.com/lukso-network/lsp-smart-contracts/issues/1165)) ([cf36bce](https://github.com/lukso-network/lsp-smart-contracts/commit/cf36bce37f4eb9b9dfcfdaf4b3803a9ef7845b21))
+
 ## [0.17.5](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp17-contracts-v0.17.4...lsp17-contracts-v0.17.5) (2026-12-05)
 
 

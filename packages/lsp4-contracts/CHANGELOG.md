@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.18.0](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp4-contracts-v0.17.3...lsp4-contracts-v0.18.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* **lsp4:** `toLSP4MetadataJSON` returns a base64 encoded data URI and the metadata builders (`toLSP4MetadataJSON`, `toJSON`, ...) are all `internal`
+
+### Bug Fixes
+
+* **lsp4:** escape JSON strings, base64 encode data URI and hash JSON content in `LSP4Utils` ([#1169](https://github.com/lukso-network/lsp-smart-contracts/issues/1169)) ([532711b](https://github.com/lukso-network/lsp-smart-contracts/commit/532711b3f94de1fff2e426eefdf02e535e82bfa7))
+* remove `truffle-hdwallet` from dependency tree, cleanup and upgrade dependencies ([#1165](https://github.com/lukso-network/lsp-smart-contracts/issues/1165)) ([cf36bce](https://github.com/lukso-network/lsp-smart-contracts/commit/cf36bce37f4eb9b9dfcfdaf4b3803a9ef7845b21))
+
 ## [0.17.3](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp4-contracts-v0.17.2...lsp4-contracts-v0.17.3) (2026-05-25)
 
 
