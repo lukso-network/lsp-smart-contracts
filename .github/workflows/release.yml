@@ -6,7 +6,8 @@ on:
       - "main"
   # Manual retry of a publication that failed, without creating a dummy release.
   # Run it from `main`. Versions that are already on npm are skipped, and a version
-  # is only published if its release tag exists.
+  # is only published if its release tag exists. The packages are built from the commit
+  # of their release tag, not from the latest commit of `main`.
   workflow_dispatch:
     inputs:
       packages:
@@ -40,6 +41,8 @@ jobs:
       contents: read
     outputs:
       packages: ${{ steps.plan.outputs.packages }}
+      # The commit to build: the commit of this run, or the commit of the release tag on a manual retry.
+      commit: ${{ steps.plan.outputs.commit }}
     runs-on: ubuntu-latest
 
     steps:
@@ -69,6 +72,19 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.plan.outputs.commit }}
+          persist-credentials: false
+
+      # The release scripts always come from the commit of this run, also when an older
+      # commit is built (manual retry), which may not have them or have an older version.
+      - name: Checkout the release scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: .release-tools
+          sparse-checkout: |
+            publish.mjs
+            release-please-config.json
+          sparse-checkout-cone-mode: false
           persist-credentials: false
 
       - name: Use Node.js v24
@@ -110,7 +126,7 @@ jobs:
       - name: Pack the packages to release
         env:
           RELEASE_PACKAGES: ${{ needs.plan.outputs.packages }}
-        run: node ./publish.mjs pack tarballs
+        run: node ./.release-tools/publish.mjs pack tarballs
 
       - name: 📤 Upload the tarballs for the publish job
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -156,7 +172,7 @@ jobs:
 
   # Only publishes the tarballs built above: no dependency is installed and no build script runs here.
   publish:
-    needs: [build, release-please]
+    needs: [plan, build, release-please]
     # `release-please` is skipped on a manual retry.
     if: >-
       ${{
@@ -192,7 +208,10 @@ jobs:
           name: npm-tarballs
           path: tarballs
 
+      # A version is only published if its release tag points to the commit it was built from.
       - name: Publish on NPM
+        env:
+          BUILD_COMMIT: ${{ needs.plan.outputs.commit }}
         run: node ./publish.mjs publish tarballs
 
   deploy-verify:
