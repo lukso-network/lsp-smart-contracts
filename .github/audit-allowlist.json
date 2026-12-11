@@ -1,0 +1,23 @@
+{
+  "description": "Advisories reported by `npm audit` that are accepted because no compatible upstream fix exists. Checked by `.github/scripts/checkAudit.mjs`. Every entry must say why it is accepted and when it can be removed. An entry only covers the listed package, and only while that package is a dev dependency.",
+  "advisories": [
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "severity": "high",
+      "title": "Zod can exhaust memory while validating oversized constrained collections",
+      "reason": "Comes from `hardhat` 3 and its plugins, which depend on `zod ^3`. The fix only exists in zod 4 (>= 4.6.6). Forcing zod 4 with an override was tested: valid configs work, but an invalid Hardhat config then crashes with a raw TypeError instead of a readable validation error. Hardhat only validates this repository's own config and signing requests with zod, so the input is not untrusted. The Hardhat maintainers closed the request to move to zod 4 as not planned for now (NomicFoundation/hardhat#8817).",
+      "removeWhen": "Hardhat and its plugins depend on zod >= 4.6.6.",
+      "addedOn": "2026-12-08"
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "severity": "moderate",
+      "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+      "reason": "Comes from `typechain` 8.3.2, which pins `glob` 7.1.7 exactly and is installed through `@nomicfoundation/hardhat-typechain` (part of the Hardhat toolbox). The TypeChain repository is archived, so no fixed release is expected, and the fixed `glob` versions (>= 14.0.6) have a different API. TypeChain only runs on this repository's own contract artifacts.",
+      "removeWhen": "The tests no longer use TypeChain-generated types and `@nomicfoundation/hardhat-typechain` is removed.",
+      "addedOn": "2026-12-08"
+    }
+  ]
+}

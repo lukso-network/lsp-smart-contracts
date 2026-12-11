@@ -121,13 +121,10 @@
     "@lukso/lsp9-contracts": "~0.16.0",
     "@lukso/universalprofile-contracts": "~0.16.0"
   },
-  "resolutions": {
-    "solidity-bytes-utils": "0.8.4"
-  },
   "devDependencies": {
     "@erc725/erc725.js": "0.28.2",
     "@lukso/eip191-signer.js": "^0.2.5",
-    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3.0.0",
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
     "@types/mocha": "^10.0.10",
     "eslint-config-custom": "*",
     "hardhat": "^3.1.2",

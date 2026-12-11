@@ -32,6 +32,30 @@ jobs:
       - name: 📦 Install dependencies
         run: npm ci
 
+      # Regression guard: `solidity-bytes-utils` <= 0.8.1 declares `@truffle/hdwallet-provider: latest`
+      # as a runtime dependency, which drags in an unmaintained package and the web3 v1 tree.
+      # The root `overrides` in `package.json` keeps them out; fail if they ever come back.
+      # Note: `npm ls <pkg>` exits with 1 when nothing is found, so check its output, not its exit code.
+      - name: 🛡️ Check for banned dependencies
+        run: |
+          found=$(npm ls @truffle/hdwallet-provider web3 --all --parseable 2>/dev/null || true)
+          if [ -n "$found" ]; then
+            echo "::error::Banned dependencies found in the dependency tree (@truffle/hdwallet-provider and/or web3)."
+            npm ls @truffle/hdwallet-provider web3 --all || true
+            exit 1
+          fi
+
+      # Fail on high or critical advisories in the runtime (non-dev) dependency tree,
+      # which is what consumers of the published packages install. No exceptions here.
+      - name: 🔒 Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      # Audit the whole tree, dev tooling included. Fails on any high or critical advisory that is
+      # not listed, with a reason, in `.github/audit-allowlist.json` (advisories with no compatible
+      # upstream fix). Lower severities and stale allowlist entries are reported as warnings.
+      - name: 🔒 Audit all dependencies against the allowlist
+        run: node .github/scripts/checkAudit.mjs
+
       - name: 🎨 Run ESLint on JS/TS files
         run: npm run lint
 
