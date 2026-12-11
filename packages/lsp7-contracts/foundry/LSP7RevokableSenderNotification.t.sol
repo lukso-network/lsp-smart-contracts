@@ -24,6 +24,16 @@ import {_LSP4_TOKEN_TYPE_TOKEN} from "@lukso/lsp4-contracts/contracts/LSP4Consta
 import {_TYPEID_LSP7_TOKENSSENDER} from "../contracts/LSP7Constants.sol";
 import {_NOTIFY_TOKEN_SENDER_NO_REVERT_GAS_LIMIT} from "../contracts/extensions/LSP7Revokable/LSP7RevokableConstants.sol";
 
+/// @dev Cheatcode not declared in the version of forge-std used by this repository.
+interface IVmExpectCallWithGas {
+    function expectCall(
+        address callee,
+        uint256 msgValue,
+        uint64 gas,
+        bytes calldata data
+    ) external;
+}
+
 interface ILSP7RevokableTestToken is ILSP7DigitalAsset, ILSP7Revokable {
     function mint(
         address to,
@@ -113,6 +123,20 @@ abstract contract LSP7RevokableSenderNotificationTestBase is Test {
 
     function test_RevokeSucceedsWhenHolderReturnsLargeData() public {
         holder.setBehaviour(UniversalReceiverTester.Behaviour.ReturnLargeData);
+
+        // Check that, within the gas limit, the holder really returns its large data
+        // (and does not just run out of gas), so that this test covers the returned data case.
+        (bool success, bytes memory returnedData) = address(holder).call{
+            gas: _NOTIFY_TOKEN_SENDER_NO_REVERT_GAS_LIMIT
+        }(
+            abi.encodeCall(
+                UniversalReceiverTester.universalReceiver,
+                (_TYPEID_LSP7_TOKENSSENDER, "")
+            )
+        );
+        assertTrue(success);
+        assertEq(returnedData.length, holder.LARGE_RETURN_DATA_SIZE());
+
         token.revoke(address(holder), owner, REVOKED, "");
         _assertRevoked();
     }
@@ -125,16 +149,54 @@ abstract contract LSP7RevokableSenderNotificationTestBase is Test {
         _assertRevoked();
     }
 
-    function test_RevokeGasUsageIsCappedWhenHolderUsesAllGas() public {
+    function test_RevokeForwardsExactlyTheGasLimitToTheHolder() public {
         holder.setBehaviour(UniversalReceiverTester.Behaviour.UseAllGas);
 
-        uint256 gasBefore = gasleft();
+        IVmExpectCallWithGas(address(vm)).expectCall(
+            address(holder),
+            0,
+            uint64(_NOTIFY_TOKEN_SENDER_NO_REVERT_GAS_LIMIT),
+            abi.encodeWithSelector(
+                UniversalReceiverTester.universalReceiver.selector,
+                _TYPEID_LSP7_TOKENSSENDER
+            )
+        );
         token.revoke(address(holder), owner, REVOKED, "");
-        uint256 gasUsed = gasBefore - gasleft();
 
         _assertRevoked();
-        // the holder cannot use more than the gas limit given to it
-        assertLt(gasUsed, _NOTIFY_TOKEN_SENDER_NO_REVERT_GAS_LIMIT + 150_000);
+    }
+
+    /// @dev Compares the gas used by `revoke` when the holder uses all the gas it receives,
+    /// with the gas used when the holder reverts immediately. The difference is the gas used by the holder,
+    /// and must not exceed the gas limit. Relative, so it does not depend on the Foundry version.
+    function test_RevokeGasUsageIsCappedWhenHolderUsesAllGas() public {
+        uint256 gasWhenHolderReverts = _measureRevokeGas(
+            UniversalReceiverTester.Behaviour.Revert
+        );
+        uint256 gasWhenHolderUsesAllGas = _measureRevokeGas(
+            UniversalReceiverTester.Behaviour.UseAllGas
+        );
+
+        assertLe(
+            gasWhenHolderUsesAllGas - gasWhenHolderReverts,
+            _NOTIFY_TOKEN_SENDER_NO_REVERT_GAS_LIMIT
+        );
+    }
+
+    /// @dev Revoke from a new token and holder, so that each measurement starts from the same state.
+    function _measureRevokeGas(
+        UniversalReceiverTester.Behaviour behaviour
+    ) internal returns (uint256 gasUsed) {
+        ILSP7RevokableTestToken freshToken = _deployToken();
+        UniversalReceiverTester freshHolder = new UniversalReceiverTester(
+            _TYPEID_LSP7_TOKENSSENDER
+        );
+        freshToken.mint(address(freshHolder), MINTED, false, "");
+        freshHolder.setBehaviour(behaviour);
+
+        uint256 gasBefore = gasleft();
+        freshToken.revoke(address(freshHolder), owner, REVOKED, "");
+        gasUsed = gasBefore - gasleft();
     }
 
     function test_RevokeRevertsWhenNotEnoughGasToForwardFullGasLimit() public {
