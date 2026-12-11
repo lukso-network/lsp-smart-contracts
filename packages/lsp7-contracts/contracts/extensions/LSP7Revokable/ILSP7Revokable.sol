@@ -30,6 +30,10 @@ interface ILSP7Revokable {
     /// The destination must be either the contract owner or an address holding `REVOKER_ROLE`.
     /// The original token holder will be notified via LSP1 universalReceiver.
     /// This notification is best-effort: if the holder reverts (or runs out of the gas allocated to it), the revocation still succeeds.
+    /// @custom:warning When notifying the holder, implementations should forward a fixed amount of gas to its `universalReceiver(...)`
+    /// function, and check before the call that enough gas is left to forward this full amount.
+    /// Forwarding all the remaining gas instead is not recommended: a call can use up to 63/64 of the remaining gas (EIP-150),
+    /// so the holder could use almost all of it and leave too little gas to finish the revocation.
     /// @param from The address to revoke tokens from.
     /// @param to The address receiving the revoked tokens.
     /// @param amount The amount of tokens to revoke.
