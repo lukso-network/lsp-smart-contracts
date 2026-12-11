@@ -29,6 +29,7 @@ interface ILSP7Revokable {
     /// @dev Can only be called by an address holding `REVOKER_ROLE`.
     /// The destination must be either the contract owner or an address holding `REVOKER_ROLE`.
     /// The original token holder will be notified via LSP1 universalReceiver.
+    /// This notification is best-effort: if the holder reverts (or runs out of the gas allocated to it), the revocation still succeeds.
     /// @param from The address to revoke tokens from.
     /// @param to The address receiving the revoked tokens.
     /// @param amount The amount of tokens to revoke.
