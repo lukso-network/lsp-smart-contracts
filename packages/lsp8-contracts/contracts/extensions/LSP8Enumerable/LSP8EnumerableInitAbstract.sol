@@ -24,7 +24,7 @@ abstract contract LSP8EnumerableInitAbstract is
      *
      * @dev Returns a token id at index. See {totalSupply} to get total number of minted tokens.
      * @param index The index to search to search in the enumerable mapping.
-     * @return The tokenId stored at `index`.
+     * @return The tokenId stored at `index`. Reverts with {LSP8EnumerableIndexOutOfBounds} if no tokenId exists at `index`.
      *
      * @custom:requirements `index` MUST be strictly below {totalSupply}, otherwise reverts with {LSP8EnumerableIndexOutOfBounds}.
      */
