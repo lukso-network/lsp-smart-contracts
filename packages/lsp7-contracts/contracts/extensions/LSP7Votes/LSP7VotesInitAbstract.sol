@@ -69,7 +69,7 @@ abstract contract LSP7VotesInitAbstract is
     function _initialize(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         bool isNonDivisible_,
         string memory version_
@@ -77,7 +77,7 @@ abstract contract LSP7VotesInitAbstract is
         LSP7DigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             isNonDivisible_
         );

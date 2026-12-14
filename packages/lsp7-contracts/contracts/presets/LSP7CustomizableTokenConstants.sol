@@ -3,7 +3,7 @@ pragma solidity ^0.8.27;
 
 /// @dev Deployment configuration for minting feature.
 /// @param isMintable True to enable minting after deployment, false to disable it forever.
-/// @param initialMintAmount The amount of tokens to mint to `newOwner_` on deployment in wei.
+/// @param initialMintAmount The amount of tokens to mint to `initialOwner_` on deployment in wei.
 struct LSP7MintableParams {
     bool isMintable;
     uint256 initialMintAmount;

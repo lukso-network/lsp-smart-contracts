@@ -91,7 +91,7 @@ abstract contract LSP8IdentifiableDigitalAsset is
     mapping(bytes32 => EnumerableSet.AddressSet) internal _operators;
 
     /**
-     * @notice Deploying a LSP8IdentifiableDigitalAsset with name `name_`, symbol `symbol_`, owned by address `newOwner_`
+     * @notice Deploying a LSP8IdentifiableDigitalAsset with name `name_`, symbol `symbol_`, owned by address `initialOwner_`
      * with tokenId format `lsp8TokenIdFormat_`.
      *
      * @dev Deploy a `LSP8IdentifiableDigitalAsset` contract and set the tokenId format inside the ERC725Y storage of the contract.
@@ -99,7 +99,7 @@ abstract contract LSP8IdentifiableDigitalAsset is
      *
      * @param name_ The name of the token
      * @param symbol_ The symbol of the token
-     * @param newOwner_ The owner of the the token-Metadata
+     * @param initialOwner_ The owner of the token contract
      * @param lsp4TokenType_ The type of token this digital asset contract represents (`0` = Token, `1` = NFT, `2` = Collection).
      * @param lsp8TokenIdFormat_ The format of tokenIds (= NFTs) that this contract will create.
      *
@@ -109,10 +109,10 @@ abstract contract LSP8IdentifiableDigitalAsset is
     constructor(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         uint256 lsp8TokenIdFormat_
-    ) LSP4DigitalAssetMetadata(name_, symbol_, newOwner_, lsp4TokenType_) {
+    ) LSP4DigitalAssetMetadata(name_, symbol_, initialOwner_, lsp4TokenType_) {
         LSP4DigitalAssetMetadata._setData(
             _LSP8_TOKENID_FORMAT_KEY,
             abi.encode(lsp8TokenIdFormat_)

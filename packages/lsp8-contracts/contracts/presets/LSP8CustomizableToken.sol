@@ -46,7 +46,7 @@ contract LSP8CustomizableToken is
     /// @dev Sets up minting, balance cap, transfer restrictions and supply cap. Mints initial tokens if specified. Reverts if initialMintTokenIds length exceeds tokenSupplyCap. Inherits constructor logic from parent contracts.
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The initial owner of the token.
+    /// @param initialOwner_ The initial owner of the token.
     /// @param lsp4TokenType_ The LSP4 token type (e.g., 1 for NFT, 2 for Collection).
     /// @param lsp8TokenIdFormat_ The format of tokenIds (= NFTs) that this contract will create.
     /// @param mintableParams Deployment configuration for minting feature (see above).
@@ -56,7 +56,7 @@ contract LSP8CustomizableToken is
     constructor(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         uint256 lsp8TokenIdFormat_,
         LSP8MintableParams memory mintableParams,
@@ -67,7 +67,7 @@ contract LSP8CustomizableToken is
         LSP8IdentifiableDigitalAsset(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             lsp8TokenIdFormat_
         )
@@ -82,7 +82,7 @@ contract LSP8CustomizableToken is
         LSP8RevokableAbstract(revokableParams.isRevokable)
     {
         _initialMint({
-            to: newOwner_,
+            to: initialOwner_,
             initialMintTokenIds: mintableParams.initialMintTokenIds
         });
     }

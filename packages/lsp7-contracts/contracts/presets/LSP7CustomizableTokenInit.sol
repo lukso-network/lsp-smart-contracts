@@ -49,7 +49,7 @@ contract LSP7CustomizableTokenInit is
     function initialize(
         string calldata name_,
         string calldata symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         bool isNonDivisible_,
         LSP7MintableParams calldata mintableParams,
@@ -60,7 +60,7 @@ contract LSP7CustomizableTokenInit is
         __LSP7CustomizableToken_init(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             isNonDivisible_,
             mintableParams,
@@ -74,7 +74,7 @@ contract LSP7CustomizableTokenInit is
     /// @dev Sets up minting, balance cap, transfer restrictions, allowlist, and supply cap. Mints initial tokens if specified. Reverts if initialMintAmount_ exceeds tokenSupplyCap. Inherits constructor logic from parent contracts.
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The initial owner of the token, added to the allowlist.
+    /// @param initialOwner_ The initial owner of the token, added to the allowlist.
     /// @param lsp4TokenType_ The LSP4 token type (e.g., 0 for token).
     /// @param isNonDivisible_ True if the token is non-divisible (e.g., for NDTs).
     /// @param mintableParams Deployment configuration for minting feature (see above).
@@ -84,7 +84,7 @@ contract LSP7CustomizableTokenInit is
     function __LSP7CustomizableToken_init(
         string calldata name_,
         string calldata symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         bool isNonDivisible_,
         LSP7MintableParams calldata mintableParams,
@@ -95,7 +95,7 @@ contract LSP7CustomizableTokenInit is
         LSP7DigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             isNonDivisible_
         );
@@ -111,7 +111,7 @@ contract LSP7CustomizableTokenInit is
 
         if (mintableParams.initialMintAmount > 0) {
             _initialMint({
-                to: newOwner_,
+                to: initialOwner_,
                 amount: mintableParams.initialMintAmount
             });
         }

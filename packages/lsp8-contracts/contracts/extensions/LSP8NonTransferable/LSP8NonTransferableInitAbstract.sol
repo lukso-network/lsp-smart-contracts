@@ -42,7 +42,7 @@ abstract contract LSP8NonTransferableInitAbstract is
     /// @dev Initializes the LSP8IdentifiableDigitalAsset base, the access control layer and transfer settings.
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The owner of the contract.
+    /// @param initialOwner_ The owner of the contract.
     /// @param lsp4TokenType_ The token type (see LSP4).
     /// @param lsp8TokenIdFormat_ The format of tokenIds (= NFTs) that this contract will create.
     /// @param transferLockStart_ The start timestamp of the transfer lock period, 0 to disable.
@@ -50,7 +50,7 @@ abstract contract LSP8NonTransferableInitAbstract is
     function __LSP8NonTransferable_init(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         uint256 lsp8TokenIdFormat_,
         uint256 transferLockStart_,
@@ -59,7 +59,7 @@ abstract contract LSP8NonTransferableInitAbstract is
         LSP8IdentifiableDigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             lsp8TokenIdFormat_
         );

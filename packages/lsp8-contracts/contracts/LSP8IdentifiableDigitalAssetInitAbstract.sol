@@ -96,7 +96,7 @@ abstract contract LSP8IdentifiableDigitalAssetInitAbstract is
      *
      * @param name_ The name of the token
      * @param symbol_ The symbol of the token
-     * @param newOwner_ The owner of the the token-Metadata
+     * @param initialOwner_ The owner of the token contract
      * @param lsp4TokenType_ The type of token this digital asset contract represents (`0` = Token, `1` = NFT, `2` = Collection).
      * @param lsp8TokenIdFormat_ The format of tokenIds (= NFTs) that this contract will create.
      *
@@ -106,14 +106,14 @@ abstract contract LSP8IdentifiableDigitalAssetInitAbstract is
     function _initialize(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         uint256 lsp8TokenIdFormat_
     ) internal virtual onlyInitializing {
         LSP4DigitalAssetMetadataInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_
         );
 

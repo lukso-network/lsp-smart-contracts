@@ -3,7 +3,7 @@ pragma solidity ^0.8.27;
 
 /// @dev Deployment configuration for minting feature.
 /// @param isMintable True to enable minting after deployment, false to disable it forever.
-/// @param initialMintTokenIds Array of tokenIds to mint to `newOwner_` on deployment.
+/// @param initialMintTokenIds Array of tokenIds to mint to `initialOwner_` on deployment.
 struct LSP8MintableParams {
     bool isMintable;
     bytes32[] initialMintTokenIds;
