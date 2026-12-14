@@ -10,13 +10,6 @@ name: Validate deployments registry
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-      - develop
-    paths:
-      - "deployments/**"
-      - ".github/workflows/validate-deployments-registry.yml"
   pull_request:
     paths:
       - "deployments/**"
