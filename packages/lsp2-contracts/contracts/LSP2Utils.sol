@@ -4,6 +4,9 @@ pragma solidity ^0.8.4;
 // interfaces
 import {IERC725Y} from "@erc725/smart-contracts/contracts/interfaces/IERC725Y.sol";
 
+// constants
+import {_KECCAK256_UTF8} from "./LSP2Constants.sol";
+
 /**
  * @title LSP2 Utility library.
  * @author Jean Cavallera <CJ42>, Yamen Merhi <YamenMerhi>, Daniel Afteni <B00ste>
@@ -284,6 +287,40 @@ library LSP2Utils {
     }
 
     /**
+     * @dev Generate a `VerifiableURI` value content that uses the `keccak256(utf8)` verification method.
+     *
+     * Packed with `abi.encodePacked` (no 32-byte ABI words) as:
+     *
+     * ```
+     * bytes2(0)                                                        // VerifiableURI identifier
+     * + bytes4(keccak256("keccak256(utf8)"))                           // verification method
+     * + bytes2(0x0020)                                                 // verification data length
+     * + verificationDataHash                                           // verification data
+     * + bytes(uri)                                                     // encoded URI
+     * ```
+     *
+     * @param verificationDataHash `keccak256` hash of the UTF-8 content behind `uri`.
+     * Stored as given. This function does not hash `uri`.
+     * @param uri Encoded URI appended as its raw UTF-8 bytes, including empty strings
+     * and bytes such as `0x00` that also appear in the header.
+     *
+     * @return The encoded `VerifiableURI`.
+     */
+    function generateKeccak256UTF8VerifiableURI(
+        bytes32 verificationDataHash,
+        string memory uri
+    ) internal pure returns (bytes memory) {
+        return
+            abi.encodePacked(
+                bytes2(0),
+                _KECCAK256_UTF8,
+                bytes2(0x0020),
+                verificationDataHash,
+                uri
+            );
+    }
+
+    /**
      * @dev Verify if `data` is a valid array of value encoded as a `CompactBytesArray` according to the LSP2 `CompactBytesArray` valueType specification.
      *
      * @param compactBytesArray The bytes value to verify.
@@ -330,6 +367,23 @@ library LSP2Utils {
     }
 
     /**
+     * @dev Encode an LSP2 Array length as exactly 16 bytes, big-endian.
+     *
+     * The parameter is `uint128`, so a `uint256` cannot be passed without an explicit cast
+     * at the call site. This function does not accept a wider integer and does not truncate one.
+     * `0` encodes to 16 zero bytes. `type(uint128).max` encodes to 16 `0xff` bytes.
+     *
+     * @param arrayLength The number of elements in the array.
+     *
+     * @return The 16-byte value stored under an Array data key.
+     */
+    function generateArrayLengthValue(
+        uint128 arrayLength
+    ) internal pure returns (bytes memory) {
+        return abi.encodePacked(arrayLength);
+    }
+
+    /**
      * @dev Validates if the bytes `arrayLength` are exactly 16 bytes long, and are of the exact size of an LSP2 Array length value
      *
      * @param arrayLength Plain bytes that should be validated.
@@ -368,7 +422,7 @@ library LSP2Utils {
 
         // store the number of received assets decremented by 1
         dataKeys[0] = arrayKey;
-        dataValues[0] = abi.encodePacked(newArrayLength);
+        dataValues[0] = generateArrayLengthValue(newArrayLength);
 
         // remove the data value for the map key of the element
         dataKeys[1] = removedElementMapKey;
@@ -408,7 +462,7 @@ library LSP2Utils {
 
         // update the number of received assets (value is assumed to be previous length decremented by 1)
         dataKeys[0] = arrayKey;
-        dataValues[0] = abi.encodePacked(newArrayLength);
+        dataValues[0] = generateArrayLengthValue(newArrayLength);
 
         // remove the data value for the map key of the element
         dataKeys[1] = removedElementMapKey;
