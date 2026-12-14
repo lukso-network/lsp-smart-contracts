@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+[`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 
 :::
 
@@ -28,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#authorizeoperator)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `authorizeOperator(address,bytes32,bytes)`
 - Function selector: `0x86a10ddd`
 
@@ -78,7 +78,7 @@ Allow an `operator` address to transfer or burn a specific `tokenId` on behalf o
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#balanceof)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `balanceOf(address)`
 - Function selector: `0x70a08231`
 
@@ -109,7 +109,7 @@ Get the number of token IDs owned by `tokenOwner`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#batchcalls)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `batchCalls(bytes[])`
 - Function selector: `0x6963d438`
 
@@ -142,7 +142,7 @@ Allows a caller to batch different function calls in one call. Perform a `delega
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getdatabatchfortokenids)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `getDataBatchForTokenIds(bytes32[],bytes32[])`
 - Function selector: `0x1d26fce6`
 
@@ -177,7 +177,7 @@ _Retrieves data in batch for multiple `tokenId` and `dataKey` pairs._
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getdatafortokenid)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `getDataForTokenId(bytes32,bytes32)`
 - Function selector: `0x16e023b3`
 
@@ -212,7 +212,7 @@ _Retrieves data for a specific `tokenId` and `dataKey`._
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getoperatorsof)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `getOperatorsOf(bytes32)`
 - Function selector: `0x49a6078d`
 
@@ -243,7 +243,7 @@ Returns all `operator` addresses that are allowed to transfer or burn a specific
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#isoperatorfor)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `isOperatorFor(address,bytes32)`
 - Function selector: `0x2a3654a4`
 
@@ -293,7 +293,7 @@ Returns whether `operator` address is an operator for a given `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#revokeoperator)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `revokeOperator(address,bytes32,bool,bytes)`
 - Function selector: `0xdb8c9663`
 
@@ -345,7 +345,7 @@ Remove access of `operator` for a given `tokenId`, disallowing it to transfer `t
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#setdatabatchfortokenids)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `setDataBatchForTokenIds(bytes32[],bytes32[],bytes[])`
 - Function selector: `0xbe9f0e6f`
 
@@ -384,7 +384,7 @@ _Sets data in batch for multiple `tokenId` and `dataKey` pairs._
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#setdatafortokenid)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `setDataForTokenId(bytes32,bytes32,bytes)`
 - Function selector: `0xd6c1407c`
 
@@ -423,7 +423,7 @@ _Sets data for a specific `tokenId` and `dataKey`._
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#tokenidsof)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `tokenIdsOf(address)`
 - Function selector: `0xa3b261f2`
 
@@ -454,7 +454,7 @@ Returns the list of token IDs that the `tokenOwner` address owns.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#tokenownerof)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `tokenOwnerOf(bytes32)`
 - Function selector: `0x217b2270`
 
@@ -499,7 +499,7 @@ Returns the address that owns a given `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#totalsupply)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `totalSupply()`
 - Function selector: `0x18160ddd`
 
@@ -524,7 +524,7 @@ Returns the number of existing tokens that have been minted in this contract.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#transfer)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `transfer(address,address,bytes32,bool,bytes)`
 - Function selector: `0x511b6952`
 
@@ -597,7 +597,7 @@ Transfer a given `tokenId` token from the `from` address to the `to` address. If
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#transferbatch)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Function signature: `transferBatch(address[],address[],bytes32[],bool[],bytes[])`
 - Function selector: `0x7e87632c`
 
@@ -655,7 +655,7 @@ Transfers multiple tokens at once based on the arrays of `from`, `to` and `token
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#operatorauthorizationchanged)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Event signature: `OperatorAuthorizationChanged(address,address,bytes32,bytes)`
 - Event topic hash: `0x1b1b58aa2ec0cec2228b2d37124556d41f5a1f7b12f089171f896cc236671215`
 
@@ -688,7 +688,7 @@ Emitted when `tokenOwner` enables `operator` to transfer or burn the `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#operatorrevoked)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Event signature: `OperatorRevoked(address,address,bytes32,bool,bytes)`
 - Event topic hash: `0xc78cd419d6136f9f1c1c6aec1d3fae098cffaf8bc86314a8f2685e32fe574e3c`
 
@@ -723,7 +723,7 @@ Emitted when `tokenOwner` disables `operator` to transfer or burn `tokenId` on i
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#tokeniddatachanged)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Event signature: `TokenIdDataChanged(bytes32,bytes32,bytes)`
 - Event topic hash: `0xa6e4251f855f750545fe414f120db91c76b88def14d120969e5bb2d3f05debbb`
 
@@ -754,7 +754,7 @@ Emitted when setting data for `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#transfer)
-- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
+- Solidity implementation: [`ILSP8IdentifiableDigitalAsset.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/ILSP8IdentifiableDigitalAsset.sol)
 - Event signature: `Transfer(address,address,address,bytes32,bool,bytes)`
 - Event topic hash: `0xb333c813a7426a7a11e2b190cad52c44119421594b47f6f32ace6d8c7207b2bf`
 

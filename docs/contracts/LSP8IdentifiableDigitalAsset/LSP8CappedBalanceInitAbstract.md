@@ -10,13 +10,13 @@
 :::
 :::info Solidity implementation
 
-[`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+[`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 
 :::
 
 > LSP8CappedBalanceInitAbstract
 
-Abstract contract implementing a per-address NFT count cap for LSP8 tokens, with exemptions for allowlisted addresses. Inherits from LSP8AllowlistInitAbstract to integrate allowlist functionality.
+Abstract contract implementing a per-address NFT count cap for LSP8 tokens, with role-based exemptions.
 
 ## Public Methods
 
@@ -28,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#fallback)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 
 :::
 
@@ -43,7 +43,7 @@ fallback(bytes calldata callData) external payable returns (bytes memory);
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#receive)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 
 :::
 
@@ -53,38 +53,53 @@ receive() external payable;
 
 <br/>
 
-### addToAllowlist
+### DEFAULT_ADMIN_ROLE
 
 :::note References
 
-- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#addtoallowlist)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
-- Function signature: `addToAllowlist(address)`
-- Function selector: `0xf8e86ece`
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#default_admin_role)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `DEFAULT_ADMIN_ROLE()`
+- Function selector: `0xa217fddf`
 
 :::
 
 ```solidity
-function addToAllowlist(address _address) external nonpayable;
+function DEFAULT_ADMIN_ROLE() external view returns (bytes32);
 ```
 
-_Adds an address to the allowlist, enabling it to bypass specific restrictions (e.g., transfer locks)._
+The default admin role. Value is `bytes32(0)` per OZ convention.
 
-Can only be called by the contract owner.
+#### Returns
 
-<blockquote>
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
 
-**Emitted events:**
+<br/>
 
-- [`AllowlistChanged`](#allowlistchanged) event with added set to true.
+### UNCAPPED_BALANCE_ROLE
 
-</blockquote>
+:::note References
 
-#### Parameters
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#uncapped_balance_role)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `UNCAPPED_BALANCE_ROLE()`
+- Function selector: `0x94187753`
 
-| Name       |   Type    | Description                          |
-| ---------- | :-------: | ------------------------------------ |
-| `_address` | `address` | The address to add to the allowlist. |
+:::
+
+```solidity
+function UNCAPPED_BALANCE_ROLE() external view returns (bytes32);
+```
+
+keccak256("UNCAPPED_BALANCE_ROLE")
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
 
 <br/>
 
@@ -93,7 +108,7 @@ Can only be called by the contract owner.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#authorizeoperator)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `authorizeOperator(address,bytes32,bytes)`
 - Function selector: `0x86a10ddd`
 
@@ -143,7 +158,7 @@ Allow an `operator` address to transfer or burn a specific `tokenId` on behalf o
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#balanceof)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `balanceOf(address)`
 - Function selector: `0x70a08231`
 
@@ -174,7 +189,7 @@ Get the number of token IDs owned by `tokenOwner`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#batchcalls)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `batchCalls(bytes[])`
 - Function selector: `0x6963d438`
 
@@ -208,78 +223,12 @@ Allows a caller to batch different function calls in one call. Perform a `delega
 
 <br/>
 
-### getAllowlistedAddressesByIndex
-
-:::note References
-
-- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getallowlistedaddressesbyindex)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
-- Function signature: `getAllowlistedAddressesByIndex(uint256,uint256)`
-- Function selector: `0x122a6b18`
-
-:::
-
-:::info
-
-To get all the items in the array call `getAllowlistedAddressesLength()` to get the array length (e.g. `allowlistedAddressesLength`) and then call `getAllowlistedAddressesByIndex(0, allowlistedAddressesLength)`
-
-:::
-
-```solidity
-function getAllowlistedAddressesByIndex(
-  uint256 startIndex,
-  uint256 endIndex
-) external view returns (address[]);
-```
-
-_Get the list of addresses in the allowlist within a specified range._
-
-#### Parameters
-
-| Name         |   Type    | Description                               |
-| ------------ | :-------: | ----------------------------------------- |
-| `startIndex` | `uint256` | The start index of the range (inclusive). |
-| `endIndex`   | `uint256` | The end index of the range (exclusive).   |
-
-#### Returns
-
-| Name |    Type     | Description                             |
-| ---- | :---------: | --------------------------------------- |
-| `0`  | `address[]` | An array of addresses in the allowlist. |
-
-<br/>
-
-### getAllowlistedAddressesLength
-
-:::note References
-
-- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getallowlistedaddresseslength)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
-- Function signature: `getAllowlistedAddressesLength()`
-- Function selector: `0xc7abf7e2`
-
-:::
-
-```solidity
-function getAllowlistedAddressesLength() external view returns (uint256);
-```
-
-_Get the number of addresses in the allowlist._
-
-#### Returns
-
-| Name |   Type    | Description                               |
-| ---- | :-------: | ----------------------------------------- |
-| `0`  | `uint256` | The number of addresses in the allowlist. |
-
-<br/>
-
 ### getData
 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getdata)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `getData(bytes32)`
 - Function selector: `0x54f6127f`
 
@@ -312,7 +261,7 @@ Get in the ERC725Y storage the bytes data stored at a specific data key `dataKey
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getdatabatch)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `getDataBatch(bytes32[])`
 - Function selector: `0xdedff9c6`
 
@@ -347,7 +296,7 @@ Get in the ERC725Y storage the bytes data stored at multiple data keys `dataKeys
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getdatabatchfortokenids)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `getDataBatchForTokenIds(bytes32[],bytes32[])`
 - Function selector: `0x1d26fce6`
 
@@ -382,7 +331,7 @@ _Retrieves data in batch for multiple `tokenId` and `dataKey` pairs._
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getdatafortokenid)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `getDataForTokenId(bytes32,bytes32)`
 - Function selector: `0x16e023b3`
 
@@ -417,7 +366,7 @@ _Retrieves data for a specific `tokenId` and `dataKey`._
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getoperatorsof)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `getOperatorsOf(bytes32)`
 - Function selector: `0x49a6078d`
 
@@ -443,34 +392,207 @@ Returns all `operator` addresses that are allowed to transfer or burn a specific
 
 <br/>
 
-### isAllowlisted
+### getRoleAdmin
 
 :::note References
 
-- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#isallowlisted)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
-- Function signature: `isAllowlisted(address)`
-- Function selector: `0x05a3b809`
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getroleadmin)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `getRoleAdmin(bytes32)`
+- Function selector: `0x248a9ca3`
 
 :::
 
 ```solidity
-function isAllowlisted(address _address) external view returns (bool);
+function getRoleAdmin(bytes32 role) external view returns (bytes32);
 ```
 
-_Checks if an address is in the allowlist._
+Returns the admin role that controls `role`. See [`grantRole`](#grantrole) and [`revokeRole`](#revokerole). To change a role's admin, use [`AccessControl-_setRoleAdmin`](#accesscontrol-_setroleadmin).
 
 #### Parameters
 
-| Name       |   Type    | Description           |
-| ---------- | :-------: | --------------------- |
-| `_address` | `address` | The address to check. |
+| Name   |   Type    | Description |
+| ------ | :-------: | ----------- |
+| `role` | `bytes32` | -           |
 
 #### Returns
 
-| Name |  Type  | Description                                               |
-| ---- | :----: | --------------------------------------------------------- |
-| `0`  | `bool` | True if the address is in the allowlist, false otherwise. |
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
+
+<br/>
+
+### getRoleMember
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getrolemember)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `getRoleMember(bytes32,uint256)`
+- Function selector: `0x9010d07c`
+
+:::
+
+```solidity
+function getRoleMember(
+  bytes32 role,
+  uint256 index
+) external view returns (address);
+```
+
+Returns one of the accounts that have `role`. `index` must be a value between 0 and [`getRoleMemberCount`](#getrolemembercount), non-inclusive. Role bearers are not sorted in any particular way, and their ordering may change at any point. WARNING: When using [`getRoleMember`](#getrolemember) and [`getRoleMemberCount`](#getrolemembercount), make sure you perform all queries on the same block. See the [**following**](https://forum.openzeppelin.com/t/iterating-over-elements-on-enumerableset-in-openzeppelin-contracts/2296[forum) post] for more information.
+
+#### Parameters
+
+| Name    |   Type    | Description |
+| ------- | :-------: | ----------- |
+| `role`  | `bytes32` | -           |
+| `index` | `uint256` | -           |
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `address` | -           |
+
+<br/>
+
+### getRoleMemberCount
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getrolemembercount)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `getRoleMemberCount(bytes32)`
+- Function selector: `0xca15c873`
+
+:::
+
+```solidity
+function getRoleMemberCount(bytes32 role) external view returns (uint256);
+```
+
+Returns the number of accounts that have `role`. Can be used together with [`getRoleMember`](#getrolemember) to enumerate all bearers of a role.
+
+#### Parameters
+
+| Name   |   Type    | Description |
+| ------ | :-------: | ----------- |
+| `role` | `bytes32` | -           |
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `uint256` | -           |
+
+<br/>
+
+### getRoleMembers
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#getrolemembers)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `getRoleMembers(bytes32)`
+- Function selector: `0xa3246ad3`
+
+:::
+
+:::caution Warning
+
+This function copies the entire role membership set into memory. For roles with a large number of members, this may consume a significant amount of gas. If calling this function on-chain, consider calling `[`getRoleMember`](#getrolemember)` repeatedly, using `getRoleMemberCount` to know as max index. This function is primarily intended for off-chain usage.
+
+:::
+
+```solidity
+function getRoleMembers(bytes32 role) external view returns (address[]);
+```
+
+_Returns all members that hold `role`._
+
+Convenience function that returns the full membership array in a single call. Equivalent to calling [`getRoleMember`](#getrolemember) for each index from `0` to `getRoleMemberCount(role)
+
+- 1`.
+
+#### Parameters
+
+| Name   |   Type    | Description                               |
+| ------ | :-------: | ----------------------------------------- |
+| `role` | `bytes32` | The role identifier to query members for. |
+
+#### Returns
+
+| Name |    Type     | Description                                                   |
+| ---- | :---------: | ------------------------------------------------------------- |
+| `0`  | `address[]` | An array of addresses that currently hold the specified role. |
+
+<br/>
+
+### grantRole
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#grantrole)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `grantRole(bytes32,address)`
+- Function selector: `0x2f2ff15d`
+
+:::
+
+```solidity
+function grantRole(bytes32 role, address account) external nonpayable;
+```
+
+Grants `role` to `account`.
+
+<blockquote>
+
+**Requirements:**
+
+- The caller must hold the admin role for `role`.
+
+</blockquote>
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### hasRole
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#hasrole)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `hasRole(bytes32,address)`
+- Function selector: `0x91d14854`
+
+:::
+
+```solidity
+function hasRole(bytes32 role, address account) external view returns (bool);
+```
+
+Returns `true` if `account` has been granted `role`.
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+#### Returns
+
+| Name |  Type  | Description |
+| ---- | :----: | ----------- |
+| `0`  | `bool` | -           |
 
 <br/>
 
@@ -479,7 +601,7 @@ _Checks if an address is in the allowlist._
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#isoperatorfor)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `isOperatorFor(address,bytes32)`
 - Function selector: `0x2a3654a4`
 
@@ -529,7 +651,7 @@ Returns whether `operator` address is an operator for a given `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#owner)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `owner()`
 - Function selector: `0x8da5cb5b`
 
@@ -549,47 +671,12 @@ Returns the address of the current owner.
 
 <br/>
 
-### removeFromAllowlist
-
-:::note References
-
-- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#removefromallowlist)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
-- Function signature: `removeFromAllowlist(address)`
-- Function selector: `0x5da93d7e`
-
-:::
-
-```solidity
-function removeFromAllowlist(address _address) external nonpayable;
-```
-
-_Removes an address from the allowlist, subjecting it to standard restrictions._
-
-Can only be called by the contract owner.
-
-<blockquote>
-
-**Emitted events:**
-
-- [`AllowlistChanged`](#allowlistchanged) event with added set to false.
-
-</blockquote>
-
-#### Parameters
-
-| Name       |   Type    | Description                               |
-| ---------- | :-------: | ----------------------------------------- |
-| `_address` | `address` | The address to remove from the allowlist. |
-
-<br/>
-
 ### renounceOwnership
 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#renounceownership)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `renounceOwnership()`
 - Function selector: `0x715018a6`
 
@@ -603,12 +690,55 @@ Leaves the contract without owner. It will not be possible to call `onlyOwner` f
 
 <br/>
 
+### renounceRole
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#renouncerole)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `renounceRole(bytes32,address)`
+- Function selector: `0x36568abe`
+
+:::
+
+:::caution Warning
+
+The current owner cannot renounce `DEFAULT_ADMIN_ROLE` to prevent locking the contract out of role administration.
+
+:::
+
+```solidity
+function renounceRole(
+  bytes32 role,
+  address callerConfirmation
+) external nonpayable;
+```
+
+Allows `msg.sender` to renounce their own `role`. The `callerConfirmation` parameter must equal `msg.sender` to prevent accidental renouncement (OZ pattern). Renouncing triggers data cleanup.
+
+<blockquote>
+
+**Emitted events:**
+
+- Emits [`RoleRevoked`](#rolerevoked) if `msg.sender` currently holds `role` and successfully revokes it for itself.
+
+</blockquote>
+
+#### Parameters
+
+| Name                 |   Type    | Description |
+| -------------------- | :-------: | ----------- |
+| `role`               | `bytes32` | -           |
+| `callerConfirmation` | `address` | -           |
+
+<br/>
+
 ### revokeOperator
 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#revokeoperator)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `revokeOperator(address,bytes32,bool,bytes)`
 - Function selector: `0xdb8c9663`
 
@@ -655,12 +785,77 @@ Remove access of `operator` for a given `tokenId`, disallowing it to transfer `t
 
 <br/>
 
+### revokeRole
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#revokerole)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `revokeRole(bytes32,address)`
+- Function selector: `0xd547741f`
+
+:::
+
+:::caution Warning
+
+`DEFAULT_ADMIN_ROLE` cannot be removed from the current owner to prevent lockout.
+
+:::
+
+```solidity
+function revokeRole(bytes32 role, address account) external nonpayable;
+```
+
+Revokes `role` from `account`. The caller must hold the admin role for `role`.
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### rolesOf
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#rolesof)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `rolesOf(address)`
+- Function selector: `0x2de94807`
+
+:::
+
+```solidity
+function rolesOf(address account) external view returns (bytes32[]);
+```
+
+_Returns all roles assigned to `account`._
+
+Uses a reverse lookup to enumerate all roles held by a given address.
+
+#### Parameters
+
+| Name      |   Type    | Description                     |
+| --------- | :-------: | ------------------------------- |
+| `account` | `address` | The address to query roles for. |
+
+#### Returns
+
+| Name |    Type     | Description                                           |
+| ---- | :---------: | ----------------------------------------------------- |
+| `0`  | `bytes32[]` | An array of role identifiers assigned to the account. |
+
+<br/>
+
 ### setData
 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#setdata)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `setData(bytes32,bytes)`
 - Function selector: `0x7f23690c`
 
@@ -710,7 +905,7 @@ Sets a single bytes value `dataValue` in the ERC725Y storage for a specific data
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#setdatabatch)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `setDataBatch(bytes32[],bytes[])`
 - Function selector: `0x97902421`
 
@@ -760,7 +955,7 @@ Batch data setting function that behaves the same as [`setData`](#setdata) but a
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#setdatabatchfortokenids)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `setDataBatchForTokenIds(bytes32[],bytes32[],bytes[])`
 - Function selector: `0xbe9f0e6f`
 
@@ -799,7 +994,7 @@ _Sets data in batch for multiple `tokenId` and `dataKey` pairs._
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#setdatafortokenid)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `setDataForTokenId(bytes32,bytes32,bytes)`
 - Function selector: `0xd6c1407c`
 
@@ -833,12 +1028,64 @@ _Sets data for a specific `tokenId` and `dataKey`._
 
 <br/>
 
+### setRoleAdmin
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#setroleadmin)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Function signature: `setRoleAdmin(bytes32,bytes32)`
+- Function selector: `0x1e4e0091`
+
+:::
+
+:::caution Warning
+
+- DO NOT expose this function without `onlyOwner` or `onlyRole(DEFAULT_ADMIN_ROLE)` access control.
+- Be aware that calling `setRoleAdmin(X, X)` creates a self-admin where nobody can grant role `X` unless someone already holds role `X`.
+
+:::
+
+```solidity
+function setRoleAdmin(bytes32 role, bytes32 adminRole) external nonpayable;
+```
+
+_Sets a new admin role for `role`._
+
+Sets `adminRole` as the admin of `role`. Available for extensions to configure custom admin hierarchies.
+
+<blockquote>
+
+**Requirements:**
+
+- `role` cannot be the `DEFAULT_ADMIN_ROLE`.
+- The caller must hold the `DEFAULT_ADMIN_ROLE`.
+
+</blockquote>
+
+<blockquote>
+
+**Emitted events:**
+
+- [`RoleAdminChanged`](#roleadminchanged) with the previous and new admin roles.
+
+</blockquote>
+
+#### Parameters
+
+| Name        |   Type    | Description                                        |
+| ----------- | :-------: | -------------------------------------------------- |
+| `role`      | `bytes32` | The role identifier being configured.              |
+| `adminRole` | `bytes32` | The role that will become the new admin of `role`. |
+
+<br/>
+
 ### supportsInterface
 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#supportsinterface)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `supportsInterface(bytes4)`
 - Function selector: `0x01ffc9a7`
 
@@ -848,7 +1095,7 @@ _Sets data for a specific `tokenId` and `dataKey`._
 function supportsInterface(bytes4 interfaceId) external view returns (bool);
 ```
 
-See [`IERC165-supportsInterface`](#ierc165-supportsinterface).
+Returns true for [`IAccessControl`](#iaccesscontrol), [`IAccessControlEnumerable`](#iaccesscontrolenumerable) and [`IAccessControlExtended`](#iaccesscontrolextended).
 
 #### Parameters
 
@@ -869,7 +1116,7 @@ See [`IERC165-supportsInterface`](#ierc165-supportsinterface).
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#tokenbalancecap)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `tokenBalanceCap()`
 - Function selector: `0xd1ca0188`
 
@@ -896,7 +1143,7 @@ Returns the immutable balance cap set during contract deployment.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#tokenidsof)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `tokenIdsOf(address)`
 - Function selector: `0xa3b261f2`
 
@@ -927,7 +1174,7 @@ Returns the list of token IDs that the `tokenOwner` address owns.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#tokenownerof)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `tokenOwnerOf(bytes32)`
 - Function selector: `0x217b2270`
 
@@ -972,7 +1219,7 @@ Returns the address that owns a given `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#totalsupply)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `totalSupply()`
 - Function selector: `0x18160ddd`
 
@@ -997,7 +1244,7 @@ Returns the number of existing tokens that have been minted in this contract.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#transfer)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `transfer(address,address,bytes32,bool,bytes)`
 - Function selector: `0x511b6952`
 
@@ -1070,7 +1317,7 @@ Transfer a given `tokenId` token from the `from` address to the `to` address. If
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#transferbatch)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `transferBatch(address[],address[],bytes32[],bool[],bytes[])`
 - Function selector: `0x7e87632c`
 
@@ -1126,7 +1373,7 @@ Transfers multiple tokens at once based on the arrays of `from`, `to` and `token
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#transferownership)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Function signature: `transferOwnership(address)`
 - Function selector: `0xf2fde38b`
 
@@ -1167,7 +1414,7 @@ function __LSP8CappedBalance_init(
 
 _Initializes the LSP8CappedBalance contract with base token params and balance cap._
 
-Initializes the LSP8Allowlist (which initializes LSP8IdentifiableDigitalAsset) and sets the balance cap.
+Initializes the LSP8IdentifiableDigitalAsset base, the access control layer and the balance cap.
 
 #### Parameters
 
@@ -1175,7 +1422,7 @@ Initializes the LSP8Allowlist (which initializes LSP8IdentifiableDigitalAsset) a
 | -------------------- | :-------: | --------------------------------------------------------------- |
 | `name_`              | `string`  | The name of the token.                                          |
 | `symbol_`            | `string`  | The symbol of the token.                                        |
-| `newOwner_`          | `address` | The owner of the contract, added to the allowlist.              |
+| `newOwner_`          | `address` | The owner of the contract.                                      |
 | `lsp4TokenType_`     | `uint256` | The token type (see LSP4).                                      |
 | `lsp8TokenIdFormat_` | `uint256` | The format of tokenIds (= NFTs) that this contract will create. |
 | `tokenBalanceCap_`   | `uint256` | The maximum number of NFTs per address, 0 to disable.           |
@@ -1192,13 +1439,13 @@ function __LSP8CappedBalance_init_unchained(
 
 _Unchained initializer for the balance cap._
 
-Sets the balance cap.
+Sets the balance cap. If set, grants the initial uncapped balance role exemption to the contract owner.
 
 #### Parameters
 
-| Name               |   Type    | Description                                           |
-| ------------------ | :-------: | ----------------------------------------------------- |
-| `tokenBalanceCap_` | `uint256` | The maximum number of NFTs per address, 0 to disable. |
+| Name               |   Type    | Description                                                          |
+| ------------------ | :-------: | -------------------------------------------------------------------- |
+| `tokenBalanceCap_` | `uint256` | The maximum number of NFTs allowed per address. Set to 0 to disable. |
 
 <br/>
 
@@ -1206,7 +1453,7 @@ Sets the balance cap.
 
 ```solidity
 function _tokenBalanceCapCheck(
-  address,
+  address from,
   address to,
   bytes32,
   bool,
@@ -1220,13 +1467,13 @@ The address(0) is not subject to balance cap checks as this address is used for 
 
 #### Parameters
 
-| Name |   Type    | Description                      |
-| ---- | :-------: | -------------------------------- |
-| ``   | `address` | -                                |
-| `to` | `address` | The address receiving the token. |
-| ``   | `bytes32` | -                                |
-| ``   |  `bool`   | -                                |
-| ``   |  `bytes`  | -                                |
+| Name   |   Type    | Description                      |
+| ------ | :-------: | -------------------------------- |
+| `from` | `address` | The address sending the token.   |
+| `to`   | `address` | The address receiving the token. |
+| ``     | `bytes32` | -                                |
+| ``     |  `bool`   | -                                |
+| ``     |  `bytes`  | -                                |
 
 <br/>
 
@@ -1244,7 +1491,7 @@ function _beforeTokenTransfer(
 
 _Hook called before a token transfer to enforce balance cap restrictions._
 
-Bypasses balance cap checks for allowlisted recipients. Applies cap checks for non-allowlisted recipients.
+Bypasses balance cap checks for recipients holding `UNCAPPED_BALANCE_ROLE`. Applies cap checks for all other recipients.
 
 #### Parameters
 
@@ -1258,49 +1505,162 @@ Bypasses balance cap checks for allowlisted recipients. Applies cap checks for n
 
 <br/>
 
-### \_\_LSP8Allowlist_init
+### \_transferOwnership
 
 ```solidity
-function __LSP8Allowlist_init(
-  string name_,
-  string symbol_,
-  address newOwner_,
-  uint256 lsp4TokenType_,
-  uint256 lsp8TokenIdFormat_
-) internal nonpayable;
+function _transferOwnership(address newOwner) internal nonpayable;
 ```
-
-_Initializes the LSP8Allowlist contract with base token params and allowlist._
-
-Initializes the LSP8IdentifiableDigitalAsset base and sets up the allowlist with owner and zero address.
 
 #### Parameters
 
-| Name                 |   Type    | Description                                                     |
-| -------------------- | :-------: | --------------------------------------------------------------- |
-| `name_`              | `string`  | The name of the token.                                          |
-| `symbol_`            | `string`  | The symbol of the token.                                        |
-| `newOwner_`          | `address` | The owner of the contract, added to the allowlist.              |
-| `lsp4TokenType_`     | `uint256` | The token type (see LSP4).                                      |
-| `lsp8TokenIdFormat_` | `uint256` | The format of tokenIds (= NFTs) that this contract will create. |
+| Name       |   Type    | Description |
+| ---------- | :-------: | ----------- |
+| `newOwner` | `address` | -           |
 
 <br/>
 
-### \_\_LSP8Allowlist_init_unchained
+### \_\_AccessControlExtended_init
 
 ```solidity
-function __LSP8Allowlist_init_unchained(address newOwner_) internal nonpayable;
+function __AccessControlExtended_init() internal nonpayable;
 ```
 
-_Unchained initializer for the allowlist._
+Chained initializer that grants DEFAULT_ADMIN_ROLE to the initial owner, so they appear in enumeration (getRoleMember, rolesOf) and can administer roles from initialization.
 
-Adds the contract owner, `address(0)`, and the dead address to the allowlist.
+<br/>
+
+### \_\_AccessControlExtended_init_unchained
+
+```solidity
+function __AccessControlExtended_init_unchained() internal nonpayable;
+```
+
+Standalone initializer. Only grants DEFAULT_ADMIN_ROLE to the contract owner. Use when the LSP8 base is already initialized through another path.
+
+<br/>
+
+### \_grantRole
+
+```solidity
+function _grantRole(bytes32 role, address account) internal nonpayable;
+```
+
+Grants `role` to `account`. No-op if the account already holds the role (matching OZ behavior). Updates both forward and reverse lookups.
+
+<blockquote>
+
+**Emitted events:**
+
+- [`RoleGranted`](#rolegranted) if the role was newly granted.
+
+</blockquote>
 
 #### Parameters
 
-| Name        |   Type    | Description                          |
-| ----------- | :-------: | ------------------------------------ |
-| `newOwner_` | `address` | The address to add to the allowlist. |
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### \_revokeRole
+
+```solidity
+function _revokeRole(bytes32 role, address account) internal nonpayable;
+```
+
+Revokes `role` from `account`. No-op if the account does not hold the role. Auto-clears auxiliary data if any exists.
+
+<blockquote>
+
+**Emitted events:**
+
+- Emits [`RoleRevoked`](#rolerevoked) if the role was revoked.
+
+</blockquote>
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### \_checkRole
+
+:::caution Warning
+
+Overriding this function changes the behavior of the [`onlyRole`](#onlyrole) modifier.
+
+:::
+
+```solidity
+function _checkRole(bytes32 role) internal view;
+```
+
+Checks that `msg.sender` has `role`. Reverts with [`AccessControlUnauthorizedAccount`](#accesscontrolunauthorizedaccount) if the check fails.
+
+#### Parameters
+
+| Name   |   Type    | Description |
+| ------ | :-------: | ----------- |
+| `role` | `bytes32` | -           |
+
+<br/>
+
+### \_checkRole
+
+```solidity
+function _checkRole(bytes32 role, address account) internal view;
+```
+
+Checks that `account` has `role`. Reverts with [`AccessControlUnauthorizedAccount`](#accesscontrolunauthorizedaccount) if the account does not explicitly hold the role.
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### \_hasRole
+
+```solidity
+function _hasRole(bytes32 role, address account) internal view returns (bool);
+```
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+#### Returns
+
+| Name |  Type  | Description |
+| ---- | :----: | ----------- |
+| `0`  | `bool` | -           |
+
+<br/>
+
+### \_setRoleAdmin
+
+```solidity
+function _setRoleAdmin(bytes32 role, bytes32 adminRole) internal nonpayable;
+```
+
+#### Parameters
+
+| Name        |   Type    | Description |
+| ----------- | :-------: | ----------- |
+| `role`      | `bytes32` | -           |
+| `adminRole` | `bytes32` | -           |
 
 <br/>
 
@@ -1995,22 +2355,6 @@ Throws if the sender is not the owner.
 
 <br/>
 
-### \_transferOwnership
-
-```solidity
-function _transferOwnership(address newOwner) internal nonpayable;
-```
-
-Transfers ownership of the contract to a new account (`newOwner`). Internal function without access restriction.
-
-#### Parameters
-
-| Name       |   Type    | Description |
-| ---------- | :-------: | ----------- |
-| `newOwner` | `address` | -           |
-
-<br/>
-
 ### \_\_Context_init
 
 ```solidity
@@ -2113,38 +2457,12 @@ Returns `true` if the contract is currently initializing. See [`onlyInitializing
 
 ## Events
 
-### AllowlistChanged
-
-:::note References
-
-- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#allowlistchanged)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
-- Event signature: `AllowlistChanged(address,bool)`
-- Event topic hash: `0xbeb167143f111eef3f249e2794a5ccca6cd766f41a920e48ed7111d07ff551f6`
-
-:::
-
-```solidity
-event AllowlistChanged(address indexed _address, bool indexed added);
-```
-
-Emitted when an address is added to or removed from the allowlist.
-
-#### Parameters
-
-| Name                     |   Type    | Description                                      |
-| ------------------------ | :-------: | ------------------------------------------------ |
-| `_address` **`indexed`** | `address` | The address affected by the allowlist change.    |
-| `added` **`indexed`**    |  `bool`   | True if the address was added, false if removed. |
-
-<br/>
-
 ### DataChanged
 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#datachanged)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Event signature: `DataChanged(bytes32,bytes)`
 - Event topic hash: `0xece574603820d07bc9b91f2a932baadf4628aabcb8afba49776529c14a6104b2`
 
@@ -2172,7 +2490,7 @@ Emitted when data at a specific `dataKey` was changed to a new value `dataValue`
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#initialized)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Event signature: `Initialized(uint8)`
 - Event topic hash: `0x7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498`
 
@@ -2197,7 +2515,7 @@ Triggered when the contract has been initialized or reinitialized.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#operatorauthorizationchanged)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Event signature: `OperatorAuthorizationChanged(address,address,bytes32,bytes)`
 - Event topic hash: `0x1b1b58aa2ec0cec2228b2d37124556d41f5a1f7b12f089171f896cc236671215`
 
@@ -2230,7 +2548,7 @@ Emitted when `tokenOwner` enables `operator` to transfer or burn the `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#operatorrevoked)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Event signature: `OperatorRevoked(address,address,bytes32,bool,bytes)`
 - Event topic hash: `0xc78cd419d6136f9f1c1c6aec1d3fae098cffaf8bc86314a8f2685e32fe574e3c`
 
@@ -2265,7 +2583,7 @@ Emitted when `tokenOwner` disables `operator` to transfer or burn `tokenId` on i
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#ownershiptransferred)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Event signature: `OwnershipTransferred(address,address)`
 - Event topic hash: `0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0`
 
@@ -2287,12 +2605,109 @@ event OwnershipTransferred(
 
 <br/>
 
+### RoleAdminChanged
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#roleadminchanged)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Event signature: `RoleAdminChanged(bytes32,bytes32,bytes32)`
+- Event topic hash: `0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff`
+
+:::
+
+```solidity
+event RoleAdminChanged(
+  bytes32 indexed role,
+  bytes32 indexed previousAdminRole,
+  bytes32 indexed newAdminRole
+);
+```
+
+Emitted when `newAdminRole` is set as `role`'s admin role, replacing `previousAdminRole` `DEFAULT_ADMIN_ROLE` is the starting admin for all roles, despite [`RoleAdminChanged`](#roleadminchanged) not being emitted signaling this. _Available since v3.1._
+
+#### Parameters
+
+| Name                              |   Type    | Description |
+| --------------------------------- | :-------: | ----------- |
+| `role` **`indexed`**              | `bytes32` | -           |
+| `previousAdminRole` **`indexed`** | `bytes32` | -           |
+| `newAdminRole` **`indexed`**      | `bytes32` | -           |
+
+<br/>
+
+### RoleGranted
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#rolegranted)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Event signature: `RoleGranted(bytes32,address,address)`
+- Event topic hash: `0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d`
+
+:::
+
+```solidity
+event RoleGranted(
+  bytes32 indexed role,
+  address indexed account,
+  address indexed sender
+);
+```
+
+Emitted when `account` is granted `role`. `sender` is the account that originated the contract call, an admin role bearer except when using [`AccessControl-_setupRole`](#accesscontrol-_setuprole).
+
+#### Parameters
+
+| Name                    |   Type    | Description |
+| ----------------------- | :-------: | ----------- |
+| `role` **`indexed`**    | `bytes32` | -           |
+| `account` **`indexed`** | `address` | -           |
+| `sender` **`indexed`**  | `address` | -           |
+
+<br/>
+
+### RoleRevoked
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#rolerevoked)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Event signature: `RoleRevoked(bytes32,address,address)`
+- Event topic hash: `0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b`
+
+:::
+
+```solidity
+event RoleRevoked(
+  bytes32 indexed role,
+  address indexed account,
+  address indexed sender
+);
+```
+
+Emitted when `account` is revoked `role`. `sender` is the account that originated the contract call:
+
+- if using `revokeRole`, it is the admin role bearer
+
+- if using `renounceRole`, it is the role bearer (i.e. `account`)
+
+#### Parameters
+
+| Name                    |   Type    | Description |
+| ----------------------- | :-------: | ----------- |
+| `role` **`indexed`**    | `bytes32` | -           |
+| `account` **`indexed`** | `address` | -           |
+| `sender` **`indexed`**  | `address` | -           |
+
+<br/>
+
 ### TokenIdDataChanged
 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#tokeniddatachanged)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Event signature: `TokenIdDataChanged(bytes32,bytes32,bytes)`
 - Event topic hash: `0xa6e4251f855f750545fe414f120db91c76b88def14d120969e5bb2d3f05debbb`
 
@@ -2323,7 +2738,7 @@ Emitted when setting data for `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#transfer)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Event signature: `Transfer(address,address,address,bytes32,bool,bytes)`
 - Event topic hash: `0xb333c813a7426a7a11e2b190cad52c44119421594b47f6f32ace6d8c7207b2bf`
 
@@ -2357,12 +2772,76 @@ Emitted when `tokenId` token is transferred from the `from` to the `to` address.
 
 ## Errors
 
+### AccessControlBadConfirmation
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#accesscontrolbadconfirmation)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Error signature: `AccessControlBadConfirmation()`
+- Error hash: `0x6697b232`
+
+:::
+
+```solidity
+error AccessControlBadConfirmation();
+```
+
+Reverts error when the caller of the `renounceRole` function is not the expected one. NOTE: Do not confuse with [`AccessControlUnauthorizedAccount`](#accesscontrolunauthorizedaccount).
+
+<br/>
+
+### AccessControlCannotSetAdminForDefaultAdminRole
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#accesscontrolcannotsetadminfordefaultadminrole)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Error signature: `AccessControlCannotSetAdminForDefaultAdminRole()`
+- Error hash: `0xd0dc904b`
+
+:::
+
+```solidity
+error AccessControlCannotSetAdminForDefaultAdminRole();
+```
+
+Reverts when trying to change the admin of the `DEFAULT_ADMIN_ROLE`. The `DEFAULT_ADMIN_ROLE` is its own admin, meaning only accounts with the `DEFAULT_ADMIN_ROLE` can grant or revoke it. This hierarchy cannot be changed.
+
+<br/>
+
+### AccessControlUnauthorizedAccount
+
+:::note References
+
+- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#accesscontrolunauthorizedaccount)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Error signature: `AccessControlUnauthorizedAccount(address,bytes32)`
+- Error hash: `0xe2517d3f`
+
+:::
+
+```solidity
+error AccessControlUnauthorizedAccount(address account, bytes32 neededRole);
+```
+
+Reverts when an address attempts a role-gated action and is missing the `neededRole`.
+
+#### Parameters
+
+| Name         |   Type    | Description                            |
+| ------------ | :-------: | -------------------------------------- |
+| `account`    | `address` | The address that attempted the action. |
+| `neededRole` | `bytes32` | The role that was required.            |
+
+<br/>
+
 ### ERC725Y_DataKeysValuesEmptyArray
 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#erc725y_datakeysvaluesemptyarray)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `ERC725Y_DataKeysValuesEmptyArray()`
 - Error hash: `0x97da5f95`
 
@@ -2381,7 +2860,7 @@ Reverts when one of the array parameter provided to [`setDataBatch`](#setdatabat
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#erc725y_datakeysvalueslengthmismatch)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `ERC725Y_DataKeysValuesLengthMismatch()`
 - Error hash: `0x3bcc8979`
 
@@ -2400,7 +2879,7 @@ Reverts when there is not the same number of elements in the `datakeys` and `dat
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#erc725y_msgvaluedisallowed)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `ERC725Y_MsgValueDisallowed()`
 - Error hash: `0xf36ba737`
 
@@ -2419,7 +2898,7 @@ Reverts when sending value to the [`setData`](#setdata) or [`setDataBatch`](#set
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#invalidextensionaddress)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `InvalidExtensionAddress(bytes)`
 - Error hash: `0x42bfe79f`
 
@@ -2444,7 +2923,7 @@ reverts when the bytes retrieved from the LSP17 data key is not a valid address 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#invalidfunctionselector)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `InvalidFunctionSelector(bytes)`
 - Error hash: `0xe5099ee3`
 
@@ -2469,7 +2948,7 @@ reverts when the contract is called with a function selector not valid (less tha
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp4tokennamenoteditable)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP4TokenNameNotEditable()`
 - Error hash: `0x85c169bd`
 
@@ -2488,7 +2967,7 @@ Reverts when trying to edit the data key `LSP4TokenName` after the digital asset
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp4tokensymbolnoteditable)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP4TokenSymbolNotEditable()`
 - Error hash: `0x76755b38`
 
@@ -2507,7 +2986,7 @@ Reverts when trying to edit the data key `LSP4TokenSymbol` after the digital ass
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp4tokentypenoteditable)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP4TokenTypeNotEditable()`
 - Error hash: `0x4ef6d7fb`
 
@@ -2521,68 +3000,12 @@ Reverts when trying to edit the data key `LSP4TokenType` after the digital asset
 
 <br/>
 
-### LSP8AllowListCannotRemoveReservedAddress
-
-:::note References
-
-- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8allowlistcannotremovereservedaddress)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
-- Error signature: `LSP8AllowListCannotRemoveReservedAddress(address)`
-- Error hash: `0x521083ec`
-
-:::
-
-```solidity
-error LSP8AllowListCannotRemoveReservedAddress(address reservedAddress);
-```
-
-Error thrown when attempting to remove a reserved address from the allowlist.
-
-#### Parameters
-
-| Name              |   Type    | Description                                                            |
-| ----------------- | :-------: | ---------------------------------------------------------------------- |
-| `reservedAddress` | `address` | The address that cannot be removed (e.g., address(0) or dead address). |
-
-<br/>
-
-### LSP8AllowListInvalidIndexRange
-
-:::note References
-
-- Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8allowlistinvalidindexrange)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
-- Error signature: `LSP8AllowListInvalidIndexRange(uint256,uint256,uint256)`
-- Error hash: `0x7a4e45bd`
-
-:::
-
-```solidity
-error LSP8AllowListInvalidIndexRange(
-  uint256 startIndex,
-  uint256 endIndex,
-  uint256 length
-);
-```
-
-Error thrown when querying the allowlist with an invalid index range.
-
-#### Parameters
-
-| Name         |   Type    | Description                          |
-| ------------ | :-------: | ------------------------------------ |
-| `startIndex` | `uint256` | The start index provided.            |
-| `endIndex`   | `uint256` | The end index provided.              |
-| `length`     | `uint256` | The current length of the allowlist. |
-
-<br/>
-
 ### LSP8BatchCallFailed
 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8batchcallfailed)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8BatchCallFailed(uint256)`
 - Error hash: `0x234eb819`
 
@@ -2609,7 +3032,7 @@ Reverts when a batch call failed.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8cannotsendtoaddresszero)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8CannotSendToAddressZero()`
 - Error hash: `0x24ecef4d`
 
@@ -2628,7 +3051,7 @@ Reverts when trying to send token to the zero address.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8cannotuseaddresszeroasoperator)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8CannotUseAddressZeroAsOperator()`
 - Error hash: `0x9577b8b3`
 
@@ -2647,7 +3070,7 @@ Reverts when trying to set the zero address as an operator.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8cappedbalanceexceeded)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8CappedBalanceExceeded(address,uint256,uint256)`
 - Error hash: `0xe6bf112c`
 
@@ -2678,7 +3101,7 @@ Error thrown when a transfer would cause an address's NFT count to exceed the to
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8invalidtransferbatch)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8InvalidTransferBatch()`
 - Error hash: `0x93a83119`
 
@@ -2697,7 +3120,7 @@ Reverts when the parameters used for `transferBatch` have different lengths.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8nonexistenttokenid)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8NonExistentTokenId(bytes32)`
 - Error hash: `0xae8f9a36`
 
@@ -2722,7 +3145,7 @@ Reverts when `tokenId` has not been minted.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8nonexistingoperator)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8NonExistingOperator(address,bytes32)`
 - Error hash: `0x4aa31a8c`
 
@@ -2748,7 +3171,7 @@ Reverts when `operator` is not an operator for the `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8nottokenoperator)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8NotTokenOperator(bytes32,address)`
 - Error hash: `0x1294d2a9`
 
@@ -2774,7 +3197,7 @@ Reverts when `caller` is not an allowed operator for `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8nottokenowner)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8NotTokenOwner(address,bytes32,address)`
 - Error hash: `0x5b271ea2`
 
@@ -2801,7 +3224,7 @@ Reverts when `caller` is not the `tokenOwner` of the `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8notifytokenreceivercontractmissinglsp1interface)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8NotifyTokenReceiverContractMissingLSP1Interface(address)`
 - Error hash: `0x4349776d`
 
@@ -2828,7 +3251,7 @@ Reverts if the `tokenReceiver` does not implement LSP1 when minting or transferr
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8notifytokenreceiveriseoa)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8NotifyTokenReceiverIsEOA(address)`
 - Error hash: `0x03173137`
 
@@ -2853,7 +3276,7 @@ Reverts if the `tokenReceiver` is an EOA when minting or transferring tokens wit
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8operatoralreadyauthorized)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8OperatorAlreadyAuthorized(address,bytes32)`
 - Error hash: `0xa7626b68`
 
@@ -2879,7 +3302,7 @@ Reverts when `operator` is already authorized for the `tokenId`.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8revokeoperatornotauthorized)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8RevokeOperatorNotAuthorized(address,address,bytes32)`
 - Error hash: `0x760b5acd`
 
@@ -2910,7 +3333,7 @@ Reverts when the call to revoke operator is not authorized.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8tokencontractcannotholdvalue)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8TokenContractCannotHoldValue()`
 - Error hash: `0x61f49442`
 
@@ -2931,7 +3354,7 @@ Error occurs when sending native tokens to the LSP8 contract without sending any
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8tokenidformatnoteditable)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8TokenIdFormatNotEditable()`
 - Error hash: `0x3664800a`
 
@@ -2950,7 +3373,7 @@ Reverts when trying to edit the data key `LSP8TokenIdFormat` after the identifia
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8tokenidsdataemptyarray)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8TokenIdsDataEmptyArray()`
 - Error hash: `0x80c98305`
 
@@ -2969,7 +3392,7 @@ Reverts when empty arrays is passed to the function
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8tokenidsdatalengthmismatch)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8TokenIdsDataLengthMismatch()`
 - Error hash: `0x2fa71dfe`
 
@@ -2988,7 +3411,7 @@ Reverts when the length of the token IDs data arrays is not equal
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8tokenownercannotbeoperator)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8TokenOwnerCannotBeOperator()`
 - Error hash: `0x89fdad62`
 
@@ -3007,7 +3430,7 @@ Reverts when trying to authorize or revoke the token's owner as an operator.
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#lsp8tokenownerchanged)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `LSP8TokenOwnerChanged(bytes32,address,address)`
 - Error hash: `0x5a9c31d3`
 
@@ -3038,7 +3461,7 @@ Reverts when the token owner changed inside the [`_beforeTokenTransfer`](#_befor
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#noextensionfoundforfunctionselector)
-- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
+- Solidity implementation: [`LSP8CappedBalanceInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/LSP8CappedBalanceInitAbstract.sol)
 - Error signature: `NoExtensionFoundForFunctionSelector(bytes4)`
 - Error hash: `0xbb370b2b`
 

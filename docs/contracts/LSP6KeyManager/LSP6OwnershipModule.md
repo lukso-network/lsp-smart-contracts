@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`LSP6OwnershipModule.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp6-contracts/contracts/LSP6Modules/LSP6OwnershipModule.sol)
+[`LSP6OwnershipModule.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp6-contracts/contracts/LSP6Modules/LSP6OwnershipModule.sol)
 
 :::
 

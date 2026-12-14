@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP20CallVerifier.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp20-contracts/contracts/ILSP20CallVerifier.sol)
+[`ILSP20CallVerifier.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp20-contracts/contracts/ILSP20CallVerifier.sol)
 
 :::
 
@@ -28,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-20-CallVerification**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-20-CallVerification.md#lsp20verifycall)
-- Solidity implementation: [`ILSP20CallVerifier.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp20-contracts/contracts/ILSP20CallVerifier.sol)
+- Solidity implementation: [`ILSP20CallVerifier.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp20-contracts/contracts/ILSP20CallVerifier.sol)
 - Function signature: `lsp20VerifyCall(address,address,address,uint256,bytes)`
 - Function selector: `0xde928f14`
 
@@ -67,7 +67,7 @@ function lsp20VerifyCall(
 :::note References
 
 - Specification details: [**LSP-20-CallVerification**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-20-CallVerification.md#lsp20verifycallresult)
-- Solidity implementation: [`ILSP20CallVerifier.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp20-contracts/contracts/ILSP20CallVerifier.sol)
+- Solidity implementation: [`ILSP20CallVerifier.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp20-contracts/contracts/ILSP20CallVerifier.sol)
 - Function signature: `lsp20VerifyCallResult(bytes32,bytes)`
 - Function selector: `0xd3fc45d3`
 

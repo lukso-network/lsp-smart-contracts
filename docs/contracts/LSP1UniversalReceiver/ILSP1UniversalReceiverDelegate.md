@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP1UniversalReceiverDelegate.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp1-contracts/contracts/ILSP1UniversalReceiverDelegate.sol)
+[`ILSP1UniversalReceiverDelegate.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp1-contracts/contracts/ILSP1UniversalReceiverDelegate.sol)
 
 :::
 
@@ -30,7 +30,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-1-UniversalReceiver**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-1-UniversalReceiver.md#universalreceiverdelegate)
-- Solidity implementation: [`ILSP1UniversalReceiverDelegate.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp1-contracts/contracts/ILSP1UniversalReceiverDelegate.sol)
+- Solidity implementation: [`ILSP1UniversalReceiverDelegate.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp1-contracts/contracts/ILSP1UniversalReceiverDelegate.sol)
 - Function signature: `universalReceiverDelegate(address,uint256,bytes32,bytes)`
 - Function selector: `0xa245bbda`
 

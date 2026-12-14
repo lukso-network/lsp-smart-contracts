@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+[`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 
 :::
 
@@ -24,7 +24,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#follow)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Function signature: `follow(address)`
 - Function selector: `0x4dbf27cc`
 
@@ -57,7 +57,7 @@ _Follow an specific address._
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#followbatch)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Function signature: `followBatch(address[])`
 - Function selector: `0xcf8711c8`
 
@@ -90,7 +90,7 @@ _Follow a list of addresses._
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#followercount)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Function signature: `followerCount(address)`
 - Function selector: `0x30b3a890`
 
@@ -121,7 +121,7 @@ _Get the number of followers for an address._
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#followingcount)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Function signature: `followingCount(address)`
 - Function selector: `0x64548707`
 
@@ -152,7 +152,7 @@ _Get the number of addresses an address is following._
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#getfollowersbyindex)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Function signature: `getFollowersByIndex(address,uint256,uint256)`
 - Function selector: `0xb2a8d069`
 
@@ -189,7 +189,7 @@ _Get the list of addresses that follow an address within a specified range._
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#getfollowsbyindex)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Function signature: `getFollowsByIndex(address,uint256,uint256)`
 - Function selector: `0x5a39c581`
 
@@ -226,7 +226,7 @@ _Get the list of addresses the given address is following within a specified ran
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#isfollowing)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Function signature: `isFollowing(address,address)`
 - Function selector: `0x99ec3a42`
 
@@ -261,7 +261,7 @@ _Check if an address is following a specific address._
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#unfollow)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Function signature: `unfollow(address)`
 - Function selector: `0x015a4ead`
 
@@ -294,7 +294,7 @@ _Unfollow a specific address._
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#unfollowbatch)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Function signature: `unfollowBatch(address[])`
 - Function selector: `0x8dd1e47e`
 
@@ -363,7 +363,7 @@ function _unfollow(address addr) internal nonpayable;
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#follow)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Event signature: `Follow(address,address)`
 - Event topic hash: `0xbccc71dc7842b86291138666aa18e133ee6d41aa71e6d7c650debad1a0576635`
 
@@ -389,7 +389,7 @@ _Emitted when following an address._
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#unfollow)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Event signature: `Unfollow(address,address)`
 - Event topic hash: `0x083700fd0d85112c9d8c5823585c7542e8fadb693c9902e5bc590ab367f7a15e`
 
@@ -417,7 +417,7 @@ _Emitted when unfollowing an address._
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#lsp26alreadyfollowing)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Error signature: `LSP26AlreadyFollowing(address)`
 - Error hash: `0x6feacbf6`
 
@@ -440,7 +440,7 @@ error LSP26AlreadyFollowing(address addr);
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#lsp26cannotselffollow)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Error signature: `LSP26CannotSelfFollow()`
 - Error hash: `0xea619542`
 
@@ -457,7 +457,7 @@ error LSP26CannotSelfFollow();
 :::note References
 
 - Specification details: [**LSP-26-FollowerSystem**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-26-FollowerSystem.md#lsp26notfollowing)
-- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
+- Solidity implementation: [`LSP26FollowerSystem.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp26-contracts/contracts/LSP26FollowerSystem.sol)
 - Error signature: `LSP26NotFollowing(address)`
 - Error hash: `0xc70bad4e`
 

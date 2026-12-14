@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP25ExecuteRelayCall.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp25-contracts/contracts/ILSP25ExecuteRelayCall.sol)
+[`ILSP25ExecuteRelayCall.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp25-contracts/contracts/ILSP25ExecuteRelayCall.sol)
 
 :::
 
@@ -24,7 +24,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-25-ExecuteRelayCall**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-25-ExecuteRelayCall.md#executerelaycall)
-- Solidity implementation: [`ILSP25ExecuteRelayCall.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp25-contracts/contracts/ILSP25ExecuteRelayCall.sol)
+- Solidity implementation: [`ILSP25ExecuteRelayCall.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp25-contracts/contracts/ILSP25ExecuteRelayCall.sol)
 - Function signature: `executeRelayCall(bytes,uint256,uint256,bytes)`
 - Function selector: `0x4c8a4e74`
 
@@ -80,7 +80,7 @@ Allows any address (executor) to execute a payload (= abi-encoded function call)
 :::note References
 
 - Specification details: [**LSP-25-ExecuteRelayCall**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-25-ExecuteRelayCall.md#executerelaycallbatch)
-- Solidity implementation: [`ILSP25ExecuteRelayCall.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp25-contracts/contracts/ILSP25ExecuteRelayCall.sol)
+- Solidity implementation: [`ILSP25ExecuteRelayCall.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp25-contracts/contracts/ILSP25ExecuteRelayCall.sol)
 - Function signature: `executeRelayCallBatch(bytes[],uint256[],uint256[],uint256[],bytes[])`
 - Function selector: `0xa20856a5`
 
@@ -123,7 +123,7 @@ Same as [`executeRelayCall`](#executerelaycall) but execute a batch of signed ca
 :::note References
 
 - Specification details: [**LSP-25-ExecuteRelayCall**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-25-ExecuteRelayCall.md#getnonce)
-- Solidity implementation: [`ILSP25ExecuteRelayCall.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp25-contracts/contracts/ILSP25ExecuteRelayCall.sol)
+- Solidity implementation: [`ILSP25ExecuteRelayCall.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp25-contracts/contracts/ILSP25ExecuteRelayCall.sol)
 - Function signature: `getNonce(address,uint128)`
 - Function selector: `0xb44581d9`
 

@@ -5,13 +5,9 @@
 
 :::info Solidity implementation
 
-[`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/Extension4337.sol)
+[`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/Extension4337.sol)
 
 :::
-
-> Module to create a contract that can act as an extension.
-
-Implementation of the extension logic according to LSP17ContractExtension. This module can be inherited to provide context of the msg variable related to the extendable contract
 
 ## Public Methods
 
@@ -22,7 +18,7 @@ When marked as 'public', a method can be called both externally and internally, 
 
 :::note References
 
-- Solidity implementation: [`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/Extension4337.sol)
+- Solidity implementation: [`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/Extension4337.sol)
 
 :::
 
@@ -42,7 +38,7 @@ constructor(address entryPoint_);
 
 :::note References
 
-- Solidity implementation: [`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/Extension4337.sol)
+- Solidity implementation: [`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/Extension4337.sol)
 - Function signature: `VERSION()`
 - Function selector: `0xffa1ad74`
 
@@ -68,7 +64,7 @@ Get the version of the contract.
 
 :::note References
 
-- Solidity implementation: [`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/Extension4337.sol)
+- Solidity implementation: [`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/Extension4337.sol)
 - Function signature: `entryPoint()`
 - Function selector: `0xb0d691fe`
 
@@ -92,7 +88,7 @@ Get the address of the Entry Point contract that will execute the user operation
 
 :::note References
 
-- Solidity implementation: [`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/Extension4337.sol)
+- Solidity implementation: [`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/Extension4337.sol)
 - Function signature: `supportsInterface(bytes4)`
 - Function selector: `0x01ffc9a7`
 
@@ -122,7 +118,7 @@ See [`IERC165-supportsInterface`](#ierc165-supportsinterface).
 
 :::note References
 
-- Solidity implementation: [`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/Extension4337.sol)
+- Solidity implementation: [`Extension4337.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/Extension4337.sol)
 - Function signature: `validateUserOp(UserOperation,bytes32,uint256)`
 - Function selector: `0x3a871cdd`
 

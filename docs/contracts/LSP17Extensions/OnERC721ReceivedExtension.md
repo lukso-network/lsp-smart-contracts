@@ -5,11 +5,9 @@
 
 :::info Solidity implementation
 
-[`OnERC721ReceivedExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/OnERC721ReceivedExtension.sol)
+[`OnERC721ReceivedExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/OnERC721ReceivedExtension.sol)
 
 :::
-
-> Module to create a contract that can act as an extension.
 
 LSP17 Extension that can be attached to a LSP17Extendable contract to allow it to receive ERC721 tokens via `safeTransferFrom`.
 
@@ -22,7 +20,7 @@ When marked as 'public', a method can be called both externally and internally, 
 
 :::note References
 
-- Solidity implementation: [`OnERC721ReceivedExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/OnERC721ReceivedExtension.sol)
+- Solidity implementation: [`OnERC721ReceivedExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/OnERC721ReceivedExtension.sol)
 - Function signature: `VERSION()`
 - Function selector: `0xffa1ad74`
 
@@ -48,7 +46,7 @@ Get the version of the contract.
 
 :::note References
 
-- Solidity implementation: [`OnERC721ReceivedExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/OnERC721ReceivedExtension.sol)
+- Solidity implementation: [`OnERC721ReceivedExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/OnERC721ReceivedExtension.sol)
 - Function signature: `onERC721Received(address,address,uint256,bytes)`
 - Function selector: `0x150b7a02`
 
@@ -86,7 +84,7 @@ See [`IERC721Receiver-onERC721Received`](#ierc721receiver-onerc721received). Alw
 
 :::note References
 
-- Solidity implementation: [`OnERC721ReceivedExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/OnERC721ReceivedExtension.sol)
+- Solidity implementation: [`OnERC721ReceivedExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/OnERC721ReceivedExtension.sol)
 - Function signature: `supportsInterface(bytes4)`
 - Function selector: `0x01ffc9a7`
 

@@ -10,13 +10,13 @@
 :::
 :::info Solidity implementation
 
-[`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+[`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 
 :::
 
 > LSP7MintableInitAbstract
 
-Abstract contract implementing a isMintable LSP7 token extension, allowing the owner to mint new tokens until minting is disabled. Inherits from LSP7DigitalAsset to provide core token functionality.
+Abstract contract implementing a mintable LSP7 token extension, allowing any address granted the `MINTER_ROLE` to mint new tokens until minting is disabled. Inherits from LSP7DigitalAsset to provide core token functionality.
 
 ## Public Methods
 
@@ -28,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#fallback)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 
 :::
 
@@ -43,7 +43,7 @@ fallback(bytes calldata callData) external payable returns (bytes memory);
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#receive)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 
 :::
 
@@ -53,12 +53,62 @@ receive() external payable;
 
 <br/>
 
+### DEFAULT_ADMIN_ROLE
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#default_admin_role)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `DEFAULT_ADMIN_ROLE()`
+- Function selector: `0xa217fddf`
+
+:::
+
+```solidity
+function DEFAULT_ADMIN_ROLE() external view returns (bytes32);
+```
+
+The default admin role. Value is `bytes32(0)` per OZ convention.
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
+
+<br/>
+
+### MINTER_ROLE
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#minter_role)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `MINTER_ROLE()`
+- Function selector: `0xd5391393`
+
+:::
+
+```solidity
+function MINTER_ROLE() external view returns (bytes32);
+```
+
+keccak256("MINTER_ROLE")
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
+
+<br/>
+
 ### authorizeOperator
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#authorizeoperator)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `authorizeOperator(address,uint256,bytes)`
 - Function selector: `0xb49506fd`
 
@@ -111,7 +161,7 @@ Sets an `amount` of tokens that an `operator` has access from the caller's balan
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#authorizedamountfor)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `authorizedAmountFor(address,address)`
 - Function selector: `0x65aeaa95`
 
@@ -152,7 +202,7 @@ Get the amount of tokens `operator` address has access to from `tokenOwner`. Ope
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#balanceof)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `balanceOf(address)`
 - Function selector: `0x70a08231`
 
@@ -183,7 +233,7 @@ Get the number of tokens owned by `tokenOwner`. If the token is divisible (the [
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#batchcalls)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `batchCalls(bytes[])`
 - Function selector: `0x6963d438`
 
@@ -222,7 +272,7 @@ Allows a caller to batch different function calls in one call. Perform a `delega
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#decimals)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `decimals()`
 - Function selector: `0x313ce567`
 
@@ -247,7 +297,7 @@ Returns the number of decimals used to get its user representation. If the asset
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#decreaseallowance)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `decreaseAllowance(address,address,uint256,bytes)`
 - Function selector: `0x78381670`
 
@@ -306,9 +356,21 @@ Atomically decreases the allowance granted to `operator` by the caller. This is 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#disableminting)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `disableMinting()`
 - Function selector: `0x7e5cd5c1`
+
+:::
+
+:::info
+
+The list of addresses holding the `MINTER_ROLE` remains populated after the minting feature is switched off.
+
+:::
+
+:::caution Warning
+
+Once this function is called, any address holding the `MINTER_ROLE` will be inoperable.
 
 :::
 
@@ -335,7 +397,7 @@ Can only be called by the contract owner. Prevents further calls to mint after i
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getdata)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `getData(bytes32)`
 - Function selector: `0x54f6127f`
 
@@ -368,7 +430,7 @@ Get in the ERC725Y storage the bytes data stored at a specific data key `dataKey
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getdatabatch)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `getDataBatch(bytes32[])`
 - Function selector: `0xdedff9c6`
 
@@ -403,7 +465,7 @@ Get in the ERC725Y storage the bytes data stored at multiple data keys `dataKeys
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getoperatorsof)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `getOperatorsOf(address)`
 - Function selector: `0xd72fc29a`
 
@@ -429,12 +491,216 @@ Returns all `operator` addresses that are allowed to transfer or burn on behalf 
 
 <br/>
 
+### getRoleAdmin
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getroleadmin)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `getRoleAdmin(bytes32)`
+- Function selector: `0x248a9ca3`
+
+:::
+
+```solidity
+function getRoleAdmin(bytes32 role) external view returns (bytes32);
+```
+
+Returns the admin role that controls `role`. See [`grantRole`](#grantrole) and [`revokeRole`](#revokerole). To change a role's admin, use [`AccessControl-_setRoleAdmin`](#accesscontrol-_setroleadmin).
+
+#### Parameters
+
+| Name   |   Type    | Description |
+| ------ | :-------: | ----------- |
+| `role` | `bytes32` | -           |
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
+
+<br/>
+
+### getRoleMember
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getrolemember)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `getRoleMember(bytes32,uint256)`
+- Function selector: `0x9010d07c`
+
+:::
+
+```solidity
+function getRoleMember(
+  bytes32 role,
+  uint256 index
+) external view returns (address);
+```
+
+Returns one of the accounts that have `role`. `index` must be a value between 0 and [`getRoleMemberCount`](#getrolemembercount), non-inclusive. Role bearers are not sorted in any particular way, and their ordering may change at any point. WARNING: When using [`getRoleMember`](#getrolemember) and [`getRoleMemberCount`](#getrolemembercount), make sure you perform all queries on the same block. See the [**following**](https://forum.openzeppelin.com/t/iterating-over-elements-on-enumerableset-in-openzeppelin-contracts/2296[forum) post] for more information.
+
+#### Parameters
+
+| Name    |   Type    | Description |
+| ------- | :-------: | ----------- |
+| `role`  | `bytes32` | -           |
+| `index` | `uint256` | -           |
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `address` | -           |
+
+<br/>
+
+### getRoleMemberCount
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getrolemembercount)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `getRoleMemberCount(bytes32)`
+- Function selector: `0xca15c873`
+
+:::
+
+```solidity
+function getRoleMemberCount(bytes32 role) external view returns (uint256);
+```
+
+Returns the number of accounts that have `role`. Can be used together with [`getRoleMember`](#getrolemember) to enumerate all bearers of a role.
+
+#### Parameters
+
+| Name   |   Type    | Description |
+| ------ | :-------: | ----------- |
+| `role` | `bytes32` | -           |
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `uint256` | -           |
+
+<br/>
+
+### getRoleMembers
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getrolemembers)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `getRoleMembers(bytes32)`
+- Function selector: `0xa3246ad3`
+
+:::
+
+:::caution Warning
+
+This function copies the entire role membership set into memory. For roles with a large number of members, this may consume a significant amount of gas. If calling this function on-chain, consider calling `[`getRoleMember`](#getrolemember)` repeatedly, using `getRoleMemberCount` to know as max index. This function is primarily intended for off-chain usage.
+
+:::
+
+```solidity
+function getRoleMembers(bytes32 role) external view returns (address[]);
+```
+
+_Returns all members that hold `role`._
+
+Convenience function that returns the full membership array in a single call. Equivalent to calling [`getRoleMember`](#getrolemember) for each index from `0` to `getRoleMemberCount(role)
+
+- 1`.
+
+#### Parameters
+
+| Name   |   Type    | Description                               |
+| ------ | :-------: | ----------------------------------------- |
+| `role` | `bytes32` | The role identifier to query members for. |
+
+#### Returns
+
+| Name |    Type     | Description                                                   |
+| ---- | :---------: | ------------------------------------------------------------- |
+| `0`  | `address[]` | An array of addresses that currently hold the specified role. |
+
+<br/>
+
+### grantRole
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#grantrole)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `grantRole(bytes32,address)`
+- Function selector: `0x2f2ff15d`
+
+:::
+
+```solidity
+function grantRole(bytes32 role, address account) external nonpayable;
+```
+
+Grants `role` to `account`.
+
+<blockquote>
+
+**Requirements:**
+
+- The caller must hold the admin role for `role`.
+
+</blockquote>
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### hasRole
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#hasrole)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `hasRole(bytes32,address)`
+- Function selector: `0x91d14854`
+
+:::
+
+```solidity
+function hasRole(bytes32 role, address account) external view returns (bool);
+```
+
+Returns `true` if `account` has been granted `role`.
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+#### Returns
+
+| Name |  Type  | Description |
+| ---- | :----: | ----------- |
+| `0`  | `bool` | -           |
+
+<br/>
+
 ### increaseAllowance
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#increaseallowance)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `increaseAllowance(address,uint256,bytes)`
 - Function selector: `0x2bc1da82`
 
@@ -490,7 +756,7 @@ Atomically increases the allowance granted to `operator` by the caller. This is 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#ismintable)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `isMintable()`
 - Function selector: `0x46b45af7`
 
@@ -515,7 +781,7 @@ _Indicates whether minting is currently enabled or not._
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#mint)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `mint(address,uint256,bool,bytes)`
 - Function selector: `0x7580d920`
 
@@ -550,7 +816,7 @@ Mints `amount` tokens to `to`, callable only by the contract owner. Emits a Tran
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#owner)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `owner()`
 - Function selector: `0x8da5cb5b`
 
@@ -575,7 +841,7 @@ Returns the address of the current owner.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#renounceownership)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `renounceOwnership()`
 - Function selector: `0x715018a6`
 
@@ -589,12 +855,55 @@ Leaves the contract without owner. It will not be possible to call `onlyOwner` f
 
 <br/>
 
+### renounceRole
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#renouncerole)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `renounceRole(bytes32,address)`
+- Function selector: `0x36568abe`
+
+:::
+
+:::caution Warning
+
+The current owner cannot renounce `DEFAULT_ADMIN_ROLE` to prevent locking the contract out of role administration.
+
+:::
+
+```solidity
+function renounceRole(
+  bytes32 role,
+  address callerConfirmation
+) external nonpayable;
+```
+
+Allows `msg.sender` to renounce their own `role`. The `callerConfirmation` parameter must equal `msg.sender` to prevent accidental renouncement (OZ pattern). Renouncing triggers data cleanup.
+
+<blockquote>
+
+**Emitted events:**
+
+- Emits [`RoleRevoked`](#rolerevoked) if `msg.sender` currently holds `role` and successfully revokes it for itself.
+
+</blockquote>
+
+#### Parameters
+
+| Name                 |   Type    | Description |
+| -------------------- | :-------: | ----------- |
+| `role`               | `bytes32` | -           |
+| `callerConfirmation` | `address` | -           |
+
+<br/>
+
 ### revokeOperator
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#revokeoperator)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `revokeOperator(address,address,bool,bytes)`
 - Function selector: `0x30d0dc37`
 
@@ -639,12 +948,77 @@ Enables `tokenOwner` to remove `operator` for its tokens, disallowing it to send
 
 <br/>
 
+### revokeRole
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#revokerole)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `revokeRole(bytes32,address)`
+- Function selector: `0xd547741f`
+
+:::
+
+:::caution Warning
+
+`DEFAULT_ADMIN_ROLE` cannot be removed from the current owner to prevent lockout.
+
+:::
+
+```solidity
+function revokeRole(bytes32 role, address account) external nonpayable;
+```
+
+Revokes `role` from `account`. The caller must hold the admin role for `role`.
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### rolesOf
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#rolesof)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `rolesOf(address)`
+- Function selector: `0x2de94807`
+
+:::
+
+```solidity
+function rolesOf(address account) external view returns (bytes32[]);
+```
+
+_Returns all roles assigned to `account`._
+
+Uses a reverse lookup to enumerate all roles held by a given address.
+
+#### Parameters
+
+| Name      |   Type    | Description                     |
+| --------- | :-------: | ------------------------------- |
+| `account` | `address` | The address to query roles for. |
+
+#### Returns
+
+| Name |    Type     | Description                                           |
+| ---- | :---------: | ----------------------------------------------------- |
+| `0`  | `bytes32[]` | An array of role identifiers assigned to the account. |
+
+<br/>
+
 ### setData
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#setdata)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `setData(bytes32,bytes)`
 - Function selector: `0x7f23690c`
 
@@ -694,7 +1068,7 @@ Sets a single bytes value `dataValue` in the ERC725Y storage for a specific data
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#setdatabatch)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `setDataBatch(bytes32[],bytes[])`
 - Function selector: `0x97902421`
 
@@ -739,12 +1113,64 @@ Batch data setting function that behaves the same as [`setData`](#setdata) but a
 
 <br/>
 
+### setRoleAdmin
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#setroleadmin)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Function signature: `setRoleAdmin(bytes32,bytes32)`
+- Function selector: `0x1e4e0091`
+
+:::
+
+:::caution Warning
+
+- DO NOT expose this function without `onlyOwner` or `onlyRole(DEFAULT_ADMIN_ROLE)` access control.
+- Be aware that calling `setRoleAdmin(X, X)` creates a self-admin where nobody can grant role `X` unless someone already holds role `X`.
+
+:::
+
+```solidity
+function setRoleAdmin(bytes32 role, bytes32 adminRole) external nonpayable;
+```
+
+_Sets a new admin role for `role`._
+
+Sets `adminRole` as the admin of `role`. Available for extensions to configure custom admin hierarchies.
+
+<blockquote>
+
+**Requirements:**
+
+- `role` cannot be the `DEFAULT_ADMIN_ROLE`.
+- The caller must hold the `DEFAULT_ADMIN_ROLE`.
+
+</blockquote>
+
+<blockquote>
+
+**Emitted events:**
+
+- [`RoleAdminChanged`](#roleadminchanged) with the previous and new admin roles.
+
+</blockquote>
+
+#### Parameters
+
+| Name        |   Type    | Description                                        |
+| ----------- | :-------: | -------------------------------------------------- |
+| `role`      | `bytes32` | The role identifier being configured.              |
+| `adminRole` | `bytes32` | The role that will become the new admin of `role`. |
+
+<br/>
+
 ### supportsInterface
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#supportsinterface)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `supportsInterface(bytes4)`
 - Function selector: `0x01ffc9a7`
 
@@ -754,7 +1180,7 @@ Batch data setting function that behaves the same as [`setData`](#setdata) but a
 function supportsInterface(bytes4 interfaceId) external view returns (bool);
 ```
 
-See [`IERC165-supportsInterface`](#ierc165-supportsinterface).
+Returns true for [`IAccessControl`](#iaccesscontrol), [`IAccessControlEnumerable`](#iaccesscontrolenumerable) and [`IAccessControlExtended`](#iaccesscontrolextended).
 
 #### Parameters
 
@@ -775,7 +1201,7 @@ See [`IERC165-supportsInterface`](#ierc165-supportsinterface).
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#totalsupply)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `totalSupply()`
 - Function selector: `0x18160ddd`
 
@@ -800,7 +1226,7 @@ Returns the number of existing tokens that have been minted in this contract.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transfer)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `transfer(address,address,uint256,bool,bytes)`
 - Function selector: `0x760d9bba`
 
@@ -874,7 +1300,7 @@ Transfers an `amount` of tokens from the `from` address to the `to` address and 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferbatch)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `transferBatch(address[],address[],uint256[],bool[],bytes[])`
 - Function selector: `0x2d7667c9`
 
@@ -935,7 +1361,7 @@ Same as [`transfer(...)`](#`transfer) but transfer multiple tokens based on the 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferownership)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Function signature: `transferOwnership(address)`
 - Function selector: `0xf2fde38b`
 
@@ -1017,6 +1443,12 @@ Sets the initial minting status.
 
 ### \_mint
 
+:::caution Warning
+
+This internal function does not check for `MINTER_ROLE` access control. Derived contracts that expose this function publicly and want to gate it by `MINTER_ROLE` must enforce it with `onlyRole(MINTER_ROLE)`.
+
+:::
+
 ```solidity
 function _mint(
   address to,
@@ -1038,6 +1470,165 @@ Checks if minting is enabled, reverting with LSP7MintDisabled if not. Calls the 
 | `amount` | `uint256` | The number of tokens to mint.                                                                            |
 | `force`  |  `bool`   | When true, allows minting to any address; when false, requires `to` to support LSP1 UniversalReceiver.   |
 | `data`   |  `bytes`  | Additional data included in the Transfer event and sent to `to`’s UniversalReceiver hook, if applicable. |
+
+<br/>
+
+### \_transferOwnership
+
+```solidity
+function _transferOwnership(address newOwner) internal nonpayable;
+```
+
+#### Parameters
+
+| Name       |   Type    | Description |
+| ---------- | :-------: | ----------- |
+| `newOwner` | `address` | -           |
+
+<br/>
+
+### \_\_AccessControlExtended_init
+
+```solidity
+function __AccessControlExtended_init() internal nonpayable;
+```
+
+Chained initializer that grants DEFAULT_ADMIN_ROLE to the initial owner, so they appear in enumeration (getRoleMember, rolesOf) and can administer roles from initialization.
+
+<br/>
+
+### \_\_AccessControlExtended_init_unchained
+
+```solidity
+function __AccessControlExtended_init_unchained() internal nonpayable;
+```
+
+Standalone initializer. Only grants DEFAULT_ADMIN_ROLE to the owner. Use when the LSP7 base is already initialized through another path.
+
+<br/>
+
+### \_grantRole
+
+```solidity
+function _grantRole(bytes32 role, address account) internal nonpayable;
+```
+
+Grants `role` to `account`. No-op if the account already holds the role (matching OZ behavior). Updates both forward and reverse lookups.
+
+<blockquote>
+
+**Emitted events:**
+
+- [`RoleGranted`](#rolegranted) if the role was newly granted.
+
+</blockquote>
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### \_revokeRole
+
+```solidity
+function _revokeRole(bytes32 role, address account) internal nonpayable;
+```
+
+Revokes `role` from `account`. No-op if the account does not hold the role. Auto-clears auxiliary data if any exists.
+
+<blockquote>
+
+**Emitted events:**
+
+- Emits [`RoleRevoked`](#rolerevoked) if the role was revoked.
+
+</blockquote>
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### \_checkRole
+
+:::caution Warning
+
+Overriding this function changes the behavior of the [`onlyRole`](#onlyrole) modifier.
+
+:::
+
+```solidity
+function _checkRole(bytes32 role) internal view;
+```
+
+Checks that `msg.sender` has `role`. Reverts with [`AccessControlUnauthorizedAccount`](#accesscontrolunauthorizedaccount) if the check fails.
+
+#### Parameters
+
+| Name   |   Type    | Description |
+| ------ | :-------: | ----------- |
+| `role` | `bytes32` | -           |
+
+<br/>
+
+### \_checkRole
+
+```solidity
+function _checkRole(bytes32 role, address account) internal view;
+```
+
+Checks that `account` has `role`. Reverts with [`AccessControlUnauthorizedAccount`](#accesscontrolunauthorizedaccount) if the account does not explicitly hold the role.
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### \_hasRole
+
+```solidity
+function _hasRole(bytes32 role, address account) internal view returns (bool);
+```
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+#### Returns
+
+| Name |  Type  | Description |
+| ---- | :----: | ----------- |
+| `0`  | `bool` | -           |
+
+<br/>
+
+### \_setRoleAdmin
+
+```solidity
+function _setRoleAdmin(bytes32 role, bytes32 adminRole) internal nonpayable;
+```
+
+#### Parameters
+
+| Name        |   Type    | Description |
+| ----------- | :-------: | ----------- |
+| `role`      | `bytes32` | -           |
+| `adminRole` | `bytes32` | -           |
 
 <br/>
 
@@ -1653,22 +2244,6 @@ Throws if the sender is not the owner.
 
 <br/>
 
-### \_transferOwnership
-
-```solidity
-function _transferOwnership(address newOwner) internal nonpayable;
-```
-
-Transfers ownership of the contract to a new account (`newOwner`). Internal function without access restriction.
-
-#### Parameters
-
-| Name       |   Type    | Description |
-| ---------- | :-------: | ----------- |
-| `newOwner` | `address` | -           |
-
-<br/>
-
 ### \_\_Context_init
 
 ```solidity
@@ -1776,7 +2351,7 @@ Returns `true` if the contract is currently initializing. See [`onlyInitializing
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#datachanged)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Event signature: `DataChanged(bytes32,bytes)`
 - Event topic hash: `0xece574603820d07bc9b91f2a932baadf4628aabcb8afba49776529c14a6104b2`
 
@@ -1804,7 +2379,7 @@ Emitted when data at a specific `dataKey` was changed to a new value `dataValue`
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#initialized)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Event signature: `Initialized(uint8)`
 - Event topic hash: `0x7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498`
 
@@ -1829,7 +2404,7 @@ Triggered when the contract has been initialized or reinitialized.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#mintingstatuschanged)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Event signature: `MintingStatusChanged(bool)`
 - Event topic hash: `0x41f386d449eec03c1c3b75bbba9c18df70aa19779ff47f68eab4b6a66fb399d4`
 
@@ -1854,7 +2429,7 @@ Emitted when minting status is changed.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#operatorauthorizationchanged)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Event signature: `OperatorAuthorizationChanged(address,address,uint256,bytes)`
 - Event topic hash: `0xf772a43bfdf4729b196e3fb54a818b91a2ca6c49d10b2e16278752f9f515c25d`
 
@@ -1887,7 +2462,7 @@ Emitted when `tokenOwner` enables `operator` for `amount` tokens.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#operatorrevoked)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Event signature: `OperatorRevoked(address,address,bool,bytes)`
 - Event topic hash: `0x0ebf5762d8855cbe012d2ca42fb33a81175e17c8a8751f8859931ba453bd4167`
 
@@ -1920,7 +2495,7 @@ Emitted when `tokenOwner` disables `operator` for `amount` tokens and set its [`
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#ownershiptransferred)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Event signature: `OwnershipTransferred(address,address)`
 - Event topic hash: `0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0`
 
@@ -1942,12 +2517,109 @@ event OwnershipTransferred(
 
 <br/>
 
+### RoleAdminChanged
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#roleadminchanged)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Event signature: `RoleAdminChanged(bytes32,bytes32,bytes32)`
+- Event topic hash: `0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff`
+
+:::
+
+```solidity
+event RoleAdminChanged(
+  bytes32 indexed role,
+  bytes32 indexed previousAdminRole,
+  bytes32 indexed newAdminRole
+);
+```
+
+Emitted when `newAdminRole` is set as `role`'s admin role, replacing `previousAdminRole` `DEFAULT_ADMIN_ROLE` is the starting admin for all roles, despite [`RoleAdminChanged`](#roleadminchanged) not being emitted signaling this. _Available since v3.1._
+
+#### Parameters
+
+| Name                              |   Type    | Description |
+| --------------------------------- | :-------: | ----------- |
+| `role` **`indexed`**              | `bytes32` | -           |
+| `previousAdminRole` **`indexed`** | `bytes32` | -           |
+| `newAdminRole` **`indexed`**      | `bytes32` | -           |
+
+<br/>
+
+### RoleGranted
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#rolegranted)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Event signature: `RoleGranted(bytes32,address,address)`
+- Event topic hash: `0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d`
+
+:::
+
+```solidity
+event RoleGranted(
+  bytes32 indexed role,
+  address indexed account,
+  address indexed sender
+);
+```
+
+Emitted when `account` is granted `role`. `sender` is the account that originated the contract call, an admin role bearer except when using [`AccessControl-_setupRole`](#accesscontrol-_setuprole).
+
+#### Parameters
+
+| Name                    |   Type    | Description |
+| ----------------------- | :-------: | ----------- |
+| `role` **`indexed`**    | `bytes32` | -           |
+| `account` **`indexed`** | `address` | -           |
+| `sender` **`indexed`**  | `address` | -           |
+
+<br/>
+
+### RoleRevoked
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#rolerevoked)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Event signature: `RoleRevoked(bytes32,address,address)`
+- Event topic hash: `0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b`
+
+:::
+
+```solidity
+event RoleRevoked(
+  bytes32 indexed role,
+  address indexed account,
+  address indexed sender
+);
+```
+
+Emitted when `account` is revoked `role`. `sender` is the account that originated the contract call:
+
+- if using `revokeRole`, it is the admin role bearer
+
+- if using `renounceRole`, it is the role bearer (i.e. `account`)
+
+#### Parameters
+
+| Name                    |   Type    | Description |
+| ----------------------- | :-------: | ----------- |
+| `role` **`indexed`**    | `bytes32` | -           |
+| `account` **`indexed`** | `address` | -           |
+| `sender` **`indexed`**  | `address` | -           |
+
+<br/>
+
 ### Transfer
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transfer)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Event signature: `Transfer(address,address,address,uint256,bool,bytes)`
 - Event topic hash: `0x3997e418d2cef0b3b0e907b1e39605c3f7d32dbd061e82ea5b4a770d46a160a6`
 
@@ -1981,12 +2653,76 @@ Emitted when the `from` transferred successfully `amount` of tokens to `to`.
 
 ## Errors
 
+### AccessControlBadConfirmation
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#accesscontrolbadconfirmation)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Error signature: `AccessControlBadConfirmation()`
+- Error hash: `0x6697b232`
+
+:::
+
+```solidity
+error AccessControlBadConfirmation();
+```
+
+Reverts when the caller of the `renounceRole` function is not the expected one. NOTE: Do not confuse with [`AccessControlUnauthorizedAccount`](#accesscontrolunauthorizedaccount).
+
+<br/>
+
+### AccessControlCannotSetAdminForDefaultAdminRole
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#accesscontrolcannotsetadminfordefaultadminrole)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Error signature: `AccessControlCannotSetAdminForDefaultAdminRole()`
+- Error hash: `0xd0dc904b`
+
+:::
+
+```solidity
+error AccessControlCannotSetAdminForDefaultAdminRole();
+```
+
+Reverts when trying to change the admin of the `DEFAULT_ADMIN_ROLE`. The `DEFAULT_ADMIN_ROLE` is its own admin, meaning only accounts with the `DEFAULT_ADMIN_ROLE` can grant or revoke it. This hierarchy cannot be changed.
+
+<br/>
+
+### AccessControlUnauthorizedAccount
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#accesscontrolunauthorizedaccount)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Error signature: `AccessControlUnauthorizedAccount(address,bytes32)`
+- Error hash: `0xe2517d3f`
+
+:::
+
+```solidity
+error AccessControlUnauthorizedAccount(address account, bytes32 neededRole);
+```
+
+Reverts when an address attempts a role-gated action and is missing the `neededRole`.
+
+#### Parameters
+
+| Name         |   Type    | Description                            |
+| ------------ | :-------: | -------------------------------------- |
+| `account`    | `address` | The address that attempted the action. |
+| `neededRole` | `bytes32` | The role that was required.            |
+
+<br/>
+
 ### ERC725Y_DataKeysValuesEmptyArray
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#erc725y_datakeysvaluesemptyarray)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `ERC725Y_DataKeysValuesEmptyArray()`
 - Error hash: `0x97da5f95`
 
@@ -2005,7 +2741,7 @@ Reverts when one of the array parameter provided to [`setDataBatch`](#setdatabat
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#erc725y_datakeysvalueslengthmismatch)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `ERC725Y_DataKeysValuesLengthMismatch()`
 - Error hash: `0x3bcc8979`
 
@@ -2024,7 +2760,7 @@ Reverts when there is not the same number of elements in the `datakeys` and `dat
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#erc725y_msgvaluedisallowed)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `ERC725Y_MsgValueDisallowed()`
 - Error hash: `0xf36ba737`
 
@@ -2043,7 +2779,7 @@ Reverts when sending value to the [`setData`](#setdata) or [`setDataBatch`](#set
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#invalidextensionaddress)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `InvalidExtensionAddress(bytes)`
 - Error hash: `0x42bfe79f`
 
@@ -2068,7 +2804,7 @@ reverts when the bytes retrieved from the LSP17 data key is not a valid address 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#invalidfunctionselector)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `InvalidFunctionSelector(bytes)`
 - Error hash: `0xe5099ee3`
 
@@ -2093,7 +2829,7 @@ reverts when the contract is called with a function selector not valid (less tha
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp4tokennamenoteditable)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP4TokenNameNotEditable()`
 - Error hash: `0x85c169bd`
 
@@ -2112,7 +2848,7 @@ Reverts when trying to edit the data key `LSP4TokenName` after the digital asset
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp4tokensymbolnoteditable)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP4TokenSymbolNotEditable()`
 - Error hash: `0x76755b38`
 
@@ -2131,7 +2867,7 @@ Reverts when trying to edit the data key `LSP4TokenSymbol` after the digital ass
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp4tokentypenoteditable)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP4TokenTypeNotEditable()`
 - Error hash: `0x4ef6d7fb`
 
@@ -2150,7 +2886,7 @@ Reverts when trying to edit the data key `LSP4TokenType` after the digital asset
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7amountexceedsauthorizedamount)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7AmountExceedsAuthorizedAmount(address,uint256,address,uint256)`
 - Error hash: `0xf3a6b691`
 
@@ -2183,7 +2919,7 @@ reverts when `operator` of `tokenOwner` send an `amount` of tokens larger than t
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7amountexceedsbalance)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7AmountExceedsBalance(uint256,address,uint256)`
 - Error hash: `0x08d47949`
 
@@ -2214,7 +2950,7 @@ reverts when sending an `amount` of tokens larger than the current `balance` of 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7batchcallfailed)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7BatchCallFailed(uint256)`
 - Error hash: `0xb774c284`
 
@@ -2241,7 +2977,7 @@ Reverts when a batch call failed.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7cannotsendwithaddresszero)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7CannotSendWithAddressZero()`
 - Error hash: `0xd2d5ec30`
 
@@ -2266,7 +3002,7 @@ reverts when trying to:
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7cannotuseaddresszeroasoperator)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7CannotUseAddressZeroAsOperator()`
 - Error hash: `0x6355e766`
 
@@ -2285,7 +3021,7 @@ reverts when trying to set the zero address as an operator.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7decreaseallowancenotauthorized)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7DecreaseAllowanceNotAuthorized(address,address,address)`
 - Error hash: `0x98ce2945`
 
@@ -2316,7 +3052,7 @@ Reverts when the call to decrease allowance is not authorized.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7decreasedallowancebelowzero)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7DecreasedAllowanceBelowZero()`
 - Error hash: `0x0ef76c35`
 
@@ -2335,7 +3071,7 @@ Reverts when trying to decrease an operator's allowance to more than its current
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7invalidtransferbatch)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7InvalidTransferBatch()`
 - Error hash: `0x263eee8d`
 
@@ -2354,7 +3090,7 @@ reverts when the array parameters used in [`transferBatch`](#transferbatch) have
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7mintdisabled)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7MintDisabled()`
 - Error hash: `0xe6334421`
 
@@ -2373,7 +3109,7 @@ Error thrown when attempting to mint tokens after minting has been disabled.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7notifytokenreceivercontractmissinglsp1interface)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7NotifyTokenReceiverContractMissingLSP1Interface(address)`
 - Error hash: `0xa608fbb6`
 
@@ -2400,7 +3136,7 @@ reverts if the `tokenReceiver` does not implement LSP1 when minting or transferr
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7notifytokenreceiveriseoa)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7NotifyTokenReceiverIsEOA(address)`
 - Error hash: `0x26c247f4`
 
@@ -2425,7 +3161,7 @@ reverts if the `tokenReceiver` is an EOA when minting or transferring tokens wit
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7revokeoperatornotauthorized)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7RevokeOperatorNotAuthorized(address,address,address)`
 - Error hash: `0x1a525b32`
 
@@ -2456,7 +3192,7 @@ Reverts when the call to revoke operator is not authorized.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7tokencontractcannotholdvalue)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7TokenContractCannotHoldValue()`
 - Error hash: `0x388f5adc`
 
@@ -2477,7 +3213,7 @@ Error occurs when sending native tokens to the LSP7 contract without sending any
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7tokenownercannotbeoperator)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `LSP7TokenOwnerCannotBeOperator()`
 - Error hash: `0xdab75047`
 
@@ -2496,7 +3232,7 @@ reverts when trying to authorize or revoke the token's owner as an operator.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#noextensionfoundforfunctionselector)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `NoExtensionFoundForFunctionSelector(bytes4)`
 - Error hash: `0xbb370b2b`
 
@@ -2521,7 +3257,7 @@ reverts when there is no extension for the function selector being called with
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#operatorallowancecannotbeincreasedfromzero)
-- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
+- Solidity implementation: [`LSP7MintableInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/LSP7MintableInitAbstract.sol)
 - Error signature: `OperatorAllowanceCannotBeIncreasedFromZero(address)`
 - Error hash: `0xcba6e977`
 

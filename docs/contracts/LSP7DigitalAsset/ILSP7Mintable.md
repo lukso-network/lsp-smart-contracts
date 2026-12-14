@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP7Mintable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/ILSP7Mintable.sol)
+[`ILSP7Mintable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/ILSP7Mintable.sol)
 
 :::
 
@@ -28,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#disableminting)
-- Solidity implementation: [`ILSP7Mintable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/ILSP7Mintable.sol)
+- Solidity implementation: [`ILSP7Mintable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/ILSP7Mintable.sol)
 - Function signature: `disableMinting()`
 - Function selector: `0x7e5cd5c1`
 
@@ -57,7 +57,7 @@ Can only be called by the contract owner. Prevents further calls to mint after i
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#mint)
-- Solidity implementation: [`ILSP7Mintable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/ILSP7Mintable.sol)
+- Solidity implementation: [`ILSP7Mintable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/ILSP7Mintable.sol)
 - Function signature: `mint(address,uint256,bool,bytes)`
 - Function selector: `0x7580d920`
 
@@ -94,7 +94,7 @@ Mints `amount` tokens to `to`, callable only by the contract owner. Emits a Tran
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#mintingstatuschanged)
-- Solidity implementation: [`ILSP7Mintable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/ILSP7Mintable.sol)
+- Solidity implementation: [`ILSP7Mintable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7Mintable/ILSP7Mintable.sol)
 - Event signature: `MintingStatusChanged(bool)`
 - Event topic hash: `0x41f386d449eec03c1c3b75bbba9c18df70aa19779ff47f68eab4b6a66fb399d4`
 

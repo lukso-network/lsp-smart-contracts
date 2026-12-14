@@ -10,15 +10,13 @@
 :::
 :::info Solidity implementation
 
-[`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
+[`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
 
 :::
 
 > Interface of the LSP6
 
 - Key Manager standard, a contract acting as a controller of an ERC725 Account using predefined permissions.
-
-Interface of the ERC1271 standard signature validation method for contracts as defined [**in**](https://eips.ethereum.org/EIPS/eip-1271[ERC-1271].) _Available since v4.1._
 
 ## Public Methods
 
@@ -30,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-6-KeyManager**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-6-KeyManager.md#execute)
-- Solidity implementation: [`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
+- Solidity implementation: [`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
 - Function signature: `execute(bytes)`
 - Function selector: `0x09c5eabe`
 
@@ -63,7 +61,7 @@ Execute A `payload` on the linked [`target`](#target) contract after having veri
 :::note References
 
 - Specification details: [**LSP-6-KeyManager**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-6-KeyManager.md#executebatch)
-- Solidity implementation: [`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
+- Solidity implementation: [`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
 - Function signature: `executeBatch(uint256[],bytes[])`
 - Function selector: `0xbf0176ff`
 
@@ -104,7 +102,7 @@ Same as [`execute`](#execute) but execute a batch of payloads (abi-encoded funct
 :::note References
 
 - Specification details: [**LSP-6-KeyManager**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-6-KeyManager.md#isvalidsignature)
-- Solidity implementation: [`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
+- Solidity implementation: [`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
 - Function signature: `isValidSignature(bytes32,bytes)`
 - Function selector: `0x1626ba7e`
 
@@ -139,7 +137,7 @@ Should return whether the signature provided is valid for the provided data
 :::note References
 
 - Specification details: [**LSP-6-KeyManager**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-6-KeyManager.md#target)
-- Solidity implementation: [`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
+- Solidity implementation: [`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
 - Function signature: `target()`
 - Function selector: `0xd4b83992`
 
@@ -166,7 +164,7 @@ Get The address of the contract linked to this Key Manager.
 :::note References
 
 - Specification details: [**LSP-6-KeyManager**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-6-KeyManager.md#permissionsverified)
-- Solidity implementation: [`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
+- Solidity implementation: [`ILSP6KeyManager.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp6-contracts/contracts/ILSP6KeyManager.sol)
 - Event signature: `PermissionsVerified(address,uint256,bytes4)`
 - Event topic hash: `0xc0a62328f6bf5e3172bb1fcb2019f54b2c523b6a48e3513a2298fbf0150b781e`
 

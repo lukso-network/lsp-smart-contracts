@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP0ERC725Account.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp0-contracts/contracts/ILSP0ERC725Account.sol)
+[`ILSP0ERC725Account.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp0-contracts/contracts/ILSP0ERC725Account.sol)
 
 :::
 
@@ -26,7 +26,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-0-ERC725Account**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-0-ERC725Account.md#batchcalls)
-- Solidity implementation: [`ILSP0ERC725Account.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp0-contracts/contracts/ILSP0ERC725Account.sol)
+- Solidity implementation: [`ILSP0ERC725Account.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp0-contracts/contracts/ILSP0ERC725Account.sol)
 - Function signature: `batchCalls(bytes[])`
 - Function selector: `0x6963d438`
 

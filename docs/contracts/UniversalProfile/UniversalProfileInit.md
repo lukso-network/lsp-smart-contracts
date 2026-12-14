@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+[`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 
 :::
 
@@ -28,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#constructor)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 
 :::
 
@@ -47,7 +47,7 @@ Locks the base contract on deployment, so that it cannot be initialized, owned a
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#fallback)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 
 :::
 
@@ -62,7 +62,7 @@ fallback(bytes calldata callData) external payable returns (bytes memory);
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#receive)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 
 :::
 
@@ -77,7 +77,7 @@ receive() external payable;
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#renounce_ownership_confirmation_delay)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `RENOUNCE_OWNERSHIP_CONFIRMATION_DELAY()`
 - Function selector: `0xead3fbdf`
 
@@ -105,7 +105,7 @@ The number of block that MUST pass before one is able to confirm renouncing owne
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#renounce_ownership_confirmation_period)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `RENOUNCE_OWNERSHIP_CONFIRMATION_PERIOD()`
 - Function selector: `0x01bfba61`
 
@@ -133,7 +133,7 @@ The number of blocks during which one can renounce ownership.
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#version)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `VERSION()`
 - Function selector: `0xffa1ad74`
 
@@ -160,7 +160,7 @@ Get the version of the contract.
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#acceptownership)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `acceptOwnership()`
 - Function selector: `0x79ba5097`
 
@@ -195,7 +195,7 @@ Transfer ownership of the contract from the current [`owner()`](#owner) to the [
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#batchcalls)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `batchCalls(bytes[])`
 - Function selector: `0x6963d438`
 
@@ -234,7 +234,7 @@ Allows a caller to batch different function calls in one call. Perform a `delega
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#execute)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `execute(uint256,address,uint256,bytes)`
 - Function selector: `0x44c028fe`
 
@@ -308,7 +308,7 @@ Generic executor function to:
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#executebatch)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `executeBatch(uint256[],address[],uint256[],bytes[])`
 - Function selector: `0x31858452`
 
@@ -377,7 +377,7 @@ Batch executor function that behaves the same as [`execute`](#execute) but allow
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#getdata)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `getData(bytes32)`
 - Function selector: `0x54f6127f`
 
@@ -410,7 +410,7 @@ Get in the ERC725Y storage the bytes data stored at a specific data key `dataKey
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#getdatabatch)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `getDataBatch(bytes32[])`
 - Function selector: `0xdedff9c6`
 
@@ -445,7 +445,7 @@ Get in the ERC725Y storage the bytes data stored at multiple data keys `dataKeys
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#initialize)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `initialize(address)`
 - Function selector: `0xc4d66de8`
 
@@ -486,7 +486,7 @@ Set `initialOwner` as the contract owner and the `SupportedStandards:LSP3Profile
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#isvalidsignature)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `isValidSignature(bytes32,bytes)`
 - Function selector: `0x1626ba7e`
 
@@ -541,7 +541,7 @@ Handles two cases:
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#owner)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `owner()`
 - Function selector: `0x8da5cb5b`
 
@@ -566,7 +566,7 @@ Returns the address of the current owner.
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#pendingowner)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `pendingOwner()`
 - Function selector: `0xe30c3978`
 
@@ -597,7 +597,7 @@ The address that ownership of the contract is transferred to. This address may u
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#renounceownership)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `renounceOwnership()`
 - Function selector: `0x715018a6`
 
@@ -636,7 +636,7 @@ Renounce ownership of the contract in a 2-step process.
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#setdata)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `setData(bytes32,bytes)`
 - Function selector: `0x7f23690c`
 
@@ -687,7 +687,7 @@ Sets a single bytes value `dataValue` in the ERC725Y storage for a specific data
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#setdatabatch)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `setDataBatch(bytes32[],bytes[])`
 - Function selector: `0x97902421`
 
@@ -738,7 +738,7 @@ Batch data setting function that behaves the same as [`setData`](#setdata) but a
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#supportsinterface)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `supportsInterface(bytes4)`
 - Function selector: `0x01ffc9a7`
 
@@ -771,7 +771,7 @@ Achieves the goal of [ERC-165] to detect supported interfaces and [LSP-17-Contra
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#transferownership)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `transferOwnership(address)`
 - Function selector: `0xf2fde38b`
 
@@ -808,7 +808,7 @@ Initiate the process of transferring ownership of the contract by setting the ne
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#universalreceiver)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Function signature: `universalReceiver(bytes32,bytes)`
 - Function selector: `0x6bb56a14`
 
@@ -1425,7 +1425,7 @@ Returns `true` if the contract is currently initializing. See [`onlyInitializing
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#contractcreated)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Event signature: `ContractCreated(uint256,address,uint256,bytes32)`
 - Event topic hash: `0xa1fb700aaee2ae4a2ff6f91ce7eba292f89c2f5488b8ec4c5c5c8150692595c3`
 
@@ -1460,7 +1460,7 @@ Emitted when a new contract was created and deployed.
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#datachanged)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Event signature: `DataChanged(bytes32,bytes)`
 - Event topic hash: `0xece574603820d07bc9b91f2a932baadf4628aabcb8afba49776529c14a6104b2`
 
@@ -1488,7 +1488,7 @@ Emitted when data at a specific `dataKey` was changed to a new value `dataValue`
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#executed)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Event signature: `Executed(uint256,address,uint256,bytes4)`
 - Event topic hash: `0x4810874456b8e6487bd861375cf6abd8e1c8bb5858c8ce36a86a04dabfac199e`
 
@@ -1523,7 +1523,7 @@ Emitted when calling an address `target` (EOA or contract) with `value`.
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#initialized)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Event signature: `Initialized(uint8)`
 - Event topic hash: `0x7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498`
 
@@ -1548,7 +1548,7 @@ Triggered when the contract has been initialized or reinitialized.
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#ownershiprenounced)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Event signature: `OwnershipRenounced()`
 - Event topic hash: `0xd1f66c3d2bc1993a86be5e3d33709d98f0442381befcedd29f578b9b2506b1ce`
 
@@ -1569,7 +1569,7 @@ Emitted when the ownership of the contract has been renounced.
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#ownershiptransferstarted)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Event signature: `OwnershipTransferStarted(address,address)`
 - Event topic hash: `0x38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e22700`
 
@@ -1600,7 +1600,7 @@ Emitted when [`transferOwnership(..)`](#transferownership) was called and the fi
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#ownershiptransferred)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Event signature: `OwnershipTransferred(address,address)`
 - Event topic hash: `0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0`
 
@@ -1627,7 +1627,7 @@ event OwnershipTransferred(
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#renounceownershipstarted)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Event signature: `RenounceOwnershipStarted()`
 - Event topic hash: `0x81b7f830f1f0084db6497c486cbe6974c86488dcc4e3738eab94ab6d6b1653e7`
 
@@ -1648,7 +1648,7 @@ Emitted when starting the [`renounceOwnership(..)`](#renounceownership) 2-step p
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#universalreceiver)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Event signature: `UniversalReceiver(address,uint256,bytes32,bytes,bytes)`
 - Event topic hash: `0x9c3ba68eb5742b8e3961aea0afc7371a71bf433c8a67a831803b64c064a178c2`
 
@@ -1689,7 +1689,7 @@ Emitted when the [`universalReceiver`](#universalreceiver) function was called w
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725x_contractdeploymentfailed)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725X_ContractDeploymentFailed()`
 - Error hash: `0x0b07489b`
 
@@ -1708,7 +1708,7 @@ Reverts when contract deployment failed via [`execute`](#execute) or [`executeBa
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725x_createoperationsrequireemptyrecipientaddress)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725X_CreateOperationsRequireEmptyRecipientAddress()`
 - Error hash: `0x3041824a`
 
@@ -1727,7 +1727,7 @@ Reverts when passing a `to` address that is not `address(0)` (= address zero) wh
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725x_executeparametersemptyarray)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725X_ExecuteParametersEmptyArray()`
 - Error hash: `0xe9ad2b5f`
 
@@ -1746,7 +1746,7 @@ Reverts when one of the array parameter provided to the [`executeBatch`](#execut
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725x_executeparameterslengthmismatch)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725X_ExecuteParametersLengthMismatch()`
 - Error hash: `0x3ff55f4d`
 
@@ -1765,7 +1765,7 @@ Reverts when there is not the same number of elements in the `operationTypes`, `
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725x_insufficientbalance)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725X_InsufficientBalance(uint256,uint256)`
 - Error hash: `0x0df9a8f8`
 
@@ -1791,7 +1791,7 @@ Reverts when trying to send more native tokens `value` than available in current
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725x_msgvaluedisallowedindelegatecall)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725X_MsgValueDisallowedInDelegateCall()`
 - Error hash: `0x5ac83135`
 
@@ -1810,7 +1810,7 @@ Reverts when trying to send native tokens (`value` / `values[]` parameter of [`e
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725x_msgvaluedisallowedinstaticcall)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725X_MsgValueDisallowedInStaticCall()`
 - Error hash: `0x72f2bc6a`
 
@@ -1829,7 +1829,7 @@ Reverts when trying to send native tokens (`value` / `values[]` parameter of [`e
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725x_nocontractbytecodeprovided)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725X_NoContractBytecodeProvided()`
 - Error hash: `0xb81cd8d9`
 
@@ -1848,7 +1848,7 @@ Reverts when no contract bytecode was provided as parameter when trying to deplo
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725x_unknownoperationtype)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725X_UnknownOperationType(uint256)`
 - Error hash: `0x7583b3bc`
 
@@ -1873,7 +1873,7 @@ Reverts when the `operationTypeProvided` is none of the default operation types 
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725y_datakeysvaluesemptyarray)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725Y_DataKeysValuesEmptyArray()`
 - Error hash: `0x97da5f95`
 
@@ -1892,7 +1892,7 @@ Reverts when one of the array parameter provided to [`setDataBatch`](#setdatabat
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#erc725y_datakeysvalueslengthmismatch)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `ERC725Y_DataKeysValuesLengthMismatch()`
 - Error hash: `0x3bcc8979`
 
@@ -1911,7 +1911,7 @@ Reverts when there is not the same number of elements in the `datakeys` and `dat
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#lsp14callernotpendingowner)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `LSP14CallerNotPendingOwner(address)`
 - Error hash: `0x451e4528`
 
@@ -1936,7 +1936,7 @@ Reverts when the `caller` that is trying to accept ownership of the contract is 
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#lsp14cannottransferownershiptoself)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `LSP14CannotTransferOwnershipToSelf()`
 - Error hash: `0xe052a6f8`
 
@@ -1957,7 +1957,7 @@ Reverts when trying to transfer ownership to the `address(this)`.
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#lsp14mustacceptownershipinseparatetransaction)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `LSP14MustAcceptOwnershipInSeparateTransaction()`
 - Error hash: `0x5758dd07`
 
@@ -1978,7 +1978,7 @@ Reverts when pending owner accept ownership in the same transaction of transferr
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#lsp14notinrenounceownershipinterval)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `LSP14NotInRenounceOwnershipInterval(uint256,uint256)`
 - Error hash: `0x1b080942`
 
@@ -2009,7 +2009,7 @@ Reverts when trying to renounce ownership before the initial confirmation delay.
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#lsp20callverificationfailed)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `LSP20CallVerificationFailed(bool,bytes4)`
 - Error hash: `0x9d6741e3`
 
@@ -2035,7 +2035,7 @@ reverts when the call to the owner does not return the LSP20 success value
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#lsp20callingverifierfailed)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `LSP20CallingVerifierFailed(bool)`
 - Error hash: `0x8c6a8ae3`
 
@@ -2060,7 +2060,7 @@ reverts when the call to the owner fail with no revert reason
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#lsp20eoacannotverifycall)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `LSP20EOACannotVerifyCall(address)`
 - Error hash: `0x0c392301`
 
@@ -2085,7 +2085,7 @@ Reverts when the logic verifier is an Externally Owned Account (EOA) that cannot
 :::note References
 
 - Specification details: [**UniversalProfile**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-3-UniversalProfile-Metadata.md#noextensionfoundforfunctionselector)
-- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
+- Solidity implementation: [`UniversalProfileInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/universalprofile-contracts/contracts/UniversalProfileInit.sol)
 - Error signature: `NoExtensionFoundForFunctionSelector(bytes4)`
 - Error hash: `0xbb370b2b`
 

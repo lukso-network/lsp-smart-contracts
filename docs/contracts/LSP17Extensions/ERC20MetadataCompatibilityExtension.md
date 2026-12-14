@@ -5,13 +5,9 @@
 
 :::info Solidity implementation
 
-[`ERC20MetadataCompatibilityExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERC20MetadataCompatibilityExtension.sol)
+[`ERC20MetadataCompatibilityExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERC20MetadataCompatibilityExtension.sol)
 
 :::
-
-> Module to create a contract that can act as an extension.
-
-Implementation of the extension logic according to LSP17ContractExtension. This module can be inherited to provide context of the msg variable related to the extendable contract
 
 ## Public Methods
 
@@ -22,7 +18,7 @@ When marked as 'public', a method can be called both externally and internally, 
 
 :::note References
 
-- Solidity implementation: [`ERC20MetadataCompatibilityExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERC20MetadataCompatibilityExtension.sol)
+- Solidity implementation: [`ERC20MetadataCompatibilityExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERC20MetadataCompatibilityExtension.sol)
 - Function signature: `VERSION()`
 - Function selector: `0xffa1ad74`
 
@@ -48,7 +44,7 @@ Get the version of the contract.
 
 :::note References
 
-- Solidity implementation: [`ERC20MetadataCompatibilityExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERC20MetadataCompatibilityExtension.sol)
+- Solidity implementation: [`ERC20MetadataCompatibilityExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERC20MetadataCompatibilityExtension.sol)
 - Function signature: `name()`
 - Function selector: `0x06fdde03`
 
@@ -70,7 +66,7 @@ function name() external view returns (string);
 
 :::note References
 
-- Solidity implementation: [`ERC20MetadataCompatibilityExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERC20MetadataCompatibilityExtension.sol)
+- Solidity implementation: [`ERC20MetadataCompatibilityExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERC20MetadataCompatibilityExtension.sol)
 - Function signature: `supportsInterface(bytes4)`
 - Function selector: `0x01ffc9a7`
 
@@ -100,7 +96,7 @@ See [`IERC165-supportsInterface`](#ierc165-supportsinterface).
 
 :::note References
 
-- Solidity implementation: [`ERC20MetadataCompatibilityExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERC20MetadataCompatibilityExtension.sol)
+- Solidity implementation: [`ERC20MetadataCompatibilityExtension.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERC20MetadataCompatibilityExtension.sol)
 - Function signature: `symbol()`
 - Function selector: `0x95d89b41`
 

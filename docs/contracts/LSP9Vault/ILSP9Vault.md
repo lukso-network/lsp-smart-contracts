@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP9Vault.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp9-contracts/contracts/ILSP9Vault.sol)
+[`ILSP9Vault.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp9-contracts/contracts/ILSP9Vault.sol)
 
 :::
 
@@ -30,7 +30,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-9-Vault**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-9-Vault.md#batchcalls)
-- Solidity implementation: [`ILSP9Vault.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp9-contracts/contracts/ILSP9Vault.sol)
+- Solidity implementation: [`ILSP9Vault.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp9-contracts/contracts/ILSP9Vault.sol)
 - Function signature: `batchCalls(bytes[])`
 - Function selector: `0x6963d438`
 

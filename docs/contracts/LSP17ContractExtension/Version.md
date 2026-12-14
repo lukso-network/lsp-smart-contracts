@@ -5,7 +5,7 @@
 
 :::info Solidity implementation
 
-[`Version.sol`]()
+[`Version.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17contractextension-contracts/contracts/Version.sol)
 
 :::
 
@@ -18,7 +18,7 @@ When marked as 'public', a method can be called both externally and internally, 
 
 :::note References
 
-- Solidity implementation: [`Version.sol`]()
+- Solidity implementation: [`Version.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17contractextension-contracts/contracts/Version.sol)
 - Function signature: `VERSION()`
 - Function selector: `0xffa1ad74`
 

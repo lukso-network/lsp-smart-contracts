@@ -1,3 +1,4 @@
+import * as path from 'path';
 import type { NewTaskActionFunction } from 'hardhat/types/tasks';
 import { extractNatSpec } from '../extractor/index.js';
 import { writeDocumentation } from '../generator/index.js';
@@ -29,7 +30,8 @@ const docsAction: NewTaskActionFunction<DocsTaskArgs> = async (args, hre) => {
   console.log(`[hardhat-natspec-docs] Found ${contracts.length} contracts`);
 
   // Generate and write documentation
-  await writeDocumentation(contracts, outputDir, config.libraries);
+  const packageName = path.basename(hre.config.paths.root);
+  await writeDocumentation(contracts, outputDir, config.libraries, packageName);
 
   console.log(`[hardhat-natspec-docs] Documentation generated in ${outputDir}/`);
 };

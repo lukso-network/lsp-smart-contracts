@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
+[`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
 
 :::
 
@@ -24,7 +24,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-23-LinkedContractsFactory**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-23-LinkedContractsFactory.md#computeaddresses)
-- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
+- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
 - Function signature: `computeAddresses(ILSP23LinkedContractsFactory.PrimaryContractDeployment,ILSP23LinkedContractsFactory.SecondaryContractDeployment,address,bytes)`
 - Function selector: `0xdd5940f3`
 
@@ -66,7 +66,7 @@ Computes the addresses of a primary contract and a secondary linked contract
 :::note References
 
 - Specification details: [**LSP-23-LinkedContractsFactory**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-23-LinkedContractsFactory.md#computeerc1167addresses)
-- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
+- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
 - Function signature: `computeERC1167Addresses(ILSP23LinkedContractsFactory.PrimaryContractDeploymentInit,ILSP23LinkedContractsFactory.SecondaryContractDeploymentInit,address,bytes)`
 - Function selector: `0x72b19d36`
 
@@ -108,7 +108,7 @@ Computes the addresses of a primary and a secondary linked contracts ERC1167 pro
 :::note References
 
 - Specification details: [**LSP-23-LinkedContractsFactory**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-23-LinkedContractsFactory.md#deploycontracts)
-- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
+- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
 - Function signature: `deployContracts(ILSP23LinkedContractsFactory.PrimaryContractDeployment,ILSP23LinkedContractsFactory.SecondaryContractDeployment,address,bytes)`
 - Function selector: `0x754b86b5`
 
@@ -152,7 +152,7 @@ Deploys a primary and a secondary linked contract.
 :::note References
 
 - Specification details: [**LSP-23-LinkedContractsFactory**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-23-LinkedContractsFactory.md#deployerc1167proxies)
-- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
+- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
 - Function signature: `deployERC1167Proxies(ILSP23LinkedContractsFactory.PrimaryContractDeploymentInit,ILSP23LinkedContractsFactory.SecondaryContractDeploymentInit,address,bytes)`
 - Function selector: `0x6a66a753`
 
@@ -198,7 +198,7 @@ Deploys ERC1167 proxies of a primary contract and a secondary linked contract
 :::note References
 
 - Specification details: [**LSP-23-LinkedContractsFactory**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-23-LinkedContractsFactory.md#deployedcontracts)
-- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
+- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
 - Event signature: `DeployedContracts(address,address,ILSP23LinkedContractsFactory.PrimaryContractDeployment,ILSP23LinkedContractsFactory.SecondaryContractDeployment,address,bytes)`
 - Event topic hash: `0x0e20ea3d6273aab49a7dabafc15cc94971c12dd63a07185ca810e497e4e87aa6`
 
@@ -235,7 +235,7 @@ Emitted when a primary and secondary contract are deployed.
 :::note References
 
 - Specification details: [**LSP-23-LinkedContractsFactory**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-23-LinkedContractsFactory.md#deployederc1167proxies)
-- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
+- Solidity implementation: [`ILSP23LinkedContractsFactory.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp23-contracts/contracts/ILSP23LinkedContractsFactory.sol)
 - Event signature: `DeployedERC1167Proxies(address,address,ILSP23LinkedContractsFactory.PrimaryContractDeploymentInit,ILSP23LinkedContractsFactory.SecondaryContractDeploymentInit,address,bytes)`
 - Event topic hash: `0xe20570ed9bda3b93eea277b4e5d975c8933fd5f85f2c824d0845ae96c55a54fe`
 

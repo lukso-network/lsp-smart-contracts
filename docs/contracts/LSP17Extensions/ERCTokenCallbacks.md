@@ -5,13 +5,9 @@
 
 :::info Solidity implementation
 
-[`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERCTokenCallbacks.sol)
+[`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERCTokenCallbacks.sol)
 
 :::
-
-> Module to create a contract that can act as an extension.
-
-_Simple implementation of `ERC1155Receiver` that will allow a contract to hold ERC1155 tokens. IMPORTANT: When inheriting this contract, you must include a way to use the received tokens, otherwise they will be stuck._
 
 LSP17 Extension that can be attached to a LSP17Extendable contract to allow it to receive ERC721 tokens via `safeTransferFrom`.
 
@@ -24,7 +20,7 @@ When marked as 'public', a method can be called both externally and internally, 
 
 :::note References
 
-- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERCTokenCallbacks.sol)
+- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERCTokenCallbacks.sol)
 - Function signature: `VERSION()`
 - Function selector: `0xffa1ad74`
 
@@ -50,7 +46,7 @@ Get the version of the contract.
 
 :::note References
 
-- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERCTokenCallbacks.sol)
+- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERCTokenCallbacks.sol)
 - Function signature: `onERC1155BatchReceived(address,address,uint256[],uint256[],bytes)`
 - Function selector: `0xbc197c81`
 
@@ -90,7 +86,7 @@ Handles the receipt of a multiple ERC1155 token types. This function is called a
 
 :::note References
 
-- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERCTokenCallbacks.sol)
+- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERCTokenCallbacks.sol)
 - Function signature: `onERC1155Received(address,address,uint256,uint256,bytes)`
 - Function selector: `0xf23a6e61`
 
@@ -130,7 +126,7 @@ Handles the receipt of a single ERC1155 token type. This function is called at t
 
 :::note References
 
-- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERCTokenCallbacks.sol)
+- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERCTokenCallbacks.sol)
 - Function signature: `onERC721Received(address,address,uint256,bytes)`
 - Function selector: `0x150b7a02`
 
@@ -168,7 +164,7 @@ See [`IERC721Receiver-onERC721Received`](#ierc721receiver-onerc721received). Alw
 
 :::note References
 
-- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERCTokenCallbacks.sol)
+- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERCTokenCallbacks.sol)
 - Function signature: `supportsInterface(bytes4)`
 - Function selector: `0x01ffc9a7`
 
@@ -200,7 +196,7 @@ See [`IERC165-supportsInterface`](#ierc165-supportsinterface).
 
 :::note References
 
-- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/ERCTokenCallbacks.sol)
+- Solidity implementation: [`ERCTokenCallbacks.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17-contracts/contracts/ERCTokenCallbacks.sol)
 - Function signature: `tokensReceived(address,address,address,uint256,bytes,bytes)`
 - Function selector: `0x0023de29`
 

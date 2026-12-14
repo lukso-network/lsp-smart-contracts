@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP7CappedSupply.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7CappedSupply/ILSP7CappedSupply.sol)
+[`ILSP7CappedSupply.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7CappedSupply/ILSP7CappedSupply.sol)
 
 :::
 
@@ -28,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#tokensupplycap)
-- Solidity implementation: [`ILSP7CappedSupply.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/extensions/LSP7CappedSupply/ILSP7CappedSupply.sol)
+- Solidity implementation: [`ILSP7CappedSupply.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7CappedSupply/ILSP7CappedSupply.sol)
 - Function signature: `tokenSupplyCap()`
 - Function selector: `0x52058d8a`
 

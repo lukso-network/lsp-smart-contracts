@@ -10,25 +10,44 @@
 :::
 :::info Solidity implementation
 
-[`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+[`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 
 :::
 
 > LSP7CustomizableTokenInit
 
-A customizable LSP7 token implementing minting, balance caps, transfer restrictions, total supply cap, burning and allowlist exemptions. Implements [`LSP7MintableInitAbstract`](#lsp7mintableinitabstract) to allow minting. Implements [`LSP7BurnableInitAbstract`](#lsp7burnableinitabstract) to allow burning Implements [`LSP7CappedBalanceInitAbstract`](#lsp7cappedbalanceinitabstract) to restrict transfers. Implements [`LSP7CappedSupplyInitAbstract`](#lsp7cappedsupplyinitabstract) to set balance caps. Implements [`LSP7BurnableInitAbstract`](#lsp7burnableinitabstract) to set total supply cap. Implements [`LSP7AllowlistInitAbstract`](#lsp7allowlistinitabstract) to create allowlist exemptions
+A customizable LSP7 token that implements multiple features and uses role-based exemptions. This version of the contract is the implementation to use behind proxies. Implements [`LSP7BurnableInitAbstract`](#lsp7burnableinitabstract) to allow burning. Implements [`LSP7MintableInitAbstract`](#lsp7mintableinitabstract) to allow minting. Implements [`LSP7CappedSupplyInitAbstract`](#lsp7cappedsupplyinitabstract) to set balance caps. Implements [`LSP7CappedBalanceInitAbstract`](#lsp7cappedbalanceinitabstract) to set balance caps. Implements [`LSP7NonTransferableInitAbstract`](#lsp7nontransferableinitabstract) to restrict transfers. Implement [`LSP7RevokableInitAbstract`](#lsp7revokableinitabstract) to allow revoking tokens.
 
 ## Public Methods
 
 Public methods are accessible externally from users, allowing interaction with this function from dApps or other smart contracts.
 When marked as 'public', a method can be called both externally and internally, on the other hand, when marked as 'external', a method can only be called externally.
 
+### constructor
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#constructor)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+
+:::
+
+```solidity
+constructor();
+```
+
+_Sets the token-Metadata_
+
+Locks the base implementation contract from being initialized.
+
+<br/>
+
 ### fallback
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#fallback)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 
 :::
 
@@ -43,7 +62,7 @@ fallback(bytes calldata callData) external payable returns (bytes memory);
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#receive)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 
 :::
 
@@ -53,38 +72,128 @@ receive() external payable;
 
 <br/>
 
-### addToAllowlist
+### DEFAULT_ADMIN_ROLE
 
 :::note References
 
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#addtoallowlist)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
-- Function signature: `addToAllowlist(address)`
-- Function selector: `0xf8e86ece`
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#default_admin_role)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `DEFAULT_ADMIN_ROLE()`
+- Function selector: `0xa217fddf`
 
 :::
 
 ```solidity
-function addToAllowlist(address _address) external nonpayable;
+function DEFAULT_ADMIN_ROLE() external view returns (bytes32);
 ```
 
-_Adds an address to the allowlist, enabling it to bypass specific restrictions (e.g., transfer locks)._
+The default admin role. Value is `bytes32(0)` per OZ convention.
 
-Can only be called by the contract owner.
+#### Returns
 
-<blockquote>
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
 
-**Emitted events:**
+<br/>
 
-- [`AllowlistChanged`](#allowlistchanged) event with added set to true.
+### MINTER_ROLE
 
-</blockquote>
+:::note References
 
-#### Parameters
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#minter_role)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `MINTER_ROLE()`
+- Function selector: `0xd5391393`
 
-| Name       |   Type    | Description                          |
-| ---------- | :-------: | ------------------------------------ |
-| `_address` | `address` | The address to add to the allowlist. |
+:::
+
+```solidity
+function MINTER_ROLE() external view returns (bytes32);
+```
+
+keccak256("MINTER_ROLE")
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
+
+<br/>
+
+### NON_TRANSFERABLE_BYPASS_ROLE
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#non_transferable_bypass_role)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `NON_TRANSFERABLE_BYPASS_ROLE()`
+- Function selector: `0x12318ac4`
+
+:::
+
+```solidity
+function NON_TRANSFERABLE_BYPASS_ROLE() external view returns (bytes32);
+```
+
+keccak256("NON_TRANSFERABLE_BYPASS_ROLE")
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
+
+<br/>
+
+### REVOKER_ROLE
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#revoker_role)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `REVOKER_ROLE()`
+- Function selector: `0x7c4acabf`
+
+:::
+
+```solidity
+function REVOKER_ROLE() external view returns (bytes32);
+```
+
+keccak256("REVOKER_ROLE")
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
+
+<br/>
+
+### UNCAPPED_BALANCE_ROLE
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#uncapped_balance_role)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `UNCAPPED_BALANCE_ROLE()`
+- Function selector: `0x94187753`
+
+:::
+
+```solidity
+function UNCAPPED_BALANCE_ROLE() external view returns (bytes32);
+```
+
+keccak256("UNCAPPED_BALANCE_ROLE")
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
 
 <br/>
 
@@ -93,7 +202,7 @@ Can only be called by the contract owner.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#authorizeoperator)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `authorizeOperator(address,uint256,bytes)`
 - Function selector: `0xb49506fd`
 
@@ -146,7 +255,7 @@ Sets an `amount` of tokens that an `operator` has access from the caller's balan
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#authorizedamountfor)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `authorizedAmountFor(address,address)`
 - Function selector: `0x65aeaa95`
 
@@ -187,7 +296,7 @@ Get the amount of tokens `operator` address has access to from `tokenOwner`. Ope
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#balanceof)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `balanceOf(address)`
 - Function selector: `0x70a08231`
 
@@ -218,7 +327,7 @@ Get the number of tokens owned by `tokenOwner`. If the token is divisible (the [
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#batchcalls)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `batchCalls(bytes[])`
 - Function selector: `0x6963d438`
 
@@ -257,7 +366,7 @@ Allows a caller to batch different function calls in one call. Perform a `delega
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#burn)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `burn(address,uint256,bytes)`
 - Function selector: `0x44d17187`
 
@@ -284,7 +393,7 @@ See internal [`_burn`](#_burn) function for details.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#decimals)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `decimals()`
 - Function selector: `0x313ce567`
 
@@ -309,7 +418,7 @@ Returns the number of decimals used to get its user representation. If the asset
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#decreaseallowance)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `decreaseAllowance(address,address,uint256,bytes)`
 - Function selector: `0x78381670`
 
@@ -368,9 +477,21 @@ Atomically decreases the allowance granted to `operator` by the caller. This is 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#disableminting)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `disableMinting()`
 - Function selector: `0x7e5cd5c1`
+
+:::
+
+:::info
+
+The list of addresses holding the `MINTER_ROLE` remains populated after the minting feature is switched off.
+
+:::
+
+:::caution Warning
+
+Once this function is called, any address holding the `MINTER_ROLE` will be inoperable.
 
 :::
 
@@ -392,69 +513,36 @@ Can only be called by the contract owner. Prevents further calls to mint after i
 
 <br/>
 
-### getAllowlistedAddressesByIndex
+### disableRevokable
 
 :::note References
 
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getallowlistedaddressesbyindex)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
-- Function signature: `getAllowlistedAddressesByIndex(uint256,uint256)`
-- Function selector: `0x122a6b18`
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#disablerevokable)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `disableRevokable()`
+- Function selector: `0xc282ca78`
 
 :::
 
 :::info
 
-To get all the items in the array call `getAllowlistedAddressesLength()` to get the array length (e.g. `allowlistedAddressesLength`) and then call `getAllowlistedAddressesByIndex(0, allowlistedAddressesLength)`
+The list of addresses holding the `REVOKER_ROLE` remains populated after the revokable feature is switched off.
+
+:::
+
+:::caution Warning
+
+Once this function is called, any address holding the `REVOKER_ROLE` will be inoperable.
 
 :::
 
 ```solidity
-function getAllowlistedAddressesByIndex(
-  uint256 startIndex,
-  uint256 endIndex
-) external view returns (address[]);
+function disableRevokable() external nonpayable;
 ```
 
-_Get the list of addresses in the allowlist within a specified range._
+_Disables token revocation permanently._
 
-#### Parameters
-
-| Name         |   Type    | Description                               |
-| ------------ | :-------: | ----------------------------------------- |
-| `startIndex` | `uint256` | The start index of the range (inclusive). |
-| `endIndex`   | `uint256` | The end index of the range (exclusive).   |
-
-#### Returns
-
-| Name |    Type     | Description                             |
-| ---- | :---------: | --------------------------------------- |
-| `0`  | `address[]` | An array of addresses in the allowlist. |
-
-<br/>
-
-### getAllowlistedAddressesLength
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getallowlistedaddresseslength)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
-- Function signature: `getAllowlistedAddressesLength()`
-- Function selector: `0xc7abf7e2`
-
-:::
-
-```solidity
-function getAllowlistedAddressesLength() external view returns (uint256);
-```
-
-_Get the number of addresses in the allowlist._
-
-#### Returns
-
-| Name |   Type    | Description                               |
-| ---- | :-------: | ----------------------------------------- |
-| `0`  | `uint256` | The number of addresses in the allowlist. |
+Can only be called by the contract owner. Prevents further calls to revoke after invocation.
 
 <br/>
 
@@ -463,7 +551,7 @@ _Get the number of addresses in the allowlist._
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getdata)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `getData(bytes32)`
 - Function selector: `0x54f6127f`
 
@@ -496,7 +584,7 @@ Get in the ERC725Y storage the bytes data stored at a specific data key `dataKey
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getdatabatch)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `getDataBatch(bytes32[])`
 - Function selector: `0xdedff9c6`
 
@@ -531,7 +619,7 @@ Get in the ERC725Y storage the bytes data stored at multiple data keys `dataKeys
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getoperatorsof)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `getOperatorsOf(address)`
 - Function selector: `0xd72fc29a`
 
@@ -557,12 +645,216 @@ Returns all `operator` addresses that are allowed to transfer or burn on behalf 
 
 <br/>
 
+### getRoleAdmin
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getroleadmin)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `getRoleAdmin(bytes32)`
+- Function selector: `0x248a9ca3`
+
+:::
+
+```solidity
+function getRoleAdmin(bytes32 role) external view returns (bytes32);
+```
+
+Returns the admin role that controls `role`. See [`grantRole`](#grantrole) and [`revokeRole`](#revokerole). To change a role's admin, use [`AccessControl-_setRoleAdmin`](#accesscontrol-_setroleadmin).
+
+#### Parameters
+
+| Name   |   Type    | Description |
+| ------ | :-------: | ----------- |
+| `role` | `bytes32` | -           |
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `bytes32` | -           |
+
+<br/>
+
+### getRoleMember
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getrolemember)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `getRoleMember(bytes32,uint256)`
+- Function selector: `0x9010d07c`
+
+:::
+
+```solidity
+function getRoleMember(
+  bytes32 role,
+  uint256 index
+) external view returns (address);
+```
+
+Returns one of the accounts that have `role`. `index` must be a value between 0 and [`getRoleMemberCount`](#getrolemembercount), non-inclusive. Role bearers are not sorted in any particular way, and their ordering may change at any point. WARNING: When using [`getRoleMember`](#getrolemember) and [`getRoleMemberCount`](#getrolemembercount), make sure you perform all queries on the same block. See the [**following**](https://forum.openzeppelin.com/t/iterating-over-elements-on-enumerableset-in-openzeppelin-contracts/2296[forum) post] for more information.
+
+#### Parameters
+
+| Name    |   Type    | Description |
+| ------- | :-------: | ----------- |
+| `role`  | `bytes32` | -           |
+| `index` | `uint256` | -           |
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `address` | -           |
+
+<br/>
+
+### getRoleMemberCount
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getrolemembercount)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `getRoleMemberCount(bytes32)`
+- Function selector: `0xca15c873`
+
+:::
+
+```solidity
+function getRoleMemberCount(bytes32 role) external view returns (uint256);
+```
+
+Returns the number of accounts that have `role`. Can be used together with [`getRoleMember`](#getrolemember) to enumerate all bearers of a role.
+
+#### Parameters
+
+| Name   |   Type    | Description |
+| ------ | :-------: | ----------- |
+| `role` | `bytes32` | -           |
+
+#### Returns
+
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `uint256` | -           |
+
+<br/>
+
+### getRoleMembers
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getrolemembers)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `getRoleMembers(bytes32)`
+- Function selector: `0xa3246ad3`
+
+:::
+
+:::caution Warning
+
+This function copies the entire role membership set into memory. For roles with a large number of members, this may consume a significant amount of gas. If calling this function on-chain, consider calling `[`getRoleMember`](#getrolemember)` repeatedly, using `getRoleMemberCount` to know as max index. This function is primarily intended for off-chain usage.
+
+:::
+
+```solidity
+function getRoleMembers(bytes32 role) external view returns (address[]);
+```
+
+_Returns all members that hold `role`._
+
+Convenience function that returns the full membership array in a single call. Equivalent to calling [`getRoleMember`](#getrolemember) for each index from `0` to `getRoleMemberCount(role)
+
+- 1`.
+
+#### Parameters
+
+| Name   |   Type    | Description                               |
+| ------ | :-------: | ----------------------------------------- |
+| `role` | `bytes32` | The role identifier to query members for. |
+
+#### Returns
+
+| Name |    Type     | Description                                                   |
+| ---- | :---------: | ------------------------------------------------------------- |
+| `0`  | `address[]` | An array of addresses that currently hold the specified role. |
+
+<br/>
+
+### grantRole
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#grantrole)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `grantRole(bytes32,address)`
+- Function selector: `0x2f2ff15d`
+
+:::
+
+```solidity
+function grantRole(bytes32 role, address account) external nonpayable;
+```
+
+Grants `role` to `account`.
+
+<blockquote>
+
+**Requirements:**
+
+- The caller must hold the admin role for `role`.
+
+</blockquote>
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### hasRole
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#hasrole)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `hasRole(bytes32,address)`
+- Function selector: `0x91d14854`
+
+:::
+
+```solidity
+function hasRole(bytes32 role, address account) external view returns (bool);
+```
+
+Returns `true` if `account` has been granted `role`.
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+#### Returns
+
+| Name |  Type  | Description |
+| ---- | :----: | ----------- |
+| `0`  | `bool` | -           |
+
+<br/>
+
 ### increaseAllowance
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#increaseallowance)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `increaseAllowance(address,uint256,bytes)`
 - Function selector: `0x2bc1da82`
 
@@ -618,9 +910,9 @@ Atomically increases the allowance granted to `operator` by the caller. This is 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#initialize)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
-- Function signature: `initialize(string,string,address,uint256,bool,MintableParams,NonTransferableParams,CappedParams)`
-- Function selector: `0x0adf9db3`
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `initialize(string,string,address,uint256,bool,LSP7MintableParams,LSP7CappedParams,LSP7NonTransferableParams,LSP7RevokableParams)`
+- Function selector: `0x15f71630`
 
 :::
 
@@ -631,56 +923,27 @@ function initialize(
   address newOwner_,
   uint256 lsp4TokenType_,
   bool isNonDivisible_,
-  struct MintableParams mintableParams,
-  struct NonTransferableParams nonTransferableParams,
-  struct CappedParams cappedParams
+  struct LSP7MintableParams mintableParams,
+  struct LSP7CappedParams cappedParams,
+  struct LSP7NonTransferableParams nonTransferableParams,
+  struct LSP7RevokableParams revokableParams
 )
   external nonpayable;
 ```
 
 #### Parameters
 
-| Name                    |              Type              | Description |
-| ----------------------- | :----------------------------: | ----------- |
-| `name_`                 |            `string`            | -           |
-| `symbol_`               |            `string`            | -           |
-| `newOwner_`             |           `address`            | -           |
-| `lsp4TokenType_`        |           `uint256`            | -           |
-| `isNonDivisible_`       |             `bool`             | -           |
-| `mintableParams`        |    `struct MintableParams`     | -           |
-| `nonTransferableParams` | `struct NonTransferableParams` | -           |
-| `cappedParams`          |     `struct CappedParams`      | -           |
-
-<br/>
-
-### isAllowlisted
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#isallowlisted)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
-- Function signature: `isAllowlisted(address)`
-- Function selector: `0x05a3b809`
-
-:::
-
-```solidity
-function isAllowlisted(address _address) external view returns (bool);
-```
-
-_Checks if an address is in the allowlist._
-
-#### Parameters
-
-| Name       |   Type    | Description           |
-| ---------- | :-------: | --------------------- |
-| `_address` | `address` | The address to check. |
-
-#### Returns
-
-| Name |  Type  | Description                                               |
-| ---- | :----: | --------------------------------------------------------- |
-| `0`  | `bool` | True if the address is in the allowlist, false otherwise. |
+| Name                    |                Type                | Description |
+| ----------------------- | :--------------------------------: | ----------- |
+| `name_`                 |              `string`              | -           |
+| `symbol_`               |              `string`              | -           |
+| `newOwner_`             |             `address`              | -           |
+| `lsp4TokenType_`        |             `uint256`              | -           |
+| `isNonDivisible_`       |               `bool`               | -           |
+| `mintableParams`        |    `struct LSP7MintableParams`     | -           |
+| `cappedParams`          |     `struct LSP7CappedParams`      | -           |
+| `nonTransferableParams` | `struct LSP7NonTransferableParams` | -           |
+| `revokableParams`       |    `struct LSP7RevokableParams`    | -           |
 
 <br/>
 
@@ -689,7 +952,7 @@ _Checks if an address is in the allowlist._
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#ismintable)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `isMintable()`
 - Function selector: `0x46b45af7`
 
@@ -709,12 +972,37 @@ _Indicates whether minting is currently enabled or not._
 
 <br/>
 
+### isRevokable
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#isrevokable)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `isRevokable()`
+- Function selector: `0x9e045773`
+
+:::
+
+```solidity
+function isRevokable() external view returns (bool);
+```
+
+_Returns whether the feature to revoke tokens from users is enabled or not._
+
+#### Returns
+
+| Name |  Type  | Description |
+| ---- | :----: | ----------- |
+| `0`  | `bool` | -           |
+
+<br/>
+
 ### isTransferable
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#istransferable)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `isTransferable()`
 - Function selector: `0x2121dc75`
 
@@ -726,7 +1014,7 @@ function isTransferable() external view returns (bool);
 
 _Checks if the token is currently transferable._
 
-Returns true if the token is transferable (based on the lock period). Note that transfers from allowlisted addresses and burning (transfers to address(0)) is always allowed, regardless of transferability status.
+Returns true if the token is currently transferable. When `nonTransferabilityEnabled` is true, this is derived from the configured lock period. When `nonTransferabilityEnabled` is false, this always returns true. Note that transfers from allowlisted addresses and burning (transfers to address(0)) is always allowed, regardless of transferability status.
 
 #### Returns
 
@@ -741,9 +1029,15 @@ Returns true if the token is transferable (based on the lock period). Note that 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#maketransferable)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `makeTransferable()`
 - Function selector: `0x696fd68c`
+
+:::
+
+:::info
+
+The list of addresses holding the `NON_TRANSFERABLE_BYPASS_ROLE` remains populated after the non-transferable feature is switched off.
 
 :::
 
@@ -753,7 +1047,7 @@ function makeTransferable() external nonpayable;
 
 _Removes all transfer lock periods, enabling token transfers for non-allowlisted addresses._
 
-Can only be called by the contract owner. Sets both lock periods to 0.
+Can only be called by the contract owner. Permanently disables the transfer lock feature, sets both lock periods to 0, and prevents any future lock period updates.
 
 <br/>
 
@@ -762,7 +1056,7 @@ Can only be called by the contract owner. Sets both lock periods to 0.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#mint)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `mint(address,uint256,bool,bytes)`
 - Function selector: `0x7580d920`
 
@@ -792,12 +1086,39 @@ Mints `amount` tokens to `to`, callable only by the contract owner. Emits a Tran
 
 <br/>
 
+### nonTransferabilityEnabled
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#nontransferabilityenabled)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `nonTransferabilityEnabled()`
+- Function selector: `0x34ac6823`
+
+:::
+
+```solidity
+function nonTransferabilityEnabled() external view returns (bool);
+```
+
+_Returns whether the transfer lock feature is still enabled._
+
+When this returns `false`, the token has been permanently made transferable and the lock period can no longer be updated.
+
+#### Returns
+
+| Name |  Type  | Description |
+| ---- | :----: | ----------- |
+| `0`  | `bool` | -           |
+
+<br/>
+
 ### owner
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#owner)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `owner()`
 - Function selector: `0x8da5cb5b`
 
@@ -817,47 +1138,12 @@ Returns the address of the current owner.
 
 <br/>
 
-### removeFromAllowlist
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#removefromallowlist)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
-- Function signature: `removeFromAllowlist(address)`
-- Function selector: `0x5da93d7e`
-
-:::
-
-```solidity
-function removeFromAllowlist(address _address) external nonpayable;
-```
-
-_Removes an address from the allowlist, subjecting it to standard restrictions._
-
-Can only be called by the contract owner.
-
-<blockquote>
-
-**Emitted events:**
-
-- [`AllowlistChanged`](#allowlistchanged) event with added set to false.
-
-</blockquote>
-
-#### Parameters
-
-| Name       |   Type    | Description                               |
-| ---------- | :-------: | ----------------------------------------- |
-| `_address` | `address` | The address to remove from the allowlist. |
-
-<br/>
-
 ### renounceOwnership
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#renounceownership)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `renounceOwnership()`
 - Function selector: `0x715018a6`
 
@@ -871,12 +1157,90 @@ Leaves the contract without owner. It will not be possible to call `onlyOwner` f
 
 <br/>
 
+### renounceRole
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#renouncerole)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `renounceRole(bytes32,address)`
+- Function selector: `0x36568abe`
+
+:::
+
+:::caution Warning
+
+The current owner cannot renounce `DEFAULT_ADMIN_ROLE` to prevent locking the contract out of role administration.
+
+:::
+
+```solidity
+function renounceRole(
+  bytes32 role,
+  address callerConfirmation
+) external nonpayable;
+```
+
+Allows `msg.sender` to renounce their own `role`. The `callerConfirmation` parameter must equal `msg.sender` to prevent accidental renouncement (OZ pattern). Renouncing triggers data cleanup.
+
+<blockquote>
+
+**Emitted events:**
+
+- Emits [`RoleRevoked`](#rolerevoked) if `msg.sender` currently holds `role` and successfully revokes it for itself.
+
+</blockquote>
+
+#### Parameters
+
+| Name                 |   Type    | Description |
+| -------------------- | :-------: | ----------- |
+| `role`               | `bytes32` | -           |
+| `callerConfirmation` | `address` | -           |
+
+<br/>
+
+### revoke
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#revoke)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `revoke(address,address,uint256,bytes)`
+- Function selector: `0xf5fb0b0c`
+
+:::
+
+```solidity
+function revoke(
+  address from,
+  address to,
+  uint256 amount,
+  bytes data
+) external nonpayable;
+```
+
+_Revokes tokens from a holder and transfers them to `to`._
+
+Can only be called by an address holding `REVOKER_ROLE`. The destination must be either the contract owner or an address holding `REVOKER_ROLE`. The original token holder will be notified via LSP1 universalReceiver.
+
+#### Parameters
+
+| Name     |   Type    | Description                                              |
+| -------- | :-------: | -------------------------------------------------------- |
+| `from`   | `address` | The address to revoke tokens from.                       |
+| `to`     | `address` | The address receiving the revoked tokens.                |
+| `amount` | `uint256` | The amount of tokens to revoke.                          |
+| `data`   |  `bytes`  | Additional data to include in the transfer notification. |
+
+<br/>
+
 ### revokeOperator
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#revokeoperator)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `revokeOperator(address,address,bool,bytes)`
 - Function selector: `0x30d0dc37`
 
@@ -921,12 +1285,77 @@ Enables `tokenOwner` to remove `operator` for its tokens, disallowing it to send
 
 <br/>
 
+### revokeRole
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#revokerole)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `revokeRole(bytes32,address)`
+- Function selector: `0xd547741f`
+
+:::
+
+:::caution Warning
+
+`DEFAULT_ADMIN_ROLE` cannot be removed from the current owner to prevent lockout.
+
+:::
+
+```solidity
+function revokeRole(bytes32 role, address account) external nonpayable;
+```
+
+Revokes `role` from `account`. The caller must hold the admin role for `role`.
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### rolesOf
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#rolesof)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `rolesOf(address)`
+- Function selector: `0x2de94807`
+
+:::
+
+```solidity
+function rolesOf(address account) external view returns (bytes32[]);
+```
+
+_Returns all roles assigned to `account`._
+
+Uses a reverse lookup to enumerate all roles held by a given address.
+
+#### Parameters
+
+| Name      |   Type    | Description                     |
+| --------- | :-------: | ------------------------------- |
+| `account` | `address` | The address to query roles for. |
+
+#### Returns
+
+| Name |    Type     | Description                                           |
+| ---- | :---------: | ----------------------------------------------------- |
+| `0`  | `bytes32[]` | An array of role identifiers assigned to the account. |
+
+<br/>
+
 ### setData
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#setdata)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `setData(bytes32,bytes)`
 - Function selector: `0x7f23690c`
 
@@ -976,7 +1405,7 @@ Sets a single bytes value `dataValue` in the ERC725Y storage for a specific data
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#setdatabatch)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `setDataBatch(bytes32[],bytes[])`
 - Function selector: `0x97902421`
 
@@ -1021,12 +1450,64 @@ Batch data setting function that behaves the same as [`setData`](#setdata) but a
 
 <br/>
 
+### setRoleAdmin
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#setroleadmin)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Function signature: `setRoleAdmin(bytes32,bytes32)`
+- Function selector: `0x1e4e0091`
+
+:::
+
+:::caution Warning
+
+- DO NOT expose this function without `onlyOwner` or `onlyRole(DEFAULT_ADMIN_ROLE)` access control.
+- Be aware that calling `setRoleAdmin(X, X)` creates a self-admin where nobody can grant role `X` unless someone already holds role `X`.
+
+:::
+
+```solidity
+function setRoleAdmin(bytes32 role, bytes32 adminRole) external nonpayable;
+```
+
+_Sets a new admin role for `role`._
+
+Sets `adminRole` as the admin of `role`. Available for extensions to configure custom admin hierarchies.
+
+<blockquote>
+
+**Requirements:**
+
+- `role` cannot be the `DEFAULT_ADMIN_ROLE`.
+- The caller must hold the `DEFAULT_ADMIN_ROLE`.
+
+</blockquote>
+
+<blockquote>
+
+**Emitted events:**
+
+- [`RoleAdminChanged`](#roleadminchanged) with the previous and new admin roles.
+
+</blockquote>
+
+#### Parameters
+
+| Name        |   Type    | Description                                        |
+| ----------- | :-------: | -------------------------------------------------- |
+| `role`      | `bytes32` | The role identifier being configured.              |
+| `adminRole` | `bytes32` | The role that will become the new admin of `role`. |
+
+<br/>
+
 ### supportsInterface
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#supportsinterface)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `supportsInterface(bytes4)`
 - Function selector: `0x01ffc9a7`
 
@@ -1036,7 +1517,7 @@ Batch data setting function that behaves the same as [`setData`](#setdata) but a
 function supportsInterface(bytes4 interfaceId) external view returns (bool);
 ```
 
-See [`IERC165-supportsInterface`](#ierc165-supportsinterface).
+Required override to resolve multiple inheritance. Calls every parent [`supportsInterface`](#supportsinterface) functions via `super` to aggregate the interface IDs supported across all inherited modules.
 
 #### Parameters
 
@@ -1057,7 +1538,7 @@ See [`IERC165-supportsInterface`](#ierc165-supportsinterface).
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#tokenbalancecap)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `tokenBalanceCap()`
 - Function selector: `0xd1ca0188`
 
@@ -1084,7 +1565,7 @@ Returns the immutable balance cap set during contract deployment.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#tokensupplycap)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `tokenSupplyCap()`
 - Function selector: `0x52058d8a`
 
@@ -1096,7 +1577,7 @@ function tokenSupplyCap() external view returns (uint256);
 
 _Returns the token supply cap._
 
-If minting is enabled, returns the configured supply cap defining the maximum tokens that can be minted. If minting is disabled, returns the current total supply as the effective cap (no more tokens can be created).
+If minting is enabled, returns the configured supply cap defining the maximum amount of tokens that can be minted. If minting is disabled, returns the current total supply as the effective cap (no more tokens can be created).
 
 #### Returns
 
@@ -1111,7 +1592,7 @@ If minting is enabled, returns the configured supply cap defining the maximum to
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#totalsupply)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `totalSupply()`
 - Function selector: `0x18160ddd`
 
@@ -1136,7 +1617,7 @@ Returns the number of existing tokens that have been minted in this contract.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transfer)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `transfer(address,address,uint256,bool,bytes)`
 - Function selector: `0x760d9bba`
 
@@ -1210,7 +1691,7 @@ Transfers an `amount` of tokens from the `from` address to the `to` address and 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferbatch)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `transferBatch(address[],address[],uint256[],bool[],bytes[])`
 - Function selector: `0x2d7667c9`
 
@@ -1271,7 +1752,7 @@ Same as [`transfer(...)`](#`transfer) but transfer multiple tokens based on the 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferlockend)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `transferLockEnd()`
 - Function selector: `0x8fb05730`
 
@@ -1296,7 +1777,7 @@ _The end timestamp of the transfer lock period, at which point the token becomes
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferlockstart)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `transferLockStart()`
 - Function selector: `0xe6fc6098`
 
@@ -1321,7 +1802,7 @@ _The start timestamp of the transfer lock period, at which point the token becom
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferownership)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `transferOwnership(address)`
 - Function selector: `0xf2fde38b`
 
@@ -1346,7 +1827,7 @@ Transfers ownership of the contract to a new account (`newOwner`). Can only be c
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#updatetransferlockperiod)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Function signature: `updateTransferLockPeriod(uint256,uint256)`
 - Function selector: `0x45e14c46`
 
@@ -1367,9 +1848,13 @@ function updateTransferLockPeriod(
 
 - To make the token always non-transferable, set `transferLockStart` to 0 and `transferLockEnd` to type(uint256).max.
 
-- To disable completely the non-transferable feature (= make the token always transferable), set both `transferLockStart` and `transferLockEnd` to 0.\*
+- To remove the active lock while keeping the non-transferability feature configurable, set both `newTransferLockStart` and `newTransferLockEnd` to
 
-Can only be called by the contract owner. Reverts if the current lock period has already started or ended.
+0. In this state, transfers are currently unrestricted, but the owner can still configure a new lock period later.
+
+- To permanently disable the non-transferability feature and prevent future lock-period updates, use the [`makeTransferable`](#maketransferable) function.\*
+
+Can only be called by the contract owner. Reverts once [`makeTransferable`](#maketransferable) has been called.
 
 #### Parameters
 
@@ -1395,9 +1880,10 @@ function __LSP7CustomizableToken_init(
   address newOwner_,
   uint256 lsp4TokenType_,
   bool isNonDivisible_,
-  struct MintableParams mintableParams,
-  struct NonTransferableParams nonTransferableParams,
-  struct CappedParams cappedParams
+  struct LSP7MintableParams mintableParams,
+  struct LSP7CappedParams cappedParams,
+  struct LSP7NonTransferableParams nonTransferableParams,
+  struct LSP7RevokableParams revokableParams
 ) internal nonpayable;
 ```
 
@@ -1407,16 +1893,69 @@ Sets up minting, balance cap, transfer restrictions, allowlist, and supply cap. 
 
 #### Parameters
 
-| Name                    |              Type              | Description                                                                         |
-| ----------------------- | :----------------------------: | ----------------------------------------------------------------------------------- |
-| `name_`                 |            `string`            | The name of the token.                                                              |
-| `symbol_`               |            `string`            | The symbol of the token.                                                            |
-| `newOwner_`             |           `address`            | The initial owner of the token, added to the allowlist.                             |
-| `lsp4TokenType_`        |           `uint256`            | The LSP4 token type (e.g., 0 for token).                                            |
-| `isNonDivisible_`       |             `bool`             | True if the token is non-divisible (e.g., for NDTs).                                |
-| `mintableParams`        |    `struct MintableParams`     | Deployment configuration for minting feature (see above).                           |
-| `nonTransferableParams` | `struct NonTransferableParams` | Deployment configuration for non-transferable feature (see above).                  |
-| `cappedParams`          |     `struct CappedParams`      | Deployment configuration for capped balance and capped supply features (see above). |
+| Name                    |                Type                | Description                                                                         |
+| ----------------------- | :--------------------------------: | ----------------------------------------------------------------------------------- |
+| `name_`                 |              `string`              | The name of the token.                                                              |
+| `symbol_`               |              `string`              | The symbol of the token.                                                            |
+| `newOwner_`             |             `address`              | The initial owner of the token, added to the allowlist.                             |
+| `lsp4TokenType_`        |             `uint256`              | The LSP4 token type (e.g., 0 for token).                                            |
+| `isNonDivisible_`       |               `bool`               | True if the token is non-divisible (e.g., for NDTs).                                |
+| `mintableParams`        |    `struct LSP7MintableParams`     | Deployment configuration for minting feature (see above).                           |
+| `cappedParams`          |     `struct LSP7CappedParams`      | Deployment configuration for capped balance and capped supply features (see above). |
+| `nonTransferableParams` | `struct LSP7NonTransferableParams` | Deployment configuration for non-transferable feature (see above).                  |
+| `revokableParams`       |    `struct LSP7RevokableParams`    | Deployment configuration for revokable feature (see above).                         |
+
+<br/>
+
+### \_nonTransferableCheck
+
+```solidity
+function _nonTransferableCheck(
+  address from,
+  address to,
+  uint256 amount,
+  bool force,
+  bytes data
+) internal nonpayable;
+```
+
+Override to bypass the non transferable check when revokers revoke users' tokens.
+
+#### Parameters
+
+| Name     |   Type    | Description |
+| -------- | :-------: | ----------- |
+| `from`   | `address` | -           |
+| `to`     | `address` | -           |
+| `amount` | `uint256` | -           |
+| `force`  |  `bool`   | -           |
+| `data`   |  `bytes`  | -           |
+
+<br/>
+
+### \_tokenBalanceCapCheck
+
+```solidity
+function _tokenBalanceCapCheck(
+  address from,
+  address to,
+  uint256 amount,
+  bool force,
+  bytes data
+) internal nonpayable;
+```
+
+Override to bypass the token balance cap check when revokers revoke users' tokens.
+
+#### Parameters
+
+| Name     |   Type    | Description |
+| -------- | :-------: | ----------- |
+| `from`   | `address` | -           |
+| `to`     | `address` | -           |
+| `amount` | `uint256` | -           |
+| `force`  |  `bool`   | -           |
+| `data`   |  `bytes`  | -           |
 
 <br/>
 
@@ -1431,7 +1970,11 @@ function _mint(
 ) internal nonpayable;
 ```
 
-Relies on [`LSP7CappedSupplyInitAbstract`](#lsp7cappedsupplyinitabstract) for supply cap enforcement.
+Overridden function to allow minting only if:
+
+- the minting feature is enabled, from [`LSP7MintableInitAbstract`](#lsp7mintableinitabstract)
+
+- the total amount of tokens does not exceed the capped supply after minting, from [`LSP7CappedSupplyInitAbstract`](#lsp7cappedsupplyinitabstract)
 
 #### Parameters
 
@@ -1458,7 +2001,13 @@ function _beforeTokenTransfer(
 
 _Hook called before a token transfer to enforce restrictions._
 
-Combines checks from [`LSP7CappedBalanceInitAbstract`](#lsp7cappedbalanceinitabstract) and [`LSP7NonTransferableInitAbstract`](#lsp7nontransferableinitabstract). Bypasses all checks for allowlisted senders (from [`LSP7NonTransferableInitAbstract`](#lsp7nontransferableinitabstract)) or recipients (from [`LSP7CappedBalanceInitAbstract`](#lsp7cappedbalanceinitabstract)). Allows burning to address(0) regardless of restrictions.
+Combines checks from [`LSP7CappedBalanceInitAbstract`](#lsp7cappedbalanceinitabstract) and [`LSP7NonTransferableInitAbstract`](#lsp7nontransferableinitabstract).
+
+- Bypasses [`LSP7NonTransferableInitAbstract`](#lsp7nontransferableinitabstract) checks for senders (`from`) holding the `NON_TRANSFERABLE_BYPASS_ROLE` role.
+
+- Bypasses [`LSP7CappedBalanceInitAbstract`](#lsp7cappedbalanceinitabstract) checks for recipients (`to`) holding the `UNCAPPED_BALANCE_ROLE` role.
+
+- Allows minting (from address(0)) and burning to address(0) regardless of restrictions.
 
 #### Parameters
 
@@ -1469,6 +2018,172 @@ Combines checks from [`LSP7CappedBalanceInitAbstract`](#lsp7cappedbalanceinitabs
 | `amount` | `uint256` | The amount of tokens being transferred. |
 | `force`  |  `bool`   | Whether to force the transfer.          |
 | `data`   |  `bytes`  | Additional data for the transfer.       |
+
+<br/>
+
+### \_transferOwnership
+
+```solidity
+function _transferOwnership(address newOwner) internal nonpayable;
+```
+
+Required override to resolve multiple inheritance. Calls every parent [`_transferOwnership`](#_transferownership) function via `super` so that each inherited module updates its ownership-dependent state. When contract ownership changes, this will:
+
+- clear the admin role for: `MINTER_ROLE`, `REVOKER_ROLE`, `NON_TRANSFERABLE_BYPASS_ROLE`, `UNCAPPED_BALANCE_ROLE`
+
+- clear the list of addresses holding the `REVOKER_ROLE`
+
+#### Parameters
+
+| Name       |   Type    | Description |
+| ---------- | :-------: | ----------- |
+| `newOwner` | `address` | -           |
+
+<br/>
+
+### \_\_LSP7Revokable_init
+
+```solidity
+function __LSP7Revokable_init(
+  string name_,
+  string symbol_,
+  address newOwner_,
+  uint256 lsp4TokenType_,
+  bool isNonDivisible_,
+  bool isRevokable_
+) internal nonpayable;
+```
+
+_Initializes the LSP7Revokable contract with base token params._
+
+Initializes the LSP7DigitalAsset base contract.
+
+#### Parameters
+
+| Name              |   Type    | Description                                       |
+| ----------------- | :-------: | ------------------------------------------------- |
+| `name_`           | `string`  | The name of the token.                            |
+| `symbol_`         | `string`  | The symbol of the token.                          |
+| `newOwner_`       | `address` | The owner of the contract (implicitly a revoker). |
+| `lsp4TokenType_`  | `uint256` | The token type (see LSP4).                        |
+| `isNonDivisible_` |  `bool`   | Whether the token is non-divisible.               |
+| `isRevokable_`    |  `bool`   | Whether token revocation is enabled.              |
+
+<br/>
+
+### \_\_LSP7Revokable_init_unchained
+
+```solidity
+function __LSP7Revokable_init_unchained(bool isRevokable_) internal nonpayable;
+```
+
+_Unchained initializer for LSP7Revokable._
+
+#### Parameters
+
+| Name           |  Type  | Description |
+| -------------- | :----: | ----------- |
+| `isRevokable_` | `bool` | -           |
+
+<br/>
+
+### \_\_LSP7NonTransferable_init
+
+```solidity
+function __LSP7NonTransferable_init(
+  string name_,
+  string symbol_,
+  address newOwner_,
+  uint256 lsp4TokenType_,
+  bool isNonDivisible_,
+  uint256 transferLockStart_,
+  uint256 transferLockEnd_
+) internal nonpayable;
+```
+
+_Initializes the LSP7NonTransferable contract with base token params, allowlist, and transfer settings._
+
+Initializes the LSP7Allowlist (which initializes LSP7DigitalAsset) and sets the lock period.
+
+#### Parameters
+
+| Name                 |   Type    | Description                                                    |
+| -------------------- | :-------: | -------------------------------------------------------------- |
+| `name_`              | `string`  | The name of the token.                                         |
+| `symbol_`            | `string`  | The symbol of the token.                                       |
+| `newOwner_`          | `address` | The owner of the contract, added to the allowlist.             |
+| `lsp4TokenType_`     | `uint256` | The token type (see LSP4).                                     |
+| `isNonDivisible_`    |  `bool`   | Whether the token is non-divisible.                            |
+| `transferLockStart_` | `uint256` | The start timestamp of the transfer lock period, 0 to disable. |
+| `transferLockEnd_`   | `uint256` | The end timestamp of the transfer lock period, 0 to disable.   |
+
+<br/>
+
+### \_\_LSP7NonTransferable_init_unchained
+
+```solidity
+function __LSP7NonTransferable_init_unchained(
+  uint256 transferLockStart_,
+  uint256 transferLockEnd_
+) internal nonpayable;
+```
+
+_Unchained initializer for the lock period._
+
+#### Parameters
+
+| Name                 |   Type    | Description                                                    |
+| -------------------- | :-------: | -------------------------------------------------------------- |
+| `transferLockStart_` | `uint256` | The start timestamp of the transfer lock period, 0 to disable. |
+| `transferLockEnd_`   | `uint256` | The end timestamp of the transfer lock period, 0 to disable.   |
+
+<br/>
+
+### \_\_LSP7CappedBalance_init
+
+```solidity
+function __LSP7CappedBalance_init(
+  string name_,
+  string symbol_,
+  address newOwner_,
+  uint256 lsp4TokenType_,
+  bool isNonDivisible_,
+  uint256 tokenBalanceCap_
+) internal nonpayable;
+```
+
+_Initializes the LSP7CappedBalance contract with base token params, balance cap per address, and `UNCAPPED_BALANCE_ROLE` exemptions for token contract `owner()`, `address(0)` and `0x...dead` addresses (for burning)._
+
+#### Parameters
+
+| Name               |   Type    | Description                                           |
+| ------------------ | :-------: | ----------------------------------------------------- |
+| `name_`            | `string`  | The name of the token.                                |
+| `symbol_`          | `string`  | The symbol of the token.                              |
+| `newOwner_`        | `address` | The owner of the contract, added to the allowlist.    |
+| `lsp4TokenType_`   | `uint256` | The token type (see LSP4).                            |
+| `isNonDivisible_`  |  `bool`   | Whether the token is non-divisible.                   |
+| `tokenBalanceCap_` | `uint256` | The maximum balance per address in wei, 0 to disable. |
+
+<br/>
+
+### \_\_LSP7CappedBalance_init_unchained
+
+```solidity
+function __LSP7CappedBalance_init_unchained(
+  uint256 tokenBalanceCap_
+) internal nonpayable;
+```
+
+_Unchained initializer for the token balance cap._
+
+Sets the balance cap. If set, grants the initial uncapped balance role exemption to the contract owner.
+
+#### Parameters
+
+| Name               |   Type    | Description                                                                 |
+| ------------------ | :-------: | --------------------------------------------------------------------------- |
+| `tokenBalanceCap_` | `uint256` | The maximum balance allowed per token holder (in wei). Set to 0 to disable. |
 
 <br/>
 
@@ -1546,210 +2261,6 @@ Checks if minting `amount` of tokens would exceed the token supply cap.
 
 <br/>
 
-### \_\_LSP7CappedBalance_init
-
-```solidity
-function __LSP7CappedBalance_init(
-  string name_,
-  string symbol_,
-  address newOwner_,
-  uint256 lsp4TokenType_,
-  bool isNonDivisible_,
-  uint256 tokenBalanceCap_
-) internal nonpayable;
-```
-
-_Initializes the LSP7CappedBalance contract with base token params, allowlist, and balance cap._
-
-Initializes the LSP7Allowlist (which initializes LSP7DigitalAsset) and sets the balance cap.
-
-#### Parameters
-
-| Name               |   Type    | Description                                           |
-| ------------------ | :-------: | ----------------------------------------------------- |
-| `name_`            | `string`  | The name of the token.                                |
-| `symbol_`          | `string`  | The symbol of the token.                              |
-| `newOwner_`        | `address` | The owner of the contract, added to the allowlist.    |
-| `lsp4TokenType_`   | `uint256` | The token type (see LSP4).                            |
-| `isNonDivisible_`  |  `bool`   | Whether the token is non-divisible.                   |
-| `tokenBalanceCap_` | `uint256` | The maximum balance per address in wei, 0 to disable. |
-
-<br/>
-
-### \_\_LSP7CappedBalance_init_unchained
-
-```solidity
-function __LSP7CappedBalance_init_unchained(
-  uint256 tokenBalanceCap_
-) internal nonpayable;
-```
-
-_Unchained initializer for the token balance cap._
-
-Sets the balance cap value.
-
-#### Parameters
-
-| Name               |   Type    | Description                                           |
-| ------------------ | :-------: | ----------------------------------------------------- |
-| `tokenBalanceCap_` | `uint256` | The maximum balance per address in wei, 0 to disable. |
-
-<br/>
-
-### \_tokenBalanceCapCheck
-
-```solidity
-function _tokenBalanceCapCheck(
-  address,
-  address to,
-  uint256 amount,
-  bool,
-  bytes
-) internal nonpayable;
-```
-
-_Checks if a token transfer complies with the balance cap._
-
-The address(0) is not subject to balance cap checks as this address is used for burning tokens. Reverts with [`LSP7CappedBalanceExceeded`](#lsp7cappedbalanceexceeded) if the recipient's balance after receiving tokens would exceed the maximum allowed balance.
-
-#### Parameters
-
-| Name     |   Type    | Description                             |
-| -------- | :-------: | --------------------------------------- |
-| ``       | `address` | -                                       |
-| `to`     | `address` | The address receiving the tokens.       |
-| `amount` | `uint256` | The amount of tokens being transferred. |
-| ``       |  `bool`   | -                                       |
-| ``       |  `bytes`  | -                                       |
-
-<br/>
-
-### \_\_LSP7NonTransferable_init
-
-```solidity
-function __LSP7NonTransferable_init(
-  string name_,
-  string symbol_,
-  address newOwner_,
-  uint256 lsp4TokenType_,
-  bool isNonDivisible_,
-  uint256 transferLockStart_,
-  uint256 transferLockEnd_
-) internal nonpayable;
-```
-
-_Initializes the LSP7NonTransferable contract with base token params, allowlist, and transfer settings._
-
-Initializes the LSP7Allowlist (which initializes LSP7DigitalAsset) and sets the lock period.
-
-#### Parameters
-
-| Name                 |   Type    | Description                                                    |
-| -------------------- | :-------: | -------------------------------------------------------------- |
-| `name_`              | `string`  | The name of the token.                                         |
-| `symbol_`            | `string`  | The symbol of the token.                                       |
-| `newOwner_`          | `address` | The owner of the contract, added to the allowlist.             |
-| `lsp4TokenType_`     | `uint256` | The token type (see LSP4).                                     |
-| `isNonDivisible_`    |  `bool`   | Whether the token is non-divisible.                            |
-| `transferLockStart_` | `uint256` | The start timestamp of the transfer lock period, 0 to disable. |
-| `transferLockEnd_`   | `uint256` | The end timestamp of the transfer lock period, 0 to disable.   |
-
-<br/>
-
-### \_\_LSP7NonTransferable_init_unchained
-
-```solidity
-function __LSP7NonTransferable_init_unchained(
-  uint256 transferLockStart_,
-  uint256 transferLockEnd_
-) internal nonpayable;
-```
-
-_Unchained initializer for the lock period._
-
-#### Parameters
-
-| Name                 |   Type    | Description                                                    |
-| -------------------- | :-------: | -------------------------------------------------------------- |
-| `transferLockStart_` | `uint256` | The start timestamp of the transfer lock period, 0 to disable. |
-| `transferLockEnd_`   | `uint256` | The end timestamp of the transfer lock period, 0 to disable.   |
-
-<br/>
-
-### \_nonTransferableCheck
-
-```solidity
-function _nonTransferableCheck(
-  address,
-  address to,
-  uint256,
-  bool,
-  bytes
-) internal nonpayable;
-```
-
-_Checks if a token transfer is allowed based on transferability status._
-
-Allows burning to address(0) even when transfers are disabled, bypassing transferability restrictions. Reverts with [`LSP7TransferDisabled`](#lsp7transferdisabled) if the token is non-transferable and the destination is not address(0).
-
-#### Parameters
-
-| Name |   Type    | Description                       |
-| ---- | :-------: | --------------------------------- |
-| ``   | `address` | -                                 |
-| `to` | `address` | The address receiving the tokens. |
-| ``   | `uint256` | -                                 |
-| ``   |  `bool`   | -                                 |
-| ``   |  `bytes`  | -                                 |
-
-<br/>
-
-### \_\_LSP7Allowlist_init
-
-```solidity
-function __LSP7Allowlist_init(
-  string name_,
-  string symbol_,
-  address newOwner_,
-  uint256 lsp4TokenType_,
-  bool isNonDivisible_
-) internal nonpayable;
-```
-
-_Initializes the LSP7Allowlist contract with base token params and allowlist._
-
-Initializes the LSP7DigitalAsset base and adds the owner and `address(0)` to the allowlist.
-
-#### Parameters
-
-| Name              |   Type    | Description                                        |
-| ----------------- | :-------: | -------------------------------------------------- |
-| `name_`           | `string`  | The name of the token.                             |
-| `symbol_`         | `string`  | The symbol of the token.                           |
-| `newOwner_`       | `address` | The owner of the contract, added to the allowlist. |
-| `lsp4TokenType_`  | `uint256` | The token type (see LSP4).                         |
-| `isNonDivisible_` |  `bool`   | Whether the token is non-divisible.                |
-
-<br/>
-
-### \_\_LSP7Allowlist_init_unchained
-
-```solidity
-function __LSP7Allowlist_init_unchained(address newOwner_) internal nonpayable;
-```
-
-_Unchained initializer for the \_allowlist._
-
-Adds the contract owner, `address(0)`, and the dead address to the \_allowlist to enable specific behaviors like minting and burning.
-
-#### Parameters
-
-| Name        |   Type    | Description                                                         |
-| ----------- | :-------: | ------------------------------------------------------------------- |
-| `newOwner_` | `address` | The address to set as the initial owner and add to the \_allowlist. |
-
-<br/>
-
 ### \_\_LSP7Mintable_init
 
 :::info
@@ -1801,6 +2312,151 @@ Sets the initial minting status.
 | Name        |  Type  | Description                                                           |
 | ----------- | :----: | --------------------------------------------------------------------- |
 | `mintable_` | `bool` | True to enable minting after deployment, false to disable it forever. |
+
+<br/>
+
+### \_\_AccessControlExtended_init
+
+```solidity
+function __AccessControlExtended_init() internal nonpayable;
+```
+
+Chained initializer that grants DEFAULT_ADMIN_ROLE to the initial owner, so they appear in enumeration (getRoleMember, rolesOf) and can administer roles from initialization.
+
+<br/>
+
+### \_\_AccessControlExtended_init_unchained
+
+```solidity
+function __AccessControlExtended_init_unchained() internal nonpayable;
+```
+
+Standalone initializer. Only grants DEFAULT_ADMIN_ROLE to the owner. Use when the LSP7 base is already initialized through another path.
+
+<br/>
+
+### \_grantRole
+
+```solidity
+function _grantRole(bytes32 role, address account) internal nonpayable;
+```
+
+Grants `role` to `account`. No-op if the account already holds the role (matching OZ behavior). Updates both forward and reverse lookups.
+
+<blockquote>
+
+**Emitted events:**
+
+- [`RoleGranted`](#rolegranted) if the role was newly granted.
+
+</blockquote>
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### \_revokeRole
+
+```solidity
+function _revokeRole(bytes32 role, address account) internal nonpayable;
+```
+
+Revokes `role` from `account`. No-op if the account does not hold the role. Auto-clears auxiliary data if any exists.
+
+<blockquote>
+
+**Emitted events:**
+
+- Emits [`RoleRevoked`](#rolerevoked) if the role was revoked.
+
+</blockquote>
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### \_checkRole
+
+:::caution Warning
+
+Overriding this function changes the behavior of the [`onlyRole`](#onlyrole) modifier.
+
+:::
+
+```solidity
+function _checkRole(bytes32 role) internal view;
+```
+
+Checks that `msg.sender` has `role`. Reverts with [`AccessControlUnauthorizedAccount`](#accesscontrolunauthorizedaccount) if the check fails.
+
+#### Parameters
+
+| Name   |   Type    | Description |
+| ------ | :-------: | ----------- |
+| `role` | `bytes32` | -           |
+
+<br/>
+
+### \_checkRole
+
+```solidity
+function _checkRole(bytes32 role, address account) internal view;
+```
+
+Checks that `account` has `role`. Reverts with [`AccessControlUnauthorizedAccount`](#accesscontrolunauthorizedaccount) if the account does not explicitly hold the role.
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+<br/>
+
+### \_hasRole
+
+```solidity
+function _hasRole(bytes32 role, address account) internal view returns (bool);
+```
+
+#### Parameters
+
+| Name      |   Type    | Description |
+| --------- | :-------: | ----------- |
+| `role`    | `bytes32` | -           |
+| `account` | `address` | -           |
+
+#### Returns
+
+| Name |  Type  | Description |
+| ---- | :----: | ----------- |
+| `0`  | `bool` | -           |
+
+<br/>
+
+### \_setRoleAdmin
+
+```solidity
+function _setRoleAdmin(bytes32 role, bytes32 adminRole) internal nonpayable;
+```
+
+#### Parameters
+
+| Name        |   Type    | Description |
+| ----------- | :-------: | ----------- |
+| `role`      | `bytes32` | -           |
+| `adminRole` | `bytes32` | -           |
 
 <br/>
 
@@ -2390,22 +3046,6 @@ Throws if the sender is not the owner.
 
 <br/>
 
-### \_transferOwnership
-
-```solidity
-function _transferOwnership(address newOwner) internal nonpayable;
-```
-
-Transfers ownership of the contract to a new account (`newOwner`). Internal function without access restriction.
-
-#### Parameters
-
-| Name       |   Type    | Description |
-| ---------- | :-------: | ----------- |
-| `newOwner` | `address` | -           |
-
-<br/>
-
 ### \_\_Context_init
 
 ```solidity
@@ -2508,38 +3148,12 @@ Returns `true` if the contract is currently initializing. See [`onlyInitializing
 
 ## Events
 
-### AllowlistChanged
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#allowlistchanged)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
-- Event signature: `AllowlistChanged(address,bool)`
-- Event topic hash: `0xbeb167143f111eef3f249e2794a5ccca6cd766f41a920e48ed7111d07ff551f6`
-
-:::
-
-```solidity
-event AllowlistChanged(address indexed _address, bool indexed added);
-```
-
-Emitted when an address is added to or removed from the allowlist.
-
-#### Parameters
-
-| Name                     |   Type    | Description                                      |
-| ------------------------ | :-------: | ------------------------------------------------ |
-| `_address` **`indexed`** | `address` | The address affected by the allowlist change.    |
-| `added` **`indexed`**    |  `bool`   | True if the address was added, false if removed. |
-
-<br/>
-
 ### DataChanged
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#datachanged)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Event signature: `DataChanged(bytes32,bytes)`
 - Event topic hash: `0xece574603820d07bc9b91f2a932baadf4628aabcb8afba49776529c14a6104b2`
 
@@ -2567,7 +3181,7 @@ Emitted when data at a specific `dataKey` was changed to a new value `dataValue`
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#initialized)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Event signature: `Initialized(uint8)`
 - Event topic hash: `0x7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498`
 
@@ -2592,7 +3206,7 @@ Triggered when the contract has been initialized or reinitialized.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#mintingstatuschanged)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Event signature: `MintingStatusChanged(bool)`
 - Event topic hash: `0x41f386d449eec03c1c3b75bbba9c18df70aa19779ff47f68eab4b6a66fb399d4`
 
@@ -2617,7 +3231,7 @@ Emitted when minting status is changed.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#operatorauthorizationchanged)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Event signature: `OperatorAuthorizationChanged(address,address,uint256,bytes)`
 - Event topic hash: `0xf772a43bfdf4729b196e3fb54a818b91a2ca6c49d10b2e16278752f9f515c25d`
 
@@ -2650,7 +3264,7 @@ Emitted when `tokenOwner` enables `operator` for `amount` tokens.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#operatorrevoked)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Event signature: `OperatorRevoked(address,address,bool,bytes)`
 - Event topic hash: `0x0ebf5762d8855cbe012d2ca42fb33a81175e17c8a8751f8859931ba453bd4167`
 
@@ -2683,7 +3297,7 @@ Emitted when `tokenOwner` disables `operator` for `amount` tokens and set its [`
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#ownershiptransferred)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Event signature: `OwnershipTransferred(address,address)`
 - Event topic hash: `0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0`
 
@@ -2705,12 +3319,169 @@ event OwnershipTransferred(
 
 <br/>
 
+### RevokableStatusChanged
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#revokablestatuschanged)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Event signature: `RevokableStatusChanged(bool)`
+- Event topic hash: `0x67e25b3c9018f015458c04997debf5769d7c1727a0918c43acfe4daf80ac7017`
+
+:::
+
+```solidity
+event RevokableStatusChanged(bool indexed enabled);
+```
+
+Emitted when revokable status is changed.
+
+#### Parameters
+
+| Name                    |  Type  | Description |
+| ----------------------- | :----: | ----------- |
+| `enabled` **`indexed`** | `bool` | -           |
+
+<br/>
+
+### RoleAdminChanged
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#roleadminchanged)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Event signature: `RoleAdminChanged(bytes32,bytes32,bytes32)`
+- Event topic hash: `0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff`
+
+:::
+
+```solidity
+event RoleAdminChanged(
+  bytes32 indexed role,
+  bytes32 indexed previousAdminRole,
+  bytes32 indexed newAdminRole
+);
+```
+
+Emitted when `newAdminRole` is set as `role`'s admin role, replacing `previousAdminRole` `DEFAULT_ADMIN_ROLE` is the starting admin for all roles, despite [`RoleAdminChanged`](#roleadminchanged) not being emitted signaling this. _Available since v3.1._
+
+#### Parameters
+
+| Name                              |   Type    | Description |
+| --------------------------------- | :-------: | ----------- |
+| `role` **`indexed`**              | `bytes32` | -           |
+| `previousAdminRole` **`indexed`** | `bytes32` | -           |
+| `newAdminRole` **`indexed`**      | `bytes32` | -           |
+
+<br/>
+
+### RoleGranted
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#rolegranted)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Event signature: `RoleGranted(bytes32,address,address)`
+- Event topic hash: `0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d`
+
+:::
+
+```solidity
+event RoleGranted(
+  bytes32 indexed role,
+  address indexed account,
+  address indexed sender
+);
+```
+
+Emitted when `account` is granted `role`. `sender` is the account that originated the contract call, an admin role bearer except when using [`AccessControl-_setupRole`](#accesscontrol-_setuprole).
+
+#### Parameters
+
+| Name                    |   Type    | Description |
+| ----------------------- | :-------: | ----------- |
+| `role` **`indexed`**    | `bytes32` | -           |
+| `account` **`indexed`** | `address` | -           |
+| `sender` **`indexed`**  | `address` | -           |
+
+<br/>
+
+### RoleRevoked
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#rolerevoked)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Event signature: `RoleRevoked(bytes32,address,address)`
+- Event topic hash: `0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b`
+
+:::
+
+```solidity
+event RoleRevoked(
+  bytes32 indexed role,
+  address indexed account,
+  address indexed sender
+);
+```
+
+Emitted when `account` is revoked `role`. `sender` is the account that originated the contract call:
+
+- if using `revokeRole`, it is the admin role bearer
+
+- if using `renounceRole`, it is the role bearer (i.e. `account`)
+
+#### Parameters
+
+| Name                    |   Type    | Description |
+| ----------------------- | :-------: | ----------- |
+| `role` **`indexed`**    | `bytes32` | -           |
+| `account` **`indexed`** | `address` | -           |
+| `sender` **`indexed`**  | `address` | -           |
+
+<br/>
+
+### TokenRevoked
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#tokenrevoked)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Event signature: `TokenRevoked(address,address,address,uint256,bytes)`
+- Event topic hash: `0xc79ed966fe53e80f30edef56e9886c915a5998e4d6657f8bce72164709670388`
+
+:::
+
+```solidity
+event TokenRevoked(
+  address indexed revoker,
+  address indexed from,
+  address indexed to,
+  uint256 amount,
+  bytes data
+);
+```
+
+Emitted when tokens are revoked from a holder.
+
+#### Parameters
+
+| Name                    |   Type    | Description |
+| ----------------------- | :-------: | ----------- |
+| `revoker` **`indexed`** | `address` | -           |
+| `from` **`indexed`**    | `address` | -           |
+| `to` **`indexed`**      | `address` | -           |
+| `amount`                | `uint256` | -           |
+| `data`                  |  `bytes`  | -           |
+
+<br/>
+
 ### Transfer
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transfer)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Event signature: `Transfer(address,address,address,uint256,bool,bytes)`
 - Event topic hash: `0x3997e418d2cef0b3b0e907b1e39605c3f7d32dbd061e82ea5b4a770d46a160a6`
 
@@ -2747,35 +3518,104 @@ Emitted when the `from` transferred successfully `amount` of tokens to `to`.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferlockperiodchanged)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
-- Event signature: `TransferLockPeriodChanged(uint256,uint256)`
-- Event topic hash: `0x938e6c55d25d181f86d200da26970f962ec97adb02dfa0452811fb9073573ebe`
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Event signature: `TransferLockPeriodChanged(bool,uint256,uint256)`
+- Event topic hash: `0x425e44dd36676a155d17433393a65b24c8fbb83d07ee2fa66bb951209797ff86`
 
 :::
 
 ```solidity
-event TransferLockPeriodChanged(uint256 indexed start, uint256 indexed end);
+event TransferLockPeriodChanged(
+  bool indexed nonTransferabilityEnabled,
+  uint256 indexed start,
+  uint256 indexed end
+);
 ```
 
 Emitted when the transfer lock period is updated.
 
 #### Parameters
 
-| Name                  |   Type    | Description                                          |
-| --------------------- | :-------: | ---------------------------------------------------- |
-| `start` **`indexed`** | `uint256` | The new start timestamp of the transfer lock period. |
-| `end` **`indexed`**   | `uint256` | The new end timestamp of the transfer lock period.   |
+| Name                                      |   Type    | Description                                                |
+| ----------------------------------------- | :-------: | ---------------------------------------------------------- |
+| `nonTransferabilityEnabled` **`indexed`** |  `bool`   | Whether the non-transferability feature is enabled or not. |
+| `start` **`indexed`**                     | `uint256` | The new start timestamp of the transfer lock period.       |
+| `end` **`indexed`**                       | `uint256` | The new end timestamp of the transfer lock period.         |
 
 <br/>
 
 ## Errors
+
+### AccessControlBadConfirmation
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#accesscontrolbadconfirmation)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Error signature: `AccessControlBadConfirmation()`
+- Error hash: `0x6697b232`
+
+:::
+
+```solidity
+error AccessControlBadConfirmation();
+```
+
+Reverts when the caller of the `renounceRole` function is not the expected one. NOTE: Do not confuse with [`AccessControlUnauthorizedAccount`](#accesscontrolunauthorizedaccount).
+
+<br/>
+
+### AccessControlCannotSetAdminForDefaultAdminRole
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#accesscontrolcannotsetadminfordefaultadminrole)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Error signature: `AccessControlCannotSetAdminForDefaultAdminRole()`
+- Error hash: `0xd0dc904b`
+
+:::
+
+```solidity
+error AccessControlCannotSetAdminForDefaultAdminRole();
+```
+
+Reverts when trying to change the admin of the `DEFAULT_ADMIN_ROLE`. The `DEFAULT_ADMIN_ROLE` is its own admin, meaning only accounts with the `DEFAULT_ADMIN_ROLE` can grant or revoke it. This hierarchy cannot be changed.
+
+<br/>
+
+### AccessControlUnauthorizedAccount
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#accesscontrolunauthorizedaccount)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Error signature: `AccessControlUnauthorizedAccount(address,bytes32)`
+- Error hash: `0xe2517d3f`
+
+:::
+
+```solidity
+error AccessControlUnauthorizedAccount(address account, bytes32 neededRole);
+```
+
+Reverts when an address attempts a role-gated action and is missing the `neededRole`.
+
+#### Parameters
+
+| Name         |   Type    | Description                            |
+| ------------ | :-------: | -------------------------------------- |
+| `account`    | `address` | The address that attempted the action. |
+| `neededRole` | `bytes32` | The role that was required.            |
+
+<br/>
 
 ### ERC725Y_DataKeysValuesEmptyArray
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#erc725y_datakeysvaluesemptyarray)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `ERC725Y_DataKeysValuesEmptyArray()`
 - Error hash: `0x97da5f95`
 
@@ -2794,7 +3634,7 @@ Reverts when one of the array parameter provided to [`setDataBatch`](#setdatabat
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#erc725y_datakeysvalueslengthmismatch)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `ERC725Y_DataKeysValuesLengthMismatch()`
 - Error hash: `0x3bcc8979`
 
@@ -2813,7 +3653,7 @@ Reverts when there is not the same number of elements in the `datakeys` and `dat
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#erc725y_msgvaluedisallowed)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `ERC725Y_MsgValueDisallowed()`
 - Error hash: `0xf36ba737`
 
@@ -2832,7 +3672,7 @@ Reverts when sending value to the [`setData`](#setdata) or [`setDataBatch`](#set
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#invalidextensionaddress)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `InvalidExtensionAddress(bytes)`
 - Error hash: `0x42bfe79f`
 
@@ -2857,7 +3697,7 @@ reverts when the bytes retrieved from the LSP17 data key is not a valid address 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#invalidfunctionselector)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `InvalidFunctionSelector(bytes)`
 - Error hash: `0xe5099ee3`
 
@@ -2882,7 +3722,7 @@ reverts when the contract is called with a function selector not valid (less tha
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp4tokennamenoteditable)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP4TokenNameNotEditable()`
 - Error hash: `0x85c169bd`
 
@@ -2901,7 +3741,7 @@ Reverts when trying to edit the data key `LSP4TokenName` after the digital asset
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp4tokensymbolnoteditable)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP4TokenSymbolNotEditable()`
 - Error hash: `0x76755b38`
 
@@ -2920,7 +3760,7 @@ Reverts when trying to edit the data key `LSP4TokenSymbol` after the digital ass
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp4tokentypenoteditable)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP4TokenTypeNotEditable()`
 - Error hash: `0x4ef6d7fb`
 
@@ -2934,68 +3774,12 @@ Reverts when trying to edit the data key `LSP4TokenType` after the digital asset
 
 <br/>
 
-### LSP7AllowListCannotRemoveReservedAddress
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7allowlistcannotremovereservedaddress)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
-- Error signature: `LSP7AllowListCannotRemoveReservedAddress(address)`
-- Error hash: `0x7bca5240`
-
-:::
-
-```solidity
-error LSP7AllowListCannotRemoveReservedAddress(address reservedAddress);
-```
-
-Error thrown when attempting to remove a reserved address from the allowlist.
-
-#### Parameters
-
-| Name              |   Type    | Description                                                            |
-| ----------------- | :-------: | ---------------------------------------------------------------------- |
-| `reservedAddress` | `address` | The address that cannot be removed (e.g., address(0) or dead address). |
-
-<br/>
-
-### LSP7AllowListInvalidIndexRange
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7allowlistinvalidindexrange)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
-- Error signature: `LSP7AllowListInvalidIndexRange(uint256,uint256,uint256)`
-- Error hash: `0xe599ce85`
-
-:::
-
-```solidity
-error LSP7AllowListInvalidIndexRange(
-  uint256 startIndex,
-  uint256 endIndex,
-  uint256 length
-);
-```
-
-Error thrown when querying the allowlist with an invalid index range.
-
-#### Parameters
-
-| Name         |   Type    | Description                          |
-| ------------ | :-------: | ------------------------------------ |
-| `startIndex` | `uint256` | The start index provided.            |
-| `endIndex`   | `uint256` | The end index provided.              |
-| `length`     | `uint256` | The current length of the allowlist. |
-
-<br/>
-
 ### LSP7AmountExceedsAuthorizedAmount
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7amountexceedsauthorizedamount)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7AmountExceedsAuthorizedAmount(address,uint256,address,uint256)`
 - Error hash: `0xf3a6b691`
 
@@ -3028,7 +3812,7 @@ reverts when `operator` of `tokenOwner` send an `amount` of tokens larger than t
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7amountexceedsbalance)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7AmountExceedsBalance(uint256,address,uint256)`
 - Error hash: `0x08d47949`
 
@@ -3059,7 +3843,7 @@ reverts when sending an `amount` of tokens larger than the current `balance` of 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7batchcallfailed)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7BatchCallFailed(uint256)`
 - Error hash: `0xb774c284`
 
@@ -3086,7 +3870,7 @@ Reverts when a batch call failed.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7cannotsendwithaddresszero)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7CannotSendWithAddressZero()`
 - Error hash: `0xd2d5ec30`
 
@@ -3111,7 +3895,7 @@ reverts when trying to:
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7cannotupdatetransferlockperiod)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7CannotUpdateTransferLockPeriod()`
 - Error hash: `0x2561c3fe`
 
@@ -3130,7 +3914,7 @@ Error thrown when attempting to update the transfer lock period after it has beg
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7cannotuseaddresszeroasoperator)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7CannotUseAddressZeroAsOperator()`
 - Error hash: `0x6355e766`
 
@@ -3149,7 +3933,7 @@ reverts when trying to set the zero address as an operator.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7cappedbalanceexceeded)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7CappedBalanceExceeded(address,uint256,uint256,uint256)`
 - Error hash: `0x8eb9dd52`
 
@@ -3182,7 +3966,7 @@ Error thrown when a transfer would cause an address's balance to exceed the toke
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7cappedsupplycannotmintovercap)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7CappedSupplyCannotMintOverCap()`
 - Error hash: `0xeacbf0d1`
 
@@ -3203,7 +3987,7 @@ Reverts when trying to mint tokens but the [`totalSupply`](#totalsupply) has rea
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7decreaseallowancenotauthorized)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7DecreaseAllowanceNotAuthorized(address,address,address)`
 - Error hash: `0x98ce2945`
 
@@ -3234,7 +4018,7 @@ Reverts when the call to decrease allowance is not authorized.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7decreasedallowancebelowzero)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7DecreasedAllowanceBelowZero()`
 - Error hash: `0x0ef76c35`
 
@@ -3253,7 +4037,7 @@ Reverts when trying to decrease an operator's allowance to more than its current
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7invalidtransferbatch)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7InvalidTransferBatch()`
 - Error hash: `0x263eee8d`
 
@@ -3272,7 +4056,7 @@ reverts when the array parameters used in [`transferBatch`](#transferbatch) have
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7invalidtransferlockperiod)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7InvalidTransferLockPeriod()`
 - Error hash: `0xd41cc2a8`
 
@@ -3291,7 +4075,7 @@ Error thrown when the transfer lock period is invalid, such as when the end time
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7mintdisabled)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7MintDisabled()`
 - Error hash: `0xe6334421`
 
@@ -3310,7 +4094,7 @@ Error thrown when attempting to mint tokens after minting has been disabled.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7notifytokenreceivercontractmissinglsp1interface)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7NotifyTokenReceiverContractMissingLSP1Interface(address)`
 - Error hash: `0xa608fbb6`
 
@@ -3337,7 +4121,7 @@ reverts if the `tokenReceiver` does not implement LSP1 when minting or transferr
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7notifytokenreceiveriseoa)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7NotifyTokenReceiverIsEOA(address)`
 - Error hash: `0x26c247f4`
 
@@ -3357,12 +4141,29 @@ reverts if the `tokenReceiver` is an EOA when minting or transferring tokens wit
 
 <br/>
 
+### LSP7RevokableFeatureDisabled
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7revokablefeaturedisabled)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
+- Error signature: `LSP7RevokableFeatureDisabled()`
+- Error hash: `0x3aeb5e9f`
+
+:::
+
+```solidity
+error LSP7RevokableFeatureDisabled();
+```
+
+<br/>
+
 ### LSP7RevokeOperatorNotAuthorized
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7revokeoperatornotauthorized)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7RevokeOperatorNotAuthorized(address,address,address)`
 - Error hash: `0x1a525b32`
 
@@ -3393,7 +4194,7 @@ Reverts when the call to revoke operator is not authorized.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7tokenalreadytransferable)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7TokenAlreadyTransferable()`
 - Error hash: `0xc99ae814`
 
@@ -3412,7 +4213,7 @@ Error thrown when attempting to make a token transferable that is already transf
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7tokencontractcannotholdvalue)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7TokenContractCannotHoldValue()`
 - Error hash: `0x388f5adc`
 
@@ -3433,7 +4234,7 @@ Error occurs when sending native tokens to the LSP7 contract without sending any
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7tokenownercannotbeoperator)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7TokenOwnerCannotBeOperator()`
 - Error hash: `0xdab75047`
 
@@ -3452,7 +4253,7 @@ reverts when trying to authorize or revoke the token's owner as an operator.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7transferdisabled)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `LSP7TransferDisabled()`
 - Error hash: `0x2077e686`
 
@@ -3471,7 +4272,7 @@ Error thrown when attempting a token transfer while transfers are disabled.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#noextensionfoundforfunctionselector)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `NoExtensionFoundForFunctionSelector(bytes4)`
 - Error hash: `0xbb370b2b`
 
@@ -3496,7 +4297,7 @@ reverts when there is no extension for the function selector being called with
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#operatorallowancecannotbeincreasedfromzero)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `OperatorAllowanceCannotBeIncreasedFromZero(address)`
 - Error hash: `0xcba6e977`
 
@@ -3521,7 +4322,7 @@ Reverts when token owner call [`increaseAllowance`](#increaseallowance) for an o
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#ownablecannotsetzeroaddressasowner)
-- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/LSP7CustomizableTokenInit.sol)
+- Solidity implementation: [`LSP7CustomizableTokenInit.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/presets/LSP7CustomizableTokenInit.sol)
 - Error signature: `OwnableCannotSetZeroAddressAsOwner()`
 - Error hash: `0x1ad8836c`
 

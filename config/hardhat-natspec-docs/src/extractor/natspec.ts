@@ -16,6 +16,27 @@ interface ExtractOptions {
   exclude: string[];
 }
 
+async function loadBuildInfo(
+  artifactsPath: string,
+  buildInfoId: string,
+  cache: Map<string, any>,
+): Promise<any | null> {
+  const cached = cache.get(buildInfoId);
+  if (cached) return cached;
+
+  const buildInfoOutputPath = path.join(artifactsPath, 'build-info', `${buildInfoId}.output.json`);
+
+  try {
+    const content = await fs.readFile(buildInfoOutputPath, 'utf-8');
+    const parsed = JSON.parse(content);
+    cache.set(buildInfoId, parsed);
+    return parsed;
+  } catch (error) {
+    console.warn(`[hardhat-natspec-docs] Could not read build-info ${buildInfoId}:`, error);
+    return null;
+  }
+}
+
 /**
  * Extract NatSpec documentation for all matching contracts.
  *
@@ -33,16 +54,22 @@ export async function extractNatSpec(
   options: ExtractOptions,
 ): Promise<ContractNatSpec[]> {
   const results: ContractNatSpec[] = [];
+  const buildInfoCache = new Map<string, any>();
+  const nodeIndexCache = new Map<string, Map<number, ContractNodeInfo>>();
 
   // Get all fully qualified contract names (project contracts only)
   const contractNames = await artifacts.getAllFullyQualifiedNames();
 
   for (const fqName of contractNames) {
     // fqName format: "sourcePath:contractName"
-    const [sourcePath, contractName] = fqName.split(':');
+    const separator = fqName.lastIndexOf(':');
+    if (separator === -1) continue;
+    const sourcePath = fqName.slice(0, separator);
+    const contractName = fqName.slice(separator + 1);
+    const filterPath = sourcePath.replace(/^project\//, '');
 
     // Check include/exclude filters against the source path
-    if (!matchesFilters(sourcePath, options.include, options.exclude)) {
+    if (!matchesFilters(filterPath, options.include, options.exclude)) {
       continue;
     }
 
@@ -50,8 +77,10 @@ export async function extractNatSpec(
       const natspec = await extractContractNatSpec(
         artifacts,
         artifactsPath,
-        sourcePath,
+        filterPath,
         contractName,
+        buildInfoCache,
+        nodeIndexCache,
       );
       if (natspec) {
         results.push(natspec);
@@ -82,6 +111,8 @@ async function extractContractNatSpec(
   artifactsPath: string,
   sourcePath: string,
   contractName: string,
+  buildInfoCache: Map<string, any>,
+  nodeIndexCache: Map<string, Map<number, ContractNodeInfo>>,
 ): Promise<ContractNatSpec | null> {
   // Read the artifact to get buildInfoId and the real source name
   const artifact = await artifacts.readArtifact(`${sourcePath}:${contractName}`);
@@ -94,19 +125,9 @@ async function extractContractNatSpec(
   // inputSourceName has the "project/" prefix that build-info uses
   const buildInfoSourceKey = artifact.inputSourceName ?? sourcePath;
 
-  // Read the build-info output file
-  const buildInfoOutputPath = path.join(
-    artifactsPath,
-    'build-info',
-    `${artifact.buildInfoId}.output.json`,
-  );
-
-  let buildInfoOutput: any;
-  try {
-    const content = await fs.readFile(buildInfoOutputPath, 'utf-8');
-    buildInfoOutput = JSON.parse(content);
-  } catch (error) {
-    console.warn(`[hardhat-natspec-docs] Could not read build-info for ${contractName}:`, error);
+  const buildInfoOutput = await loadBuildInfo(artifactsPath, artifact.buildInfoId, buildInfoCache);
+  if (!buildInfoOutput) {
+    console.warn(`[hardhat-natspec-docs] Could not read build-info for ${contractName}`);
     return null;
   }
 
@@ -126,10 +147,15 @@ async function extractContractNatSpec(
   const abi: AbiItem[] = contractOutput.abi ?? [];
 
   // ── Inheritance resolution ──────────────────────────────────
-  // Build an index of all ContractDefinition nodes by ID across all sources
+  // Build an index of all ContractDefinition nodes by ID across all sources.
+  // Reuse it for every contract that shares this build-info file.
   const allSources = buildInfoOutput?.output?.sources ?? {};
   const allContracts = buildInfoOutput?.output?.contracts ?? {};
-  const nodeIndex = buildNodeIndex(allSources);
+  let nodeIndex = nodeIndexCache.get(artifact.buildInfoId);
+  if (!nodeIndex) {
+    nodeIndex = buildNodeIndex(allSources);
+    nodeIndexCache.set(artifact.buildInfoId, nodeIndex);
+  }
 
   // Find the contract's AST node to get linearizedBaseContracts
   const contractAst = allSources[buildInfoSourceKey]?.ast;
@@ -218,12 +244,12 @@ function buildNodeIndex(allSources: Record<string, any>): Map<number, ContractNo
 function mergeDevDoc(child: DevDoc, parent: DevDoc | undefined): void {
   if (!parent) return;
 
-  // Merge top-level fields (child takes precedence)
-  if (!child.title && parent.title) child.title = parent.title;
-  if (!child.author && parent.author) child.author = parent.author;
-  if (!child.details && parent.details) child.details = parent.details;
+  // Do not inherit contract-level title/author/details. Those describe the
+  // parent contract itself (for example LSP17Extendable's fallback note) and
+  // would be shown as if they belonged to every child.
 
   // Merge methods
+  if (!child.methods) child.methods = {};
   if (parent.methods) {
     for (const [sig, parentMethod] of Object.entries(parent.methods)) {
       if (!child.methods[sig]) {
@@ -311,10 +337,10 @@ function mergeDevDoc(child: DevDoc, parent: DevDoc | undefined): void {
 function mergeUserDoc(child: UserDoc, parent: UserDoc | undefined): void {
   if (!parent) return;
 
-  // Merge top-level notice
-  if (!child.notice && parent.notice) child.notice = parent.notice;
+  // Do not inherit the parent contract notice. Method/event/error notices still merge below.
 
   // Merge methods
+  if (!child.methods) child.methods = {};
   if (parent.methods) {
     for (const [sig, parentMethod] of Object.entries(parent.methods)) {
       if (!child.methods[sig]) {

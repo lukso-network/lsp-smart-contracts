@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`LSP17ExtensionInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/LSP17ExtensionInitAbstract.sol)
+[`LSP17ExtensionInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17contractextension-contracts/contracts/LSP17ExtensionInitAbstract.sol)
 
 :::
 
@@ -28,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-17-ContractExtension**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-17-ContractExtension.md#version)
-- Solidity implementation: [`LSP17ExtensionInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/LSP17ExtensionInitAbstract.sol)
+- Solidity implementation: [`LSP17ExtensionInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17contractextension-contracts/contracts/LSP17ExtensionInitAbstract.sol)
 - Function signature: `VERSION()`
 - Function selector: `0xffa1ad74`
 
@@ -55,7 +55,7 @@ Get the version of the contract.
 :::note References
 
 - Specification details: [**LSP-17-ContractExtension**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-17-ContractExtension.md#supportsinterface)
-- Solidity implementation: [`LSP17ExtensionInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/LSP17ExtensionInitAbstract.sol)
+- Solidity implementation: [`LSP17ExtensionInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17contractextension-contracts/contracts/LSP17ExtensionInitAbstract.sol)
 - Function signature: `supportsInterface(bytes4)`
 - Function selector: `0x01ffc9a7`
 
@@ -200,7 +200,7 @@ Returns `true` if the contract is currently initializing. See [`onlyInitializing
 :::note References
 
 - Specification details: [**LSP-17-ContractExtension**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-17-ContractExtension.md#initialized)
-- Solidity implementation: [`LSP17ExtensionInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp17contractextension-contracts/contracts/LSP17ExtensionInitAbstract.sol)
+- Solidity implementation: [`LSP17ExtensionInitAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp17contractextension-contracts/contracts/LSP17ExtensionInitAbstract.sol)
 - Event signature: `Initialized(uint8)`
 - Event topic hash: `0x7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498`
 

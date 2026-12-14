@@ -12,7 +12,7 @@ import type {
 
 const linkBase = 'https://github.com/lukso-network';
 const SPECS_BASE_URL = `${linkBase}/LIPs/blob/main/LSPs`;
-const CONTRACTS_BASE_URL = `${linkBase}/lsp-smart-contracts/tree/develop/packages`;
+const CONTRACTS_BASE_URL = `${linkBase}/lsp-smart-contracts/tree/main/packages`;
 
 interface SpecsEntry {
   specsName: string;
@@ -149,22 +149,20 @@ function resolveSpecs(contractName: string): SpecsEntry | undefined {
  * Uses the contract's sourcePath (e.g. "contracts/LSP7DigitalAsset.sol")
  * to build the real link, avoiding mismatches.
  */
-function resolveContractLink(contractName: string, sourcePath: string): string {
-  // sourcePath looks like "contracts/LSP7DigitalAsset.sol"
-  // We need to derive the package from it.
+function resolveContractLink(
+  contractName: string,
+  sourcePath: string,
+  packageName?: string,
+): string {
+  const pkg = packageName || resolvePackageName(contractName);
+  if (!pkg) return '';
 
-  // Try to infer the package from sourcePath
-  // The Hardhat v3 source paths for project files are just "contracts/..."
-  // We need to map the contract name to its package.
+  const normalized = sourcePath.replace(/^project\//, '');
+  const pathPart = normalized.startsWith('contracts/')
+    ? normalized
+    : `contracts/${normalized.split('/').pop() ?? `${contractName}.sol`}`;
 
-  // First, try to determine the package from well-known patterns
-  const packageName = resolvePackageName(contractName);
-  if (packageName) {
-    const fileName = sourcePath.split('/').pop() ?? `${contractName}.sol`;
-    return `${CONTRACTS_BASE_URL}/${packageName}/${sourcePath.startsWith('contracts/') ? sourcePath : 'contracts/' + fileName}`;
-  }
-
-  return '';
+  return `${CONTRACTS_BASE_URL}/${pkg}/${pathPart}`;
 }
 
 /**
@@ -182,15 +180,19 @@ function resolvePackageName(contractName: string): string | undefined {
     IPostDeploymentModule: 'lsp23-contracts',
     KeyManagerWithExtraParams: 'lsp23-contracts',
     KeyManagerInitWithExtraParams: 'lsp23-contracts',
-    ERC20MetadataCompatibilityExtension: 'lsp17contractextension-contracts',
-    ERCTokenCallbacks: 'lsp17contractextension-contracts',
-    Extension4337: 'lsp17contractextension-contracts',
-    OnERC721ReceivedExtension: 'lsp17contractextension-contracts',
+    ERC20MetadataCompatibilityExtension: 'lsp17-contracts',
+    ERCTokenCallbacks: 'lsp17-contracts',
+    Extension4337: 'lsp17-contracts',
+    OnERC721ReceivedExtension: 'lsp17-contracts',
   };
 
   if (contractName in directMappings) {
     const pkg = directMappings[contractName];
     return pkg || undefined;
+  }
+
+  if (contractName.includes('UniversalReceiverDelegate')) {
+    return 'lsp1delegate-contracts';
   }
 
   // LSP-number based mapping
@@ -248,7 +250,7 @@ function getDisplayName(param: AbiParam, index: number): string {
  * Generate Markdown documentation for a single contract,
  * following the dodoc Squirrelly template output format.
  */
-export function generateContractMarkdown(contract: ContractNatSpec): string {
+export function generateContractMarkdown(contract: ContractNatSpec, packageName?: string): string {
   const lines: string[] = [];
   const { contractName, sourcePath, devdoc, userdoc, abi, internalMethods } = contract;
 
@@ -276,7 +278,7 @@ export function generateContractMarkdown(contract: ContractNatSpec): string {
   }
 
   // Solidity implementation info box
-  const contractLink = resolveContractLink(contractName, sourcePath);
+  const contractLink = resolveContractLink(contractName, sourcePath, packageName);
   lines.push(':::info Solidity implementation');
   lines.push('');
   lines.push(`[\`${contractName}.sol\`](${contractLink})`);
@@ -336,7 +338,9 @@ export function generateContractMarkdown(contract: ContractNatSpec): string {
     const normal = publicFunctions.filter((f) => f.type === 'function');
 
     for (const func of [...special, ...normal]) {
-      lines.push(...generateMethodSection(func, contractName, sourcePath, devdoc, userdoc));
+      lines.push(
+        ...generateMethodSection(func, contractName, sourcePath, devdoc, userdoc, packageName),
+      );
       lines.push('');
     }
   }
@@ -370,7 +374,9 @@ export function generateContractMarkdown(contract: ContractNatSpec): string {
     lines.push('');
     lines.push('');
     for (const event of events) {
-      lines.push(...generateEventSection(event, contractName, sourcePath, devdoc, userdoc));
+      lines.push(
+        ...generateEventSection(event, contractName, sourcePath, devdoc, userdoc, packageName),
+      );
       lines.push('');
     }
   }
@@ -382,7 +388,9 @@ export function generateContractMarkdown(contract: ContractNatSpec): string {
     lines.push('');
     lines.push('');
     for (const error of errors) {
-      lines.push(...generateErrorSection(error, contractName, sourcePath, devdoc, userdoc));
+      lines.push(
+        ...generateErrorSection(error, contractName, sourcePath, devdoc, userdoc, packageName),
+      );
       lines.push('');
     }
   }
@@ -697,6 +705,7 @@ function generateMethodSection(
   sourcePath: string,
   devdoc: DevDoc,
   userdoc: UserDoc,
+  packageName?: string,
 ): string[] {
   const lines: string[] = [];
   const sig = getSelectorSignature(func);
@@ -735,7 +744,7 @@ function generateMethodSection(
   const displaySig = getDisplaySignature(func);
   const selectorSig = getSelectorSignature(func);
   const specsEntry = resolveSpecs(contractName);
-  const contractLink = resolveContractLink(contractName, sourcePath);
+  const contractLink = resolveContractLink(contractName, sourcePath, packageName);
 
   lines.push(':::note References');
   lines.push('');
@@ -995,6 +1004,7 @@ function generateEventSection(
   sourcePath: string,
   devdoc: DevDoc,
   userdoc: UserDoc,
+  packageName?: string,
 ): string[] {
   const lines: string[] = [];
   const sig = getSelectorSignature(event);
@@ -1007,7 +1017,7 @@ function generateEventSection(
 
   // :::note References
   const specsEntry = resolveSpecs(contractName);
-  const contractLink = resolveContractLink(contractName, sourcePath);
+  const contractLink = resolveContractLink(contractName, sourcePath, packageName);
 
   lines.push('');
   lines.push(':::note References');
@@ -1079,6 +1089,7 @@ function generateErrorSection(
   sourcePath: string,
   devdoc: DevDoc,
   userdoc: UserDoc,
+  packageName?: string,
 ): string[] {
   const lines: string[] = [];
   const sig = getSelectorSignature(error);
@@ -1095,7 +1106,7 @@ function generateErrorSection(
 
   // :::note References
   const specsEntry = resolveSpecs(contractName);
-  const contractLink = resolveContractLink(contractName, sourcePath);
+  const contractLink = resolveContractLink(contractName, sourcePath, packageName);
 
   lines.push('');
   lines.push(':::note References');

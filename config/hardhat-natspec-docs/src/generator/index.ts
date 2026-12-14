@@ -3,7 +3,7 @@ export { generateContractMarkdown, generateIndexMarkdown } from './markdown.js';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import type { ContractNatSpec } from '../extractor/types.js';
-import { generateContractMarkdown, generateIndexMarkdown } from './markdown.js';
+import { generateContractMarkdown } from './markdown.js';
 
 /**
  * Write all documentation to output directory, splitting into
@@ -15,6 +15,7 @@ export async function writeDocumentation(
   contracts: ContractNatSpec[],
   outputDir: string,
   libraries: string[],
+  packageName?: string,
 ): Promise<void> {
   // Clean and recreate output directory to remove stale files
   await fs.rm(outputDir, { recursive: true, force: true });
@@ -30,7 +31,7 @@ export async function writeDocumentation(
 
   // Generate and write each contract into the right subdirectory
   for (const contract of contracts) {
-    const content = generateContractMarkdown(contract);
+    const content = generateContractMarkdown(contract, packageName);
     const fileName = `${contract.contractName}.md`;
 
     if (librarySet.has(contract.contractName)) {

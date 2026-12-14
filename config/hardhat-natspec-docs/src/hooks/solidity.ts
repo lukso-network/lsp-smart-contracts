@@ -1,3 +1,4 @@
+import * as path from 'path';
 import type { SolidityHooks } from 'hardhat/types/hooks';
 import type { HardhatRuntimeEnvironment } from 'hardhat/types/hre';
 
@@ -17,29 +18,26 @@ export default solidityHooks;
  */
 export async function generateDocsIfEnabled(hre: HardhatRuntimeEnvironment): Promise<void> {
   const config = hre.config.natspecDocs;
-  
+
   if (!config.runOnCompile) {
     return;
   }
-  
+
   console.log('[hardhat-natspec-docs] Generating documentation (runOnCompile enabled)...');
-  
+
   // Dynamic import to avoid circular dependencies
   const { extractNatSpec } = await import('../extractor/index.js');
   const { writeDocumentation } = await import('../generator/index.js');
-  
+
   const artifactsPath = hre.config.paths.artifacts;
-  
-  const contracts = await extractNatSpec(
-    hre.artifacts,
-    artifactsPath,
-    {
-      include: config.include,
-      exclude: config.exclude,
-    },
-  );
-  
+
+  const contracts = await extractNatSpec(hre.artifacts, artifactsPath, {
+    include: config.include,
+    exclude: config.exclude,
+  });
+
   if (contracts.length > 0) {
-    await writeDocumentation(contracts, config.outputDir, config.libraries);
+    const packageName = path.basename(hre.config.paths.root);
+    await writeDocumentation(contracts, config.outputDir, config.libraries, packageName);
   }
 }

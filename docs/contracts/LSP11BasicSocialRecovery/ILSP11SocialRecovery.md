@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+[`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 
 :::
 
@@ -28,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#addguardian)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `addGuardian(address,address)`
 - Function selector: `0xc6845210`
 
@@ -56,7 +56,7 @@ This function allows the account holder to add a new guardian to their account. 
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#cancelrecoveryprocess)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `cancelRecoveryProcess(address)`
 - Function selector: `0x1ce59666`
 
@@ -83,7 +83,7 @@ This function allows the account holder to cancel the ongoing recovery process b
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#committorecover)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `commitToRecover(address,address,bytes32)`
 - Function selector: `0xa9e3b276`
 
@@ -116,7 +116,7 @@ This function allows an address to commit a secret hash for the recovery process
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#getcommitmentinfoof)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `getCommitmentInfoOf(address,uint256,address)`
 - Function selector: `0x6289a163`
 
@@ -154,7 +154,7 @@ _Get the commitment associated with an address for recovery for a specific accou
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#getfirstrecoverytimestampof)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `getFirstRecoveryTimestampOf(address,uint256)`
 - Function selector: `0x88095527`
 
@@ -189,7 +189,7 @@ _Get the timestamp of the first recovery timestamp of the vote for a specific ac
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#getguardiansof)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `getGuardiansOf(address)`
 - Function selector: `0x8ca4aaaf`
 
@@ -220,7 +220,7 @@ _Get the array of addresses representing guardians associated with an account._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#getguardiansthresholdof)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `getGuardiansThresholdOf(address)`
 - Function selector: `0xdbd119bd`
 
@@ -253,7 +253,7 @@ _Get the guardian threshold for a specific account._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#getrecoverycounterof)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `getRecoveryCounterOf(address)`
 - Function selector: `0xcee79d45`
 
@@ -284,7 +284,7 @@ _Get the successful recovery counter for a specific account._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#getrecoverydelayof)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `getRecoveryDelayOf(address)`
 - Function selector: `0x02543bff`
 
@@ -315,7 +315,7 @@ _Get the recovery delay associated with a specific account._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#getsecrethashof)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `getSecretHashOf(address)`
 - Function selector: `0x06fe1738`
 
@@ -346,7 +346,7 @@ _Get the secret hash associated with a specific account._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#getvotedaddressbyguardian)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `getVotedAddressByGuardian(address,uint256,address)`
 - Function selector: `0x506d1a0f`
 
@@ -383,7 +383,7 @@ _Get the address voted for recovery by a guardian for a specific account and rec
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#getvotesofguardianvotedaddress)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `getVotesOfGuardianVotedAddress(address,uint256,address)`
 - Function selector: `0xa65068b6`
 
@@ -420,7 +420,7 @@ _Get the number of votes an address has received from guardians for a specific a
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#hasreachedthreshold)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `hasReachedThreshold(address,uint256,address)`
 - Function selector: `0xd617b890`
 
@@ -459,7 +459,7 @@ This function evaluates if the number of votes from guardians for a specific vot
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#isguardianof)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `isGuardianOf(address,address)`
 - Function selector: `0x769e54df`
 
@@ -494,7 +494,7 @@ _Check if an address is a guardian for a specific account._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#recoveraccess)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `recoverAccess(address,address,bytes32,bytes32,bytes)`
 - Function selector: `0xf3b3c785`
 
@@ -537,7 +537,7 @@ This function initiates the account recovery process and executes the provided c
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#removeguardian)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `removeGuardian(address,address)`
 - Function selector: `0x9b27a90e`
 
@@ -568,7 +568,7 @@ This function allows the account holder to remove an existing guardian from thei
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#setguardiansthreshold)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `setGuardiansThreshold(address,uint256)`
 - Function selector: `0x639cea19`
 
@@ -599,7 +599,7 @@ This function allows the account holder to set the guardian threshold for their 
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#setrecoverydelay)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `setRecoveryDelay(address,uint256)`
 - Function selector: `0xa219b404`
 
@@ -630,7 +630,7 @@ This function allows the account to set a new recovery delay for their account. 
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#setrecoverysecrethash)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `setRecoverySecretHash(address,bytes32)`
 - Function selector: `0x78f84ebd`
 
@@ -661,7 +661,7 @@ This function allows the account holder to set a new recovery secret hash for th
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#voteforrecovery)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Function signature: `voteForRecovery(address,address,address)`
 - Function selector: `0xfa04a7f1`
 
@@ -696,7 +696,7 @@ This function allows a guardian to vote for an address to be recovered in a reco
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#guardianadded)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Event signature: `GuardianAdded(address,address)`
 - Event topic hash: `0xbc3292102fa77e083913064b282926717cdfaede4d35f553d66366c0a3da755a`
 
@@ -722,7 +722,7 @@ _Event emitted when a guardian is added for an account._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#guardianremoved)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Event signature: `GuardianRemoved(address,address)`
 - Event topic hash: `0xee943cdb81826d5909c559c6b1ae6908fcaf2dbc16c4b730346736b486283e8b`
 
@@ -748,7 +748,7 @@ _Event emitted when a guardian is removed for an account._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#guardianvotedfor)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Event signature: `GuardianVotedFor(address,uint256,address,address)`
 - Event topic hash: `0x6e8b2d5fb446171938316212bee6fc889dccfacfdb73d7ffbfb4d5f784c90b99`
 
@@ -781,7 +781,7 @@ _Event emitted when a guardian votes for an address to be recovered._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#guardiansthresholdchanged)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Event signature: `GuardiansThresholdChanged(address,uint256)`
 - Event topic hash: `0x996d956afb7500c4fb0d329508832321c79e3f8fbee914c7e3cf1700053b4b39`
 
@@ -810,7 +810,7 @@ _Event emitted when the guardian threshold for an account is changed._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#recoverycancelled)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Event signature: `RecoveryCancelled(address,uint256)`
 - Event topic hash: `0x500ec1d4b692d3c788bfd78a898de379cfd93ab8177575efc7593f87bd051a07`
 
@@ -839,7 +839,7 @@ _Event emitted when a recovery process is cancelled for an account._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#recoverydelaychanged)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Event signature: `RecoveryDelayChanged(address,uint256)`
 - Event topic hash: `0xdc9e5e7eb38f77984d9a899bfdc7ca9e531f85f450602723e2adb9a37cebf4bc`
 
@@ -868,7 +868,7 @@ _Event emitted when the recovery delay associated with an account is changed._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#recoveryprocesssuccessful)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Event signature: `RecoveryProcessSuccessful(address,uint256,address,bytes)`
 - Event topic hash: `0x813cb1764d0ee698a363ee823a078c5d80bef414205b6d280820336972cf6d99`
 
@@ -901,7 +901,7 @@ _Event emitted when a recovery process is successful for an account._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#secrethashchanged)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Event signature: `SecretHashChanged(address,bytes32)`
 - Event topic hash: `0xf1d777ea951a50389c566bd715dcc9fb133ff06f077278fde63b3c6d544580a2`
 
@@ -927,7 +927,7 @@ _Event emitted when the secret hash associated with an account is changed._
 :::note References
 
 - Specification details: [**LSP-11-BasicSocialRecovery**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-11-BasicSocialRecovery.md#secrethashcommitted)
-- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
+- Solidity implementation: [`ILSP11SocialRecovery.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp11-contracts/contracts/ILSP11SocialRecovery.sol)
 - Event signature: `SecretHashCommitted(address,uint256,address,bytes32)`
 - Event topic hash: `0x896d444743de428958414d9a86fad106a57cb372ee349d27b86fe2d51622209c`
 

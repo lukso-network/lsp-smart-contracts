@@ -1,7 +1,7 @@
 <!-- This file is auto-generated. Do not edit! -->
 <!-- Check `@lukso-network/lsp-smart-contracts/CONTRIBUTING.md#solidity-code-comments` for more information. -->
 
-# LSP7NonTransferable
+# LSP7MusicNDTAbstract
 
 :::info Standard Specifications
 
@@ -10,72 +10,25 @@
 :::
 :::info Solidity implementation
 
-[`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+[`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 
 :::
 
-> LSP7NonTransferableAbstract
+> LSP7MusicNDTAbstract
 
-Abstract contract implementing non-transferable LSP7 token functionality with transfer lock periods and allowlist support.
+LSP33 music carrier for an LSP7 Music NDT (Non-Divisible Token): a track token whose supply consists of multiple units, combined with LSP34 minting-rights delegation. Unlike an LSP8 collection, where every item is a unique `tokenId`, the units of one LSP7 Music NDT are interchangeable. The `isNonDivisible_` constructor argument is forwarded unchanged to `LSP7DigitalAsset`; deploy with `isNonDivisible_ = true` (`decimals()` = 0) so that each unit is a whole, non-divisible token. The contract sets the `SupportedStandards:LSP33MusicNFT` marker at construction and exposes a `mint` function that honours LSP34: in addition to the ERC173 `owner()`, minting is allowed by the address resolved from `LSP34OwnershipSource` when it has been set. Everything else — ownership transfer, renouncement, and ERC725Y access control for `setData` — follows the standard LSP7 / ERC725Y rules as required by LSP34.
 
 ## Public Methods
 
 Public methods are accessible externally from users, allowing interaction with this function from dApps or other smart contracts.
 When marked as 'public', a method can be called both externally and internally, on the other hand, when marked as 'external', a method can only be called externally.
 
-### constructor
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#constructor)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-
-:::
-
-```solidity
-constructor(
-  string name_,
-  string symbol_,
-  address newOwner_,
-  uint256 lsp4TokenType_,
-  bool isNonDivisible_,
-  uint256 transferLockStart_,
-  uint256 transferLockEnd_
-);
-```
-
-_Deploying a `LSP7NonTransferable` token contract._
-
-Adds the contract owner, `address(0)`, and the dead address to the allowlist to enable specific behaviors like minting and burning.
-
-<blockquote>
-
-**Requirements:**
-
-- `initialOwner` CANNOT be the zero address.
-
-</blockquote>
-
-#### Parameters
-
-| Name                 |   Type    | Description                                                                                          |
-| -------------------- | :-------: | ---------------------------------------------------------------------------------------------------- |
-| `name_`              | `string`  | The name of the token.                                                                               |
-| `symbol_`            | `string`  | The symbol of the token.                                                                             |
-| `newOwner_`          | `address` | The owner of the token contract.                                                                     |
-| `lsp4TokenType_`     | `uint256` | The type of token this digital asset contract represents (`0` = Token, `1` = NFT, `2` = Collection). |
-| `isNonDivisible_`    |  `bool`   | Specify if the LSP7 token is a fungible or non-fungible token.                                       |
-| `transferLockStart_` | `uint256` | The start timestamp of the transfer lock period, 0 to disable.                                       |
-| `transferLockEnd_`   | `uint256` | The end timestamp of the transfer lock period, 0 to disable.                                         |
-
-<br/>
-
 ### fallback
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#fallback)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 
 :::
 
@@ -90,7 +43,7 @@ fallback(bytes calldata callData) external payable returns (bytes memory);
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#receive)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 
 :::
 
@@ -100,47 +53,12 @@ receive() external payable;
 
 <br/>
 
-### addToAllowlist
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#addtoallowlist)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Function signature: `addToAllowlist(address)`
-- Function selector: `0xf8e86ece`
-
-:::
-
-```solidity
-function addToAllowlist(address _address) external nonpayable;
-```
-
-_Adds an address to the allowlist, enabling it to bypass specific restrictions (e.g., transfer locks)._
-
-Can only be called by the contract owner.
-
-<blockquote>
-
-**Emitted events:**
-
-- [`AllowlistChanged`](#allowlistchanged) event with added set to true.
-
-</blockquote>
-
-#### Parameters
-
-| Name       |   Type    | Description                          |
-| ---------- | :-------: | ------------------------------------ |
-| `_address` | `address` | The address to add to the allowlist. |
-
-<br/>
-
 ### authorizeOperator
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#authorizeoperator)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `authorizeOperator(address,uint256,bytes)`
 - Function selector: `0xb49506fd`
 
@@ -193,7 +111,7 @@ Sets an `amount` of tokens that an `operator` has access from the caller's balan
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#authorizedamountfor)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `authorizedAmountFor(address,address)`
 - Function selector: `0x65aeaa95`
 
@@ -234,7 +152,7 @@ Get the amount of tokens `operator` address has access to from `tokenOwner`. Ope
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#balanceof)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `balanceOf(address)`
 - Function selector: `0x70a08231`
 
@@ -265,7 +183,7 @@ Get the number of tokens owned by `tokenOwner`. If the token is divisible (the [
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#batchcalls)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `batchCalls(bytes[])`
 - Function selector: `0x6963d438`
 
@@ -304,7 +222,7 @@ Allows a caller to batch different function calls in one call. Perform a `delega
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#decimals)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `decimals()`
 - Function selector: `0x313ce567`
 
@@ -329,7 +247,7 @@ Returns the number of decimals used to get its user representation. If the asset
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#decreaseallowance)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `decreaseAllowance(address,address,uint256,bytes)`
 - Function selector: `0x78381670`
 
@@ -383,78 +301,12 @@ Atomically decreases the allowance granted to `operator` by the caller. This is 
 
 <br/>
 
-### getAllowlistedAddressesByIndex
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getallowlistedaddressesbyindex)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Function signature: `getAllowlistedAddressesByIndex(uint256,uint256)`
-- Function selector: `0x122a6b18`
-
-:::
-
-:::info
-
-To get all the items in the array call `getAllowlistedAddressesLength()` to get the array length (e.g. `allowlistedAddressesLength`) and then call `getAllowlistedAddressesByIndex(0, allowlistedAddressesLength)`
-
-:::
-
-```solidity
-function getAllowlistedAddressesByIndex(
-  uint256 startIndex,
-  uint256 endIndex
-) external view returns (address[]);
-```
-
-_Get the list of addresses in the allowlist within a specified range._
-
-#### Parameters
-
-| Name         |   Type    | Description                               |
-| ------------ | :-------: | ----------------------------------------- |
-| `startIndex` | `uint256` | The start index of the range (inclusive). |
-| `endIndex`   | `uint256` | The end index of the range (exclusive).   |
-
-#### Returns
-
-| Name |    Type     | Description                             |
-| ---- | :---------: | --------------------------------------- |
-| `0`  | `address[]` | An array of addresses in the allowlist. |
-
-<br/>
-
-### getAllowlistedAddressesLength
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getallowlistedaddresseslength)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Function signature: `getAllowlistedAddressesLength()`
-- Function selector: `0xc7abf7e2`
-
-:::
-
-```solidity
-function getAllowlistedAddressesLength() external view returns (uint256);
-```
-
-_Get the number of addresses in the allowlist._
-
-#### Returns
-
-| Name |   Type    | Description                               |
-| ---- | :-------: | ----------------------------------------- |
-| `0`  | `uint256` | The number of addresses in the allowlist. |
-
-<br/>
-
 ### getData
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getdata)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `getData(bytes32)`
 - Function selector: `0x54f6127f`
 
@@ -487,7 +339,7 @@ Get in the ERC725Y storage the bytes data stored at a specific data key `dataKey
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getdatabatch)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `getDataBatch(bytes32[])`
 - Function selector: `0xdedff9c6`
 
@@ -522,7 +374,7 @@ Get in the ERC725Y storage the bytes data stored at multiple data keys `dataKeys
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#getoperatorsof)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `getOperatorsOf(address)`
 - Function selector: `0xd72fc29a`
 
@@ -553,7 +405,7 @@ Returns all `operator` addresses that are allowed to transfer or burn on behalf 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#increaseallowance)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `increaseAllowance(address,uint256,bytes)`
 - Function selector: `0x2bc1da82`
 
@@ -604,82 +456,38 @@ Atomically increases the allowance granted to `operator` by the caller. This is 
 
 <br/>
 
-### isAllowlisted
+### mint
 
 :::note References
 
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#isallowlisted)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Function signature: `isAllowlisted(address)`
-- Function selector: `0x05a3b809`
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#mint)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
+- Function signature: `mint(address,uint256,bool,bytes)`
+- Function selector: `0x7580d920`
 
 :::
 
 ```solidity
-function isAllowlisted(address _address) external view returns (bool);
+function mint(
+  address to,
+  uint256 amount,
+  bool force,
+  bytes data
+) external nonpayable;
 ```
 
-_Checks if an address is in the allowlist._
+_Mint `amount` tokens to `to`._
+
+Authorisation follows LSP34: callable by the contract's own ERC173 `owner()` or, when `LSP34OwnershipSource` is set, by the address resolved from that source.
 
 #### Parameters
 
-| Name       |   Type    | Description           |
-| ---------- | :-------: | --------------------- |
-| `_address` | `address` | The address to check. |
-
-#### Returns
-
-| Name |  Type  | Description                                               |
-| ---- | :----: | --------------------------------------------------------- |
-| `0`  | `bool` | True if the address is in the allowlist, false otherwise. |
-
-<br/>
-
-### isTransferable
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#istransferable)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Function signature: `isTransferable()`
-- Function selector: `0x2121dc75`
-
-:::
-
-```solidity
-function isTransferable() external view returns (bool);
-```
-
-_Checks if the token is currently transferable._
-
-Returns true if the token is transferable (based on the lock period). Note that transfers from allowlisted addresses and burning (transfers to address(0)) is always allowed, regardless of transferability status.
-
-#### Returns
-
-| Name |  Type  | Description                                                                 |
-| ---- | :----: | --------------------------------------------------------------------------- |
-| `0`  | `bool` | A `true` or `false` boolean indicating if the token is transferable or not. |
-
-<br/>
-
-### makeTransferable
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#maketransferable)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Function signature: `makeTransferable()`
-- Function selector: `0x696fd68c`
-
-:::
-
-```solidity
-function makeTransferable() external nonpayable;
-```
-
-_Removes all transfer lock periods, enabling token transfers for non-allowlisted addresses._
-
-Can only be called by the contract owner. Sets both lock periods to 0.
+| Name     |   Type    | Description |
+| -------- | :-------: | ----------- |
+| `to`     | `address` | -           |
+| `amount` | `uint256` | -           |
+| `force`  |  `bool`   | -           |
+| `data`   |  `bytes`  | -           |
 
 <br/>
 
@@ -688,7 +496,7 @@ Can only be called by the contract owner. Sets both lock periods to 0.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#owner)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `owner()`
 - Function selector: `0x8da5cb5b`
 
@@ -708,47 +516,12 @@ Returns the address of the current owner.
 
 <br/>
 
-### removeFromAllowlist
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#removefromallowlist)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Function signature: `removeFromAllowlist(address)`
-- Function selector: `0x5da93d7e`
-
-:::
-
-```solidity
-function removeFromAllowlist(address _address) external nonpayable;
-```
-
-_Removes an address from the allowlist, subjecting it to standard restrictions._
-
-Can only be called by the contract owner.
-
-<blockquote>
-
-**Emitted events:**
-
-- [`AllowlistChanged`](#allowlistchanged) event with added set to false.
-
-</blockquote>
-
-#### Parameters
-
-| Name       |   Type    | Description                               |
-| ---------- | :-------: | ----------------------------------------- |
-| `_address` | `address` | The address to remove from the allowlist. |
-
-<br/>
-
 ### renounceOwnership
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#renounceownership)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `renounceOwnership()`
 - Function selector: `0x715018a6`
 
@@ -767,7 +540,7 @@ Leaves the contract without owner. It will not be possible to call `onlyOwner` f
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#revokeoperator)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `revokeOperator(address,address,bool,bytes)`
 - Function selector: `0x30d0dc37`
 
@@ -817,7 +590,7 @@ Enables `tokenOwner` to remove `operator` for its tokens, disallowing it to send
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#setdata)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `setData(bytes32,bytes)`
 - Function selector: `0x7f23690c`
 
@@ -867,7 +640,7 @@ Sets a single bytes value `dataValue` in the ERC725Y storage for a specific data
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#setdatabatch)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `setDataBatch(bytes32[],bytes[])`
 - Function selector: `0x97902421`
 
@@ -917,7 +690,7 @@ Batch data setting function that behaves the same as [`setData`](#setdata) but a
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#supportsinterface)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `supportsInterface(bytes4)`
 - Function selector: `0x01ffc9a7`
 
@@ -948,7 +721,7 @@ See [`IERC165-supportsInterface`](#ierc165-supportsinterface).
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#totalsupply)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `totalSupply()`
 - Function selector: `0x18160ddd`
 
@@ -973,7 +746,7 @@ Returns the number of existing tokens that have been minted in this contract.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transfer)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `transfer(address,address,uint256,bool,bytes)`
 - Function selector: `0x760d9bba`
 
@@ -1047,7 +820,7 @@ Transfers an `amount` of tokens from the `from` address to the `to` address and 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferbatch)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `transferBatch(address[],address[],uint256[],bool[],bytes[])`
 - Function selector: `0x2d7667c9`
 
@@ -1103,62 +876,12 @@ Same as [`transfer(...)`](#`transfer) but transfer multiple tokens based on the 
 
 <br/>
 
-### transferLockEnd
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferlockend)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Function signature: `transferLockEnd()`
-- Function selector: `0x8fb05730`
-
-:::
-
-```solidity
-function transferLockEnd() external view returns (uint256);
-```
-
-_The end timestamp of the transfer lock period, at which point the token becomes transferable again._
-
-#### Returns
-
-| Name |   Type    | Description |
-| ---- | :-------: | ----------- |
-| `0`  | `uint256` | -           |
-
-<br/>
-
-### transferLockStart
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferlockstart)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Function signature: `transferLockStart()`
-- Function selector: `0xe6fc6098`
-
-:::
-
-```solidity
-function transferLockStart() external view returns (uint256);
-```
-
-_The start timestamp of the transfer lock period, at which point the token becomes non-transferable._
-
-#### Returns
-
-| Name |   Type    | Description |
-| ---- | :-------: | ----------- |
-| `0`  | `uint256` | -           |
-
-<br/>
-
 ### transferOwnership
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferownership)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Function signature: `transferOwnership(address)`
 - Function selector: `0xf2fde38b`
 
@@ -1178,104 +901,29 @@ Transfers ownership of the contract to a new account (`newOwner`). Can only be c
 
 <br/>
 
-### updateTransferLockPeriod
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#updatetransferlockperiod)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Function signature: `updateTransferLockPeriod(uint256,uint256)`
-- Function selector: `0x45e14c46`
-
-:::
-
-```solidity
-function updateTransferLockPeriod(
-  uint256 newTransferLockStart,
-  uint256 newTransferLockEnd
-) external nonpayable;
-```
-
-\*Updates the transfer lock period with new start and end timestamps.
-
-- When `transferLockStart` is 0 and `transferLockEnd` is set to a non-zero value, it means no start time is set. The token is non-transferable immediately until `transferLockEnd`.
-
-- When `transferLockStart` is set to a value and `transferLockEnd` is 0, it means the tokens becomes non-transferable at a certain point in time and indefinitely (no end time).
-
-- To make the token always non-transferable, set `transferLockStart` to 0 and `transferLockEnd` to type(uint256).max.
-
-- To disable completely the non-transferable feature (= make the token always transferable), set both `transferLockStart` and `transferLockEnd` to 0.\*
-
-Can only be called by the contract owner. Reverts if the current lock period has already started or ended.
-
-#### Parameters
-
-| Name                   |   Type    | Description                                           |
-| ---------------------- | :-------: | ----------------------------------------------------- |
-| `newTransferLockStart` | `uint256` | The new start timestamp for the transfer lock period. |
-| `newTransferLockEnd`   | `uint256` | The new end timestamp for the transfer lock period.   |
-
-<br/>
-
 ## Internal Methods
 
 Any method labeled as `internal` serves as utility function within the contract. They can be used when writing solidity contracts that inherit from this contract. These methods can be extended or modified by overriding their internal behavior to suit specific needs.
 
 Internal functions cannot be called externally, whether from other smart contracts, dApp interfaces, or backend services. Their restricted accessibility ensures that they remain exclusively available within the context of the current contract, promoting controlled and encapsulated usage of these internal utilities.
 
-### \_nonTransferableCheck
+### \_resolveLSP34Minter
 
 ```solidity
-function _nonTransferableCheck(
-  address,
-  address to,
-  uint256,
-  bool,
-  bytes
-) internal nonpayable;
+function _resolveLSP34Minter() internal view returns (address);
 ```
 
-_Checks if a token transfer is allowed based on transferability status._
+Returns the address authorised to mint via `LSP34OwnershipSource`. The value is the packed LSP2 `(address,bytes32)` tuple `abi.encodePacked(address sourceContract, bytes32 tokenId)`: exactly 52 bytes, `sourceContract` in bytes 0..19 and `tokenId` in bytes 20..51. Returns `address(0)` when the source is unset or its value is not exactly 52 bytes long (e.g. the 64-byte `abi.encode` form). Reverts, granting no minting rights, when the source query reverts (e.g. burned or nonexistent `tokenId`, source without code). `mint` only calls this for callers other than `owner()`. Resolution rules per LSP34:
 
-Allows burning to address(0) even when transfers are disabled, bypassing transferability restrictions. Reverts with [`LSP7TransferDisabled`](#lsp7transferdisabled) if the token is non-transferable and the destination is not address(0).
+- If `tokenId != bytes32(0)`, query `tokenOwnerOf(tokenId)` on the source.
 
-#### Parameters
+- If `tokenId == bytes32(0)`, query `owner()` on the source.
 
-| Name |   Type    | Description                       |
-| ---- | :-------: | --------------------------------- |
-| ``   | `address` | -                                 |
-| `to` | `address` | The address receiving the tokens. |
-| ``   | `uint256` | -                                 |
-| ``   |  `bool`   | -                                 |
-| ``   |  `bytes`  | -                                 |
+#### Returns
 
-<br/>
-
-### \_beforeTokenTransfer
-
-```solidity
-function _beforeTokenTransfer(
-  address from,
-  address to,
-  uint256 amount,
-  bool force,
-  bytes data
-) internal nonpayable;
-```
-
-_Hook called before a token transfer to enforce transfer restrictions._
-
-Bypasses transfer restrictions for addresses in the allowlist, allowing them to transfer tokens even when [`isTransferable`](#istransferable) returns false. For non-allowlisted addresses, applies non-transferable checks.
-
-#### Parameters
-
-| Name     |   Type    | Description                                                          |
-| -------- | :-------: | -------------------------------------------------------------------- |
-| `from`   | `address` | The address sending the tokens.                                      |
-| `to`     | `address` | The address receiving the tokens.                                    |
-| `amount` | `uint256` | The amount of tokens being transferred.                              |
-| `force`  |  `bool`   | Whether to force the transfer (passed to \_nonTransferableCheck).    |
-| `data`   |  `bytes`  | Additional data for the transfer (passed to \_nonTransferableCheck). |
+| Name |   Type    | Description |
+| ---- | :-------: | ----------- |
+| `0`  | `address` | -           |
 
 <br/>
 
@@ -1618,6 +1266,32 @@ Transfers `amount` of tokens from `from` to `to`. Alternatively mints or burns i
 
 <br/>
 
+### \_beforeTokenTransfer
+
+```solidity
+function _beforeTokenTransfer(
+  address from,
+  address to,
+  uint256 amount,
+  bool force,
+  bytes data
+) internal nonpayable;
+```
+
+Hook that is called before any token transfer, including minting and burning. Allows to run custom logic before updating balances and notifying sender/recipient by overriding this function.
+
+#### Parameters
+
+| Name     |   Type    | Description                                                                                         |
+| -------- | :-------: | --------------------------------------------------------------------------------------------------- |
+| `from`   | `address` | The sender address                                                                                  |
+| `to`     | `address` | The recipient address                                                                               |
+| `amount` | `uint256` | The amount of token to transfer                                                                     |
+| `force`  |  `bool`   | A boolean that describe if transfer to a `to` address that does not support LSP1 is allowed or not. |
+| `data`   |  `bytes`  | The data sent alongside the transfer                                                                |
+
+<br/>
+
 ### \_afterTokenTransfer
 
 ```solidity
@@ -1868,38 +1542,12 @@ function _contextSuffixLength() internal view returns (uint256);
 
 ## Events
 
-### AllowlistChanged
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#allowlistchanged)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Event signature: `AllowlistChanged(address,bool)`
-- Event topic hash: `0xbeb167143f111eef3f249e2794a5ccca6cd766f41a920e48ed7111d07ff551f6`
-
-:::
-
-```solidity
-event AllowlistChanged(address indexed _address, bool indexed added);
-```
-
-Emitted when an address is added to or removed from the allowlist.
-
-#### Parameters
-
-| Name                     |   Type    | Description                                      |
-| ------------------------ | :-------: | ------------------------------------------------ |
-| `_address` **`indexed`** | `address` | The address affected by the allowlist change.    |
-| `added` **`indexed`**    |  `bool`   | True if the address was added, false if removed. |
-
-<br/>
-
 ### DataChanged
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#datachanged)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Event signature: `DataChanged(bytes32,bytes)`
 - Event topic hash: `0xece574603820d07bc9b91f2a932baadf4628aabcb8afba49776529c14a6104b2`
 
@@ -1927,7 +1575,7 @@ Emitted when data at a specific `dataKey` was changed to a new value `dataValue`
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#operatorauthorizationchanged)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Event signature: `OperatorAuthorizationChanged(address,address,uint256,bytes)`
 - Event topic hash: `0xf772a43bfdf4729b196e3fb54a818b91a2ca6c49d10b2e16278752f9f515c25d`
 
@@ -1960,7 +1608,7 @@ Emitted when `tokenOwner` enables `operator` for `amount` tokens.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#operatorrevoked)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Event signature: `OperatorRevoked(address,address,bool,bytes)`
 - Event topic hash: `0x0ebf5762d8855cbe012d2ca42fb33a81175e17c8a8751f8859931ba453bd4167`
 
@@ -1993,7 +1641,7 @@ Emitted when `tokenOwner` disables `operator` for `amount` tokens and set its [`
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#ownershiptransferred)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Event signature: `OwnershipTransferred(address,address)`
 - Event topic hash: `0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0`
 
@@ -2020,7 +1668,7 @@ event OwnershipTransferred(
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transfer)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Event signature: `Transfer(address,address,address,uint256,bool,bytes)`
 - Event topic hash: `0x3997e418d2cef0b3b0e907b1e39605c3f7d32dbd061e82ea5b4a770d46a160a6`
 
@@ -2052,32 +1700,6 @@ Emitted when the `from` transferred successfully `amount` of tokens to `to`.
 
 <br/>
 
-### TransferLockPeriodChanged
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#transferlockperiodchanged)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Event signature: `TransferLockPeriodChanged(uint256,uint256)`
-- Event topic hash: `0x938e6c55d25d181f86d200da26970f962ec97adb02dfa0452811fb9073573ebe`
-
-:::
-
-```solidity
-event TransferLockPeriodChanged(uint256 indexed start, uint256 indexed end);
-```
-
-Emitted when the transfer lock period is updated.
-
-#### Parameters
-
-| Name                  |   Type    | Description                                          |
-| --------------------- | :-------: | ---------------------------------------------------- |
-| `start` **`indexed`** | `uint256` | The new start timestamp of the transfer lock period. |
-| `end` **`indexed`**   | `uint256` | The new end timestamp of the transfer lock period.   |
-
-<br/>
-
 ## Errors
 
 ### ERC725Y_DataKeysValuesEmptyArray
@@ -2085,7 +1707,7 @@ Emitted when the transfer lock period is updated.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#erc725y_datakeysvaluesemptyarray)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `ERC725Y_DataKeysValuesEmptyArray()`
 - Error hash: `0x97da5f95`
 
@@ -2104,7 +1726,7 @@ Reverts when one of the array parameter provided to [`setDataBatch`](#setdatabat
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#erc725y_datakeysvalueslengthmismatch)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `ERC725Y_DataKeysValuesLengthMismatch()`
 - Error hash: `0x3bcc8979`
 
@@ -2123,7 +1745,7 @@ Reverts when there is not the same number of elements in the `datakeys` and `dat
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#erc725y_msgvaluedisallowed)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `ERC725Y_MsgValueDisallowed()`
 - Error hash: `0xf36ba737`
 
@@ -2142,7 +1764,7 @@ Reverts when sending value to the [`setData`](#setdata) or [`setDataBatch`](#set
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#invalidextensionaddress)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `InvalidExtensionAddress(bytes)`
 - Error hash: `0x42bfe79f`
 
@@ -2167,7 +1789,7 @@ reverts when the bytes retrieved from the LSP17 data key is not a valid address 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#invalidfunctionselector)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `InvalidFunctionSelector(bytes)`
 - Error hash: `0xe5099ee3`
 
@@ -2187,12 +1809,37 @@ reverts when the contract is called with a function selector not valid (less tha
 
 <br/>
 
+### LSP34NotAuthorizedToMint
+
+:::note References
+
+- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp34notauthorizedtomint)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
+- Error signature: `LSP34NotAuthorizedToMint(address)`
+- Error hash: `0xbf3becd6`
+
+:::
+
+```solidity
+error LSP34NotAuthorizedToMint(address caller);
+```
+
+Reverts when an address that is neither the contract's ERC173 `owner()` nor the address resolved via `LSP34OwnershipSource` attempts to call `mint()`.
+
+#### Parameters
+
+| Name     |   Type    | Description                               |
+| -------- | :-------: | ----------------------------------------- |
+| `caller` | `address` | The address that attempted the mint call. |
+
+<br/>
+
 ### LSP4TokenNameNotEditable
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp4tokennamenoteditable)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP4TokenNameNotEditable()`
 - Error hash: `0x85c169bd`
 
@@ -2211,7 +1858,7 @@ Reverts when trying to edit the data key `LSP4TokenName` after the digital asset
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp4tokensymbolnoteditable)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP4TokenSymbolNotEditable()`
 - Error hash: `0x76755b38`
 
@@ -2230,7 +1877,7 @@ Reverts when trying to edit the data key `LSP4TokenSymbol` after the digital ass
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp4tokentypenoteditable)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP4TokenTypeNotEditable()`
 - Error hash: `0x4ef6d7fb`
 
@@ -2244,68 +1891,12 @@ Reverts when trying to edit the data key `LSP4TokenType` after the digital asset
 
 <br/>
 
-### LSP7AllowListCannotRemoveReservedAddress
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7allowlistcannotremovereservedaddress)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Error signature: `LSP7AllowListCannotRemoveReservedAddress(address)`
-- Error hash: `0x7bca5240`
-
-:::
-
-```solidity
-error LSP7AllowListCannotRemoveReservedAddress(address reservedAddress);
-```
-
-Error thrown when attempting to remove a reserved address from the allowlist.
-
-#### Parameters
-
-| Name              |   Type    | Description                                                            |
-| ----------------- | :-------: | ---------------------------------------------------------------------- |
-| `reservedAddress` | `address` | The address that cannot be removed (e.g., address(0) or dead address). |
-
-<br/>
-
-### LSP7AllowListInvalidIndexRange
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7allowlistinvalidindexrange)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Error signature: `LSP7AllowListInvalidIndexRange(uint256,uint256,uint256)`
-- Error hash: `0xe599ce85`
-
-:::
-
-```solidity
-error LSP7AllowListInvalidIndexRange(
-  uint256 startIndex,
-  uint256 endIndex,
-  uint256 length
-);
-```
-
-Error thrown when querying the allowlist with an invalid index range.
-
-#### Parameters
-
-| Name         |   Type    | Description                          |
-| ------------ | :-------: | ------------------------------------ |
-| `startIndex` | `uint256` | The start index provided.            |
-| `endIndex`   | `uint256` | The end index provided.              |
-| `length`     | `uint256` | The current length of the allowlist. |
-
-<br/>
-
 ### LSP7AmountExceedsAuthorizedAmount
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7amountexceedsauthorizedamount)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7AmountExceedsAuthorizedAmount(address,uint256,address,uint256)`
 - Error hash: `0xf3a6b691`
 
@@ -2338,7 +1929,7 @@ reverts when `operator` of `tokenOwner` send an `amount` of tokens larger than t
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7amountexceedsbalance)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7AmountExceedsBalance(uint256,address,uint256)`
 - Error hash: `0x08d47949`
 
@@ -2369,7 +1960,7 @@ reverts when sending an `amount` of tokens larger than the current `balance` of 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7batchcallfailed)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7BatchCallFailed(uint256)`
 - Error hash: `0xb774c284`
 
@@ -2396,7 +1987,7 @@ Reverts when a batch call failed.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7cannotsendwithaddresszero)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7CannotSendWithAddressZero()`
 - Error hash: `0xd2d5ec30`
 
@@ -2416,31 +2007,12 @@ reverts when trying to:
 
 <br/>
 
-### LSP7CannotUpdateTransferLockPeriod
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7cannotupdatetransferlockperiod)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Error signature: `LSP7CannotUpdateTransferLockPeriod()`
-- Error hash: `0x2561c3fe`
-
-:::
-
-```solidity
-error LSP7CannotUpdateTransferLockPeriod();
-```
-
-Error thrown when attempting to update the transfer lock period after it has begun.
-
-<br/>
-
 ### LSP7CannotUseAddressZeroAsOperator
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7cannotuseaddresszeroasoperator)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7CannotUseAddressZeroAsOperator()`
 - Error hash: `0x6355e766`
 
@@ -2459,7 +2031,7 @@ reverts when trying to set the zero address as an operator.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7decreaseallowancenotauthorized)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7DecreaseAllowanceNotAuthorized(address,address,address)`
 - Error hash: `0x98ce2945`
 
@@ -2490,7 +2062,7 @@ Reverts when the call to decrease allowance is not authorized.
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7decreasedallowancebelowzero)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7DecreasedAllowanceBelowZero()`
 - Error hash: `0x0ef76c35`
 
@@ -2509,7 +2081,7 @@ Reverts when trying to decrease an operator's allowance to more than its current
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7invalidtransferbatch)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7InvalidTransferBatch()`
 - Error hash: `0x263eee8d`
 
@@ -2523,31 +2095,12 @@ reverts when the array parameters used in [`transferBatch`](#transferbatch) have
 
 <br/>
 
-### LSP7InvalidTransferLockPeriod
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7invalidtransferlockperiod)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Error signature: `LSP7InvalidTransferLockPeriod()`
-- Error hash: `0xd41cc2a8`
-
-:::
-
-```solidity
-error LSP7InvalidTransferLockPeriod();
-```
-
-Error thrown when the transfer lock period is invalid, such as when the end timestamp is earlier than the start timestamp.
-
-<br/>
-
 ### LSP7NotifyTokenReceiverContractMissingLSP1Interface
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7notifytokenreceivercontractmissinglsp1interface)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7NotifyTokenReceiverContractMissingLSP1Interface(address)`
 - Error hash: `0xa608fbb6`
 
@@ -2574,7 +2127,7 @@ reverts if the `tokenReceiver` does not implement LSP1 when minting or transferr
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7notifytokenreceiveriseoa)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7NotifyTokenReceiverIsEOA(address)`
 - Error hash: `0x26c247f4`
 
@@ -2599,7 +2152,7 @@ reverts if the `tokenReceiver` is an EOA when minting or transferring tokens wit
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7revokeoperatornotauthorized)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7RevokeOperatorNotAuthorized(address,address,address)`
 - Error hash: `0x1a525b32`
 
@@ -2625,31 +2178,12 @@ Reverts when the call to revoke operator is not authorized.
 
 <br/>
 
-### LSP7TokenAlreadyTransferable
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7tokenalreadytransferable)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Error signature: `LSP7TokenAlreadyTransferable()`
-- Error hash: `0xc99ae814`
-
-:::
-
-```solidity
-error LSP7TokenAlreadyTransferable();
-```
-
-Error thrown when attempting to make a token transferable that is already transferable.
-
-<br/>
-
 ### LSP7TokenContractCannotHoldValue
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7tokencontractcannotholdvalue)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7TokenContractCannotHoldValue()`
 - Error hash: `0x388f5adc`
 
@@ -2670,7 +2204,7 @@ Error occurs when sending native tokens to the LSP7 contract without sending any
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7tokenownercannotbeoperator)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `LSP7TokenOwnerCannotBeOperator()`
 - Error hash: `0xdab75047`
 
@@ -2684,31 +2218,12 @@ reverts when trying to authorize or revoke the token's owner as an operator.
 
 <br/>
 
-### LSP7TransferDisabled
-
-:::note References
-
-- Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#lsp7transferdisabled)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
-- Error signature: `LSP7TransferDisabled()`
-- Error hash: `0x2077e686`
-
-:::
-
-```solidity
-error LSP7TransferDisabled();
-```
-
-Error thrown when attempting a token transfer while transfers are disabled.
-
-<br/>
-
 ### NoExtensionFoundForFunctionSelector
 
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#noextensionfoundforfunctionselector)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `NoExtensionFoundForFunctionSelector(bytes4)`
 - Error hash: `0xbb370b2b`
 
@@ -2733,7 +2248,7 @@ reverts when there is no extension for the function selector being called with
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#operatorallowancecannotbeincreasedfromzero)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `OperatorAllowanceCannotBeIncreasedFromZero(address)`
 - Error hash: `0xcba6e977`
 
@@ -2758,7 +2273,7 @@ Reverts when token owner call [`increaseAllowance`](#increaseallowance) for an o
 :::note References
 
 - Specification details: [**LSP-7-DigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-7-DigitalAsset.md#ownablecannotsetzeroaddressasowner)
-- Solidity implementation: [`LSP7NonTransferable.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp7-contracts/contracts/presets/LSP7NonTransferable.sol)
+- Solidity implementation: [`LSP7MusicNDTAbstract.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp7-contracts/contracts/extensions/LSP7MusicNDT/LSP7MusicNDTAbstract.sol)
 - Error signature: `OwnableCannotSetZeroAddressAsOwner()`
 - Error hash: `0x1ad8836c`
 

@@ -10,7 +10,7 @@
 :::
 :::info Solidity implementation
 
-[`ILSP8CappedBalance.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/ILSP8CappedBalance.sol)
+[`ILSP8CappedBalance.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/ILSP8CappedBalance.sol)
 
 :::
 
@@ -28,7 +28,7 @@ When marked as 'public', a method can be called both externally and internally, 
 :::note References
 
 - Specification details: [**LSP-8-IdentifiableDigitalAsset**](https://github.com/lukso-network/LIPs/blob/main/LSPs/LSP-8-IdentifiableDigitalAsset.md#tokenbalancecap)
-- Solidity implementation: [`ILSP8CappedBalance.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/develop/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/ILSP8CappedBalance.sol)
+- Solidity implementation: [`ILSP8CappedBalance.sol`](https://github.com/lukso-network/lsp-smart-contracts/tree/main/packages/lsp8-contracts/contracts/extensions/LSP8CappedBalance/ILSP8CappedBalance.sol)
 - Function signature: `tokenBalanceCap()`
 - Function selector: `0xd1ca0188`
 
