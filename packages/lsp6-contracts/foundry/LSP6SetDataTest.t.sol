@@ -76,10 +76,9 @@ contract LSP6SetDataTest is Test {
         assertEq(account.owner(), address(keyManager));
 
         // Verify malicious can set data for most data keys
-        bytes memory functionArgs = abi.encode(dataKey, hex"cafecafe");
-        bytes memory callData = abi.encodeWithSelector(
-            IERC725Y.setData.selector,
-            functionArgs
+        bytes memory callData = abi.encodeCall(
+            IERC725Y.setData,
+            (dataKey, hex"cafecafe")
         );
 
         vm.startPrank(malicious);
@@ -126,13 +125,28 @@ contract LSP6SetDataTest is Test {
         vm.assume(dataKey != _LSP1_UNIVERSAL_RECEIVER_DELEGATE_KEY);
         vm.assume(bytes12(dataKey) != _LSP17_EXTENSION_PREFIX);
 
-        // Exclude from fuzzer input `dataKey` that is not or does not start with the prefix
-        // from the first and second entry in the Allowed ERC725Y Data Keys list
-        for (uint256 ii = 0; ii < dynamicAllowedERC725YDataKeys.length; ii++) {
-            bytes32 allowedDataKeyPadded = bytes32(
-                dynamicAllowedERC725YDataKeys[ii]
+        // Exclude from fuzzer input any `dataKey` that is equal to or starts with
+        // the first or second entry in the Allowed ERC725Y Data Keys list.
+        // These are the only entries read before the `0x0000` entry at index 2:
+        // if one of them matched, the Key Manager would allow the data key
+        // and stop before reaching the invalid entry.
+        for (uint256 ii = 0; ii < 2; ii++) {
+            uint256 allowedDataKeyLength = dynamicAllowedERC725YDataKeys[ii]
+                .length;
+
+            vm.assume(allowedDataKeyLength <= 32);
+
+            // a 0 length entry is itself invalid and reverts with the same error
+            if (allowedDataKeyLength == 0) continue;
+
+            // same comparison as in the Key Manager: compare only
+            // the first `allowedDataKeyLength` bytes of the data key
+            bytes32 mask = bytes32(type(uint256).max) <<
+                (8 * (32 - allowedDataKeyLength));
+
+            vm.assume(
+                bytes32(dynamicAllowedERC725YDataKeys[ii]) != (dataKey & mask)
             );
-            vm.assume((allowedDataKeyPadded & dataKey) != allowedDataKeyPadded);
         }
 
         // Give owner ability to transfer ownership
@@ -215,10 +229,9 @@ contract LSP6SetDataTest is Test {
         assertEq(account.owner(), address(keyManager));
 
         // Verify malicious address cannot set data for most data keys
-        bytes memory functionArgs = abi.encode(dataKey, hex"deadbeef");
-        bytes memory callData = abi.encodeWithSelector(
-            IERC725Y.setData.selector,
-            functionArgs
+        bytes memory callData = abi.encodeCall(
+            IERC725Y.setData,
+            (dataKey, hex"deadbeef")
         );
 
         vm.startPrank(malicious);
