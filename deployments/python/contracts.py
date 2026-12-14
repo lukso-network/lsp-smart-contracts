@@ -1,9 +1,13 @@
 from pathlib import Path
 import json
+import re
+import subprocess
 import sys
 import argparse
 
+from create2 import compute_create2_address
 from solc import (
+    compile_contract,
     compile_creation_bytecode,
     strip_cbor_metadata
 )
@@ -13,6 +17,21 @@ REPO_ROOT = DEPLOYMENTS_DIR.parent
 CONTRACTS_JSON_FILE = DEPLOYMENTS_DIR / "contracts.json"
 
 VERIFICATION_FIELDS = ("standardJsonInputFilePath", "compilerVersion", "contractId")
+
+# Older registry entries deployed before Standard JSON inputs were archived in
+# `deployments/std-json-inputs/`. They cannot be recompiled from the repository
+# yet, so `validate-registry` only checks their CREATE2 address.
+# Every other entry MUST have an archived Standard JSON input.
+# Remove an entry from this list once its Standard JSON input is archived.
+ENTRIES_WITHOUT_STD_JSON_INPUT = frozenset({
+    "UniversalProfileInit-v0.12.1",
+    "LSP6KeyManagerInit-v0.12.1",
+    "LSP1UniversalReceiverDelegateUP-v0.12.1",
+    "LSP7MintableInit-v0.14.0",
+    "LSP7MintableInit-v0.17.3",
+    "LSP8MintableInit-v0.14.0",
+    "LSP8MintableInit-v0.17.3",
+})
 
 class ContractRegistry:
     def __init__(self):
@@ -24,7 +43,7 @@ class ContractRegistry:
         # CONTRACTS_JSON_FILE constant rather than self.contracts
         contracts_json = json.loads(CONTRACTS_JSON_FILE.read_text())
         all_contract_option_names = [
-            f"{name}-v{version}" if (version := entry.get("version")) else name
+            ContractRegistry._contract_option_name(name, entry)
             for name, entry in ContractRegistry._get_flat_entry_list(contracts_json)
             if entry.get("standardJsonInputFilePath") is not None
         ]
@@ -94,13 +113,146 @@ class ContractRegistry:
         if compiled_bytecode == expected_bytecode:
             print("Result : ✅ EXACT MATCH"); sys.exit(0)
         if strip_cbor_metadata(compiled_bytecode) == strip_cbor_metadata(expected_bytecode):
-            print("Result : ⚠️  PARTIAL MATCH (metadata hash differs)"); sys.exit(0)
+            # The executable code is identical, but the metadata hash is part of the
+            # creation bytecode, and therefore of the CREATE2 address. The archived
+            # input does not prove which sources produced the recorded bytecode.
+            print("Result : ❌ PARTIAL MATCH (metadata hash differs)")
+            print("         The Standard JSON input does not reproduce the recorded creationBytecode exactly.")
+            sys.exit(1)
         
         print(f"Result : ❌ MISMATCH (compiled={len(compiled_bytecode)} bytes, expected={len(expected_bytecode)} bytes)")
         sys.exit(1)
 
+    def validate_registry(self):
+        """Validate every entry of contracts.json. Return the number of failed entries.
+
+        For each entry, check that:
+        1. the CREATE2 address computed from `salt` and `creationBytecode` equals `address`;
+        2. the archived Standard JSON input recompiles to exactly `creationBytecode`
+           and `bytecode` (no partial match accepted);
+        3. `sourceCommit` is a full commit hash that exists in the repository.
+
+        Check 2 is skipped only for the entries listed in ENTRIES_WITHOUT_STD_JSON_INPUT.
+        """
+        failures = []
+        entries = list(self._get_flat_entry_list(self.contracts))
+
+        for name, entry in entries:
+            option_name = self._contract_option_name(name, entry)
+            print(f"🔍 {option_name}")
+            errors = []
+
+            # 1. CREATE2 address
+            missing = [field for field in ("address", "salt", "creationBytecode", "bytecode") if not entry.get(field)]
+            if missing:
+                errors.append(f"missing fields: {', '.join(missing)}")
+            else:
+                computed_address = compute_create2_address(entry["salt"], entry["creationBytecode"])
+                if computed_address == entry["address"].lower():
+                    print(f"   ✅ CREATE2 address     : {entry['address']}")
+                else:
+                    errors.append(
+                        f"CREATE2 address mismatch: recorded {entry['address']}, computed {computed_address}"
+                    )
+
+            # 2. Recompile the archived Standard JSON input
+            has_std_json_input = entry.get("standardJsonInputFilePath") is not None
+            if not has_std_json_input and option_name in ENTRIES_WITHOUT_STD_JSON_INPUT:
+                print("   ⏭️  Recompilation       : skipped (no archived Standard JSON input)")
+            elif not has_std_json_input:
+                errors.append(
+                    "no archived Standard JSON input (`standardJsonInputFilePath`). "
+                    "Every new registry entry must have one."
+                )
+            elif missing:
+                pass
+            else:
+                errors.extend(self._validate_recompilation(entry))
+
+            # 3. Source commit
+            errors.extend(self._validate_source_commit(entry))
+
+            if errors:
+                failures.append(option_name)
+                for error in errors:
+                    print(f"   ❌ {error}")
+
+        print()
+        print(f"Checked {len(entries)} entries: {len(entries) - len(failures)} passed, {len(failures)} failed.")
+        for option_name in failures:
+            print(f"   ❌ {option_name}")
+
+        return len(failures)
+
     # Private methods
     # ------------------
+
+    @staticmethod
+    def _contract_option_name(name, entry):
+        return f"{name}-v{version}" if (version := entry.get("version")) else name
+
+    @staticmethod
+    def _validate_source_commit(entry):
+        """Check that `sourceCommit` names a commit of the repository. Return a list of errors."""
+        source_commit = entry.get("sourceCommit")
+        if not source_commit:
+            return ["missing field: sourceCommit"]
+        if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
+            return [f"sourceCommit must be a full 40 characters lowercase commit hash: {source_commit}"]
+
+        result = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "cat-file", "-e", f"{source_commit}^{{commit}}"],
+            capture_output=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            return [
+                f"sourceCommit {source_commit} not found in the repository "
+                "(it must be pushed, and the clone must not be shallow)"
+            ]
+
+        print(f"   ✅ sourceCommit        : {source_commit}")
+        return []
+
+    @classmethod
+    def _validate_recompilation(cls, entry):
+        """Recompile the archived Standard JSON input of an entry. Return a list of errors."""
+        missing = [
+            field for field in VERIFICATION_FIELDS + ("compilerSettings",) if entry.get(field) is None
+        ]
+        if missing:
+            return [f"missing verification fields: {', '.join(missing)}"]
+
+        std_json_input_file = cls._resolve_std_json_input_path(entry)
+        if not std_json_input_file.is_file():
+            return [f"Standard JSON input file not found: {entry['standardJsonInputFilePath']}"]
+
+        solc_version = entry["compilerSettings"]["solcVersion"]
+        if not entry["compilerVersion"].startswith(f"v{solc_version}+"):
+            return [
+                f"compiler version mismatch: compilerSettings.solcVersion is {solc_version}, "
+                f"compilerVersion is {entry['compilerVersion']}"
+            ]
+
+        creation_bytecode, runtime_bytecode = compile_contract(
+            solc_version, std_json_input_file, entry["contractId"]
+        )
+
+        errors = []
+        for label, field, compiled in (
+            ("creationBytecode", "creationBytecode", creation_bytecode),
+            ("bytecode (runtime)", "bytecode", runtime_bytecode),
+        ):
+            expected = entry[field].removeprefix("0x").lower()
+            if compiled == expected:
+                print(f"   ✅ {label:<20}: exact match (solc {solc_version})")
+            elif strip_cbor_metadata(compiled) == strip_cbor_metadata(expected):
+                errors.append(f"{label}: partial match only (metadata hash differs)")
+            else:
+                errors.append(
+                    f"{label}: mismatch (compiled {len(compiled) // 2} bytes, recorded {len(expected) // 2} bytes)"
+                )
+        return errors
 
     @staticmethod
     def _resolve_std_json_input_path(entry):
@@ -179,6 +331,11 @@ def main():
     parser_validate = sub_parser.add_parser("validate-verification-metadata")
     parser_validate.add_argument("--contract", required=True, help=contract_option_help)
 
+    sub_parser.add_parser(
+        "validate-registry",
+        help="Validate the CREATE2 address and the exact recompilation of every entry in contracts.json",
+    )
+
     args = parser.parse_args()
     contract_registry = ContractRegistry()
 
@@ -187,6 +344,8 @@ def main():
         print(json.dumps(contract_verification_data))
     elif args.command == "validate-verification-metadata":
         contract_registry.validate_contract_verification_metadata(args.contract)
+    elif args.command == "validate-registry":
+        sys.exit(1 if contract_registry.validate_registry() else 0)
     elif args.command == "get-address":
         contract_address = contract_registry.get_contract_address(args.contract)
         print(contract_address)

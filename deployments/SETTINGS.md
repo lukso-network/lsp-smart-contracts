@@ -107,8 +107,8 @@ The JSON file contains all contract build artifacts needed for deployment.
 
 **Structure:**
 
-- **Singletons** have a flat structure: `type`, `version`, `address`, `salt`, `compilerSettings`, `creationBytecode`, `bytecode`
-- **Implementation contracts** have a `versions` array, each entry with: `version`, `address`, `salt`, `compilerSettings`, `creationBytecode`, `bytecode`, `releaseurl`
+- **Singletons** have a flat structure: `type`, `version`, `sourceCommit`, `address`, `salt`, `compilerSettings`, `creationBytecode`, `bytecode`
+- **Implementation contracts** have a `versions` array, each entry with: `version`, `releaseurl`, `sourceCommit`, `address`, `salt`, `compilerSettings`, `creationBytecode`, `bytecode`
 
 | Field              | Description                                                                      |
 | ------------------ | -------------------------------------------------------------------------------- |
@@ -116,3 +116,27 @@ The JSON file contains all contract build artifacts needed for deployment.
 | `bytecode`         | Runtime bytecode — what ends up on-chain after deployment, used for verification |
 | `salt`             | The CREATE2 salt for deterministic address computation                           |
 | `compilerSettings` | Solidity compiler version and optimization settings                              |
+| `sourceCommit`     | Full hash of the commit of the release the contract belongs to (see below)       |
+
+### `sourceCommit`
+
+`sourceCommit` is the commit that the release tag of the entry points to:
+
+| Entries                                                                                                           | Release tag                                        | `sourceCommit` |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------------- |
+| `LSP23LinkedContractsFactory`, `UniversalProfileInitPostDeploymentModule`, `UniversalProfilePostDeploymentModule` | `v0.11.1`                                          | `6f538ab7`     |
+| `UniversalProfileInit`, `LSP6KeyManagerInit`, `LSP1UniversalReceiverDelegateUP` (v0.12.1)                         | `v0.12.1`                                          | `cab33b2b`     |
+| `UniversalProfileInit`, `LSP6KeyManagerInit`, `LSP1UniversalReceiverDelegateUP` (v0.14.0)                         | `lsp-smart-contracts-v0.14.0`                      | `acf5ea90`     |
+| `LSP7MintableInit`, `LSP8MintableInit` (v0.14.0)                                                                  | `lsp-smart-contracts-v0.14.0`                      | `acf5ea90`     |
+| `LSP7MintableInit`, `LSP8MintableInit` (v0.17.3)                                                                  | `lsp7-contracts-v0.17.3`, `lsp8-contracts-v0.17.3` | `b609b6c3`     |
+| `LSP7CustomizableTokenInit`, `LSP8CustomizableTokenInit` (v0.18.1)                                                | `lsp7-contracts-v0.18.1`, `lsp8-contracts-v0.18.1` | `df1862e9`     |
+| `LSP7MintableInit`, `LSP8MintableInit` (v0.19.0)                                                                  | `lsp7-contracts-v0.19.0`, `lsp8-contracts-v0.19.0` | `33ddf9c9`     |
+| `LSP23LinkedContractsFactoryV2`                                                                                   | `lsp23-contracts-v0.17.0`                          | `33ddf9c9`     |
+| `ERCTokenCallbacks`                                                                                               | `lsp17-contracts-v0.17.4`                          | `33ddf9c9`     |
+
+For the singletons, which have no `releaseurl`, the release is the first one whose source files are identical to the sources in the archived Standard JSON input.
+
+> [!NOTE]
+> For `LSP7MintableInit` and `LSP8MintableInit` v0.19.0, the sources at `sourceCommit` differ from the sources in the archived Standard JSON input by whitespace only (`import` statements reformatted after the deployment). Rebuilding from the tag gives the same executable code, but a different metadata hash.
+
+The `validate-deployments-registry` workflow checks that every `sourceCommit` exists in the repository. Add it to every new entry.

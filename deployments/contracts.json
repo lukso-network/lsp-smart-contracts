@@ -2,6 +2,7 @@
   "LSP23LinkedContractsFactory": {
     "type": "Singleton",
     "version": null,
+    "sourceCommit": "6f538ab7d6ed9f77e69ac819614dfb46cc69ac4f",
     "address": "0x2300000A84D25dF63081feAa37ba6b62C4c89a30",
     "salt": "0x12a6712f113536d8b01d99f72ce168c7e1090124db54cd16f03c20000022178c",
     "compilerSettings": {
@@ -20,6 +21,7 @@
   "LSP23LinkedContractsFactoryV2": {
     "type": "Singleton",
     "version": null,
+    "sourceCommit": "33ddf9c9348c9c9a4ece0343a068b9ccc2b47ec2",
     "address": "0x2302222D55e2087a5e092E57e1D35Ed24C4123E3",
     "salt": "0x00000000000000000000000000000000000000000000000000000000038e431c",
     "compilerSettings": {
@@ -38,6 +40,7 @@
   "UniversalProfileInitPostDeploymentModule": {
     "type": "Singleton",
     "version": null,
+    "sourceCommit": "6f538ab7d6ed9f77e69ac819614dfb46cc69ac4f",
     "address": "0x000000000066093407b6704B89793beFfD0D8F00",
     "salt": "0x12a6712f113536d8b01d99f72ce168c7e10901240d73e80eeb821d01aa4c2b1a",
     "compilerSettings": {
@@ -56,6 +59,7 @@
   "UniversalProfilePostDeploymentModule": {
     "type": "Singleton",
     "version": null,
+    "sourceCommit": "6f538ab7d6ed9f77e69ac819614dfb46cc69ac4f",
     "address": "0x0000005aD606bcFEF9Ea6D0BbE5b79847054BcD7",
     "salt": "0x42ff55d7957589c62da54a4368b10a2bc549f2038bbb6880ec6b3e0ecae2ba58",
     "compilerSettings": {
@@ -77,6 +81,7 @@
       {
         "version": "0.12.1",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/v0.12.1",
+        "sourceCommit": "cab33b2b7870c9e717fa6a6467c12e6822b134a1",
         "address": "0x52c90985AF970D4E0DC26Cb5D052505278aF32A9",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
@@ -96,6 +101,7 @@
       {
         "version": "0.14.0",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp-smart-contracts-v0.14.0",
+        "sourceCommit": "acf5ea902e5b964b4e7dba08331d09b998b84052",
         "address": "0x3024D38EA2434BA6635003Dc1BDC0daB5882ED4F",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
@@ -120,6 +126,7 @@
       {
         "version": "0.12.1",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/v0.12.1",
+        "sourceCommit": "cab33b2b7870c9e717fa6a6467c12e6822b134a1",
         "address": "0xa75684d7D048704a2DB851D05Ba0c3cbe226264C",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
@@ -138,6 +145,7 @@
       {
         "version": "0.14.0",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp-smart-contracts-v0.14.0",
+        "sourceCommit": "acf5ea902e5b964b4e7dba08331d09b998b84052",
         "address": "0x2Fe3AeD98684E7351aD2D408A43cE09a738BF8a4",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
@@ -161,6 +169,7 @@
       {
         "version": "0.12.1",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/v0.12.1",
+        "sourceCommit": "cab33b2b7870c9e717fa6a6467c12e6822b134a1",
         "address": "0xA5467dfe7019bF2C7C5F7A707711B9d4cAD118c8",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
@@ -179,6 +188,7 @@
       {
         "version": "0.14.0",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp-smart-contracts-v0.14.0",
+        "sourceCommit": "acf5ea902e5b964b4e7dba08331d09b998b84052",
         "address": "0x7870C5B8BC9572A8001C3f96f7ff59961B23500D",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
@@ -203,6 +213,7 @@
         "version": "0.14.0",
         "address": "0x28B7CcdaD1E15cCbDf380c439Cc1F2EBe7f5B2d8",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp-smart-contracts-v0.14.0",
+        "sourceCommit": "acf5ea902e5b964b4e7dba08331d09b998b84052",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
           "solcVersion": "0.8.17",
@@ -221,6 +232,7 @@
         "version": "0.17.3",
         "address": "0xf006554F96bf91616dAda3FdB73Ca213874DcFF9",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp7-contracts-v0.17.3",
+        "sourceCommit": "b609b6c3daaabf97e20422a21e0570ae7cddeb8d",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
           "solcVersion": "0.8.28",
@@ -239,6 +251,7 @@
         "version": "0.19.0",
         "address": "0x94430626Ad0E3b4716f7c5c2dA92A0F3A3fD63e7",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp7-contracts-v0.19.0",
+        "sourceCommit": "33ddf9c9348c9c9a4ece0343a068b9ccc2b47ec2",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
           "solcVersion": "0.8.28",
@@ -262,6 +275,7 @@
         "version": "0.14.0",
         "address": "0xd787a2f6B14d4dcC2fb897f40b87f2Ff63a07997",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp-smart-contracts-v0.14.0",
+        "sourceCommit": "acf5ea902e5b964b4e7dba08331d09b998b84052",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
           "solcVersion": "0.8.17",
@@ -280,6 +294,7 @@
         "version": "0.17.3",
         "address": "0xE0835D37b9b2Ed3719409B52499Af6411CEF49eB",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp8-contracts-v0.17.3",
+        "sourceCommit": "b609b6c3daaabf97e20422a21e0570ae7cddeb8d",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
           "solcVersion": "0.8.28",
@@ -298,6 +313,7 @@
         "version": "0.19.0",
         "address": "0xcc7e0A6900F7947Cce6B7b45AB281F6Ba2014951",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp8-contracts-v0.19.0",
+        "sourceCommit": "33ddf9c9348c9c9a4ece0343a068b9ccc2b47ec2",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
           "solcVersion": "0.8.28",
@@ -321,6 +337,7 @@
         "version": "0.18.1",
         "address": "0x2803BA6e11Bb5fD9fDd3aFba653428f341df5A0F",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp7-contracts-v0.18.1",
+        "sourceCommit": "df1862e9a5e0edbfa0d927b85ba56aa607be8287",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
           "solcVersion": "0.8.28",
@@ -344,6 +361,7 @@
         "version": "0.18.1",
         "address": "0xc95b5e293d6f1BfcedB803c763A5B83A6484B5b8",
         "releaseurl": "https://github.com/lukso-network/lsp-smart-contracts/releases/tag/lsp8-contracts-v0.18.1",
+        "sourceCommit": "df1862e9a5e0edbfa0d927b85ba56aa607be8287",
         "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
         "compilerSettings": {
           "solcVersion": "0.8.28",
@@ -363,6 +381,7 @@
   "ERCTokenCallbacks": {
     "type": "Singleton",
     "version": null,
+    "sourceCommit": "33ddf9c9348c9c9a4ece0343a068b9ccc2b47ec2",
     "address": "0x082d49D8487d2ed2527440c7879C66d850daaBc5",
     "salt": "0xfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeedfeed",
     "compilerSettings": {

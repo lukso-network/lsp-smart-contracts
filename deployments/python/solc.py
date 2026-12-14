@@ -132,20 +132,20 @@ def strip_cbor_metadata(bytecode):
     cut = (meta_len + 2) * 2
     return bytecode[:-cut] if cut < len(bytecode) else bytecode
 
-def compile_creation_bytecode(solc_version, std_json_input_file, contract_name):
-    """Return the compiled bytecode
+def _compile_standard_json(solc_version, std_json_input_file, output_selection):
+    """Compile a Standard JSON input file and return the parsed solc output.
 
     @param: solc_version The Solidity compiler version to use
     @param: std_json_input_file The path to the std-json-input file to use for compilation
-    @param: contract_name The name of the contract to compile
+    @param: output_selection The list of outputs to request for every contract (e.g. ["evm.bytecode.object"])
 
-    @return: The generated compiled creation bytecode
+    @return: The parsed solc Standard JSON output
     """
     solc_bin = ensure_solc_binary(solc_version)
 
     std_input = json.loads(Path(std_json_input_file).read_text())
     std_input.setdefault("settings", {})["outputSelection"] = {
-        "*": {"*": ["evm.bytecode.object"]}
+        "*": {"*": output_selection}
     }
 
     # Run solc compiler
@@ -176,9 +176,53 @@ def compile_creation_bytecode(solc_version, std_json_input_file, contract_name):
     if errors:
         sys.exit("❌ Compilation failed:\n" + errors[0].get("formattedMessage", "")[:500])
 
+    return output
+
+def compile_creation_bytecode(solc_version, std_json_input_file, contract_name):
+    """Return the compiled bytecode
+
+    @param: solc_version The Solidity compiler version to use
+    @param: std_json_input_file The path to the std-json-input file to use for compilation
+    @param: contract_name The name of the contract to compile
+
+    @return: The generated compiled creation bytecode
+    """
+    output = _compile_standard_json(solc_version, std_json_input_file, ["evm.bytecode.object"])
+
     for source_contracts in output.get("contracts", {}).values():
         if contract_name in source_contracts:
             return source_contracts[contract_name]["evm"]["bytecode"]["object"]
 
     sys.exit(f"❌ Contract {contract_name} not found in compiler output")
 
+def compile_contract(solc_version, std_json_input_file, contract_id):
+    """Return the compiled creation and runtime bytecode of one contract.
+
+    Unlike `compile_creation_bytecode`, the contract is selected by its fully
+    qualified identifier, so a contract name defined in several source files
+    cannot be picked by mistake.
+
+    @param: solc_version The Solidity compiler version to use
+    @param: std_json_input_file The path to the std-json-input file to use for compilation
+    @param: contract_id The fully qualified contract identifier `<source path>:<contract name>`
+
+    @return: A tuple (creation bytecode, runtime bytecode), as lowercase hex without `0x`
+    """
+    source_path, _, contract_name = contract_id.rpartition(":")
+    if not source_path or not contract_name:
+        sys.exit(f"❌ Invalid contract identifier (expected <path>:<name>): {contract_id}")
+
+    output = _compile_standard_json(
+        solc_version,
+        std_json_input_file,
+        ["evm.bytecode.object", "evm.deployedBytecode.object"],
+    )
+
+    contract = output.get("contracts", {}).get(source_path, {}).get(contract_name)
+    if contract is None:
+        sys.exit(f"❌ Contract {contract_id} not found in compiler output")
+
+    return (
+        contract["evm"]["bytecode"]["object"].lower(),
+        contract["evm"]["deployedBytecode"]["object"].lower(),
+    )
