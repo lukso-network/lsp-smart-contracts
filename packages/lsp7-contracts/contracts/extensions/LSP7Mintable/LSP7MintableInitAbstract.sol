@@ -32,7 +32,7 @@ abstract contract LSP7MintableInitAbstract is
     /// @dev Initializes the LSP7DigitalAsset base and sets the minting status.
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The owner of the contract.
+    /// @param initialOwner_ The owner of the contract.
     /// @param lsp4TokenType_ The token type (see LSP4).
     /// @param isNonDivisible_ Whether the token is non-divisible.
     /// @param mintable_ True to enable minting after deployment, false to disable it forever.
@@ -40,7 +40,7 @@ abstract contract LSP7MintableInitAbstract is
     function __LSP7Mintable_init(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         bool isNonDivisible_,
         bool mintable_
@@ -48,7 +48,7 @@ abstract contract LSP7MintableInitAbstract is
         LSP7DigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             isNonDivisible_
         );

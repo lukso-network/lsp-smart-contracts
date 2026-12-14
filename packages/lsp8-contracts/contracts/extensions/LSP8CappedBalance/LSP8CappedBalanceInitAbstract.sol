@@ -34,14 +34,14 @@ abstract contract LSP8CappedBalanceInitAbstract is
     /// @dev Initializes the LSP8IdentifiableDigitalAsset base, the access control layer and the balance cap.
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The owner of the contract.
+    /// @param initialOwner_ The owner of the contract.
     /// @param lsp4TokenType_ The token type (see LSP4).
     /// @param lsp8TokenIdFormat_ The format of tokenIds (= NFTs) that this contract will create.
     /// @param tokenBalanceCap_ The maximum number of NFTs per address, 0 to disable.
     function __LSP8CappedBalance_init(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         uint256 lsp8TokenIdFormat_,
         uint256 tokenBalanceCap_
@@ -49,7 +49,7 @@ abstract contract LSP8CappedBalanceInitAbstract is
         LSP8IdentifiableDigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             lsp8TokenIdFormat_
         );

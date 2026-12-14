@@ -18,14 +18,14 @@ abstract contract LSP7CappedSupplyInitAbstract is LSP7DigitalAssetInitAbstract {
     /// @dev Initializes the LSP7DigitalAsset base and sets the maximum token supply cap.
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The owner of the contract.
+    /// @param initialOwner_ The owner of the contract.
     /// @param lsp4TokenType_ The token type (see LSP4).
     /// @param isNonDivisible_ Whether the token is non-divisible.
     /// @param tokenSupplyCap_ The maximum total supply in wei, 0 to disable.
     function __LSP7CappedSupply_init(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         bool isNonDivisible_,
         uint256 tokenSupplyCap_
@@ -33,7 +33,7 @@ abstract contract LSP7CappedSupplyInitAbstract is LSP7DigitalAssetInitAbstract {
         LSP7DigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             isNonDivisible_
         );

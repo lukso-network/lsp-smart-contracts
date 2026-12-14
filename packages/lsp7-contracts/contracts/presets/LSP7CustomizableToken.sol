@@ -46,7 +46,7 @@ contract LSP7CustomizableToken is
     /// @dev Sets up minting, balance cap, total supply caps, transfer restrictions, and revoking feature. Mints initial tokens if specified. Reverts if initialMintAmount_ exceeds tokenSupplyCap. Inherits constructor logic from parent contracts.
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The initial owner of the token.
+    /// @param initialOwner_ The initial owner of the token.
     /// @param lsp4TokenType_ The LSP4 token type (e.g., 0 for token).
     /// @param isNonDivisible_ True if the token is non-divisible (e.g., for NDTs).
     /// @param mintableParams Deployment configuration for minting feature (see above).
@@ -56,7 +56,7 @@ contract LSP7CustomizableToken is
     constructor(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         bool isNonDivisible_,
         LSP7MintableParams memory mintableParams,
@@ -67,7 +67,7 @@ contract LSP7CustomizableToken is
         LSP7DigitalAsset(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             isNonDivisible_
         )
@@ -83,7 +83,7 @@ contract LSP7CustomizableToken is
     {
         if (mintableParams.initialMintAmount > 0) {
             _initialMint({
-                to: newOwner_,
+                to: initialOwner_,
                 amount: mintableParams.initialMintAmount
             });
         }

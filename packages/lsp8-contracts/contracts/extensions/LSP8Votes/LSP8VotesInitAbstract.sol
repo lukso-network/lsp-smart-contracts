@@ -28,7 +28,7 @@ abstract contract LSP8VotesInitAbstract is
     function _initialize(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 tokenIdType_,
         uint256 tokenIdFormat_,
         string memory version_
@@ -36,7 +36,7 @@ abstract contract LSP8VotesInitAbstract is
         LSP8IdentifiableDigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             tokenIdType_,
             tokenIdFormat_
         );

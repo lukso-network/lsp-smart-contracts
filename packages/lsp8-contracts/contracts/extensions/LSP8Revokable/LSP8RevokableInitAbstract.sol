@@ -40,14 +40,14 @@ abstract contract LSP8RevokableInitAbstract is
     /// @dev Initializes the LSP8IdentifiableDigitalAsset base contract.
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The owner of the contract (implicitly a revoker).
+    /// @param initialOwner_ The owner of the contract (implicitly a revoker).
     /// @param lsp4TokenType_ The token type (see LSP4).
     /// @param lsp8TokenIdFormat_ The format of tokenIds (= NFTs) that this contract will create.
     /// @param isRevokable_ Whether token revocation is enabled.
     function __LSP8Revokable_init(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         uint256 lsp8TokenIdFormat_,
         bool isRevokable_
@@ -55,7 +55,7 @@ abstract contract LSP8RevokableInitAbstract is
         LSP8IdentifiableDigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             lsp8TokenIdFormat_
         );

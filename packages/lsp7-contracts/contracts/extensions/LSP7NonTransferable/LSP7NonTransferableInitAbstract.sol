@@ -42,7 +42,7 @@ abstract contract LSP7NonTransferableInitAbstract is
     /// @dev Initializes the LSP7Allowlist (which initializes LSP7DigitalAsset) and sets the lock period.
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The owner of the contract, added to the allowlist.
+    /// @param initialOwner_ The owner of the contract, added to the allowlist.
     /// @param lsp4TokenType_ The token type (see LSP4).
     /// @param isNonDivisible_ Whether the token is non-divisible.
     /// @param transferLockStart_ The start timestamp of the transfer lock period, 0 to disable.
@@ -50,7 +50,7 @@ abstract contract LSP7NonTransferableInitAbstract is
     function __LSP7NonTransferable_init(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         bool isNonDivisible_,
         uint256 transferLockStart_,
@@ -59,7 +59,7 @@ abstract contract LSP7NonTransferableInitAbstract is
         LSP7DigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             isNonDivisible_
         );

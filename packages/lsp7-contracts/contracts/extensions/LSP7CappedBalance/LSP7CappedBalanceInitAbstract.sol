@@ -34,14 +34,14 @@ abstract contract LSP7CappedBalanceInitAbstract is
     /// and `UNCAPPED_BALANCE_ROLE` exemptions for token contract `owner()`, `address(0)` and `0x...dead` addresses (for burning).
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The owner of the contract, added to the allowlist.
+    /// @param initialOwner_ The owner of the contract, added to the allowlist.
     /// @param lsp4TokenType_ The token type (see LSP4).
     /// @param isNonDivisible_ Whether the token is non-divisible.
     /// @param tokenBalanceCap_ The maximum balance per address in wei, 0 to disable.
     function __LSP7CappedBalance_init(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         bool isNonDivisible_,
         uint256 tokenBalanceCap_
@@ -49,7 +49,7 @@ abstract contract LSP7CappedBalanceInitAbstract is
         LSP7DigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             isNonDivisible_
         );

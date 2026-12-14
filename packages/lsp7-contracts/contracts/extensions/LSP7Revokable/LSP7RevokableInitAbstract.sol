@@ -40,14 +40,14 @@ abstract contract LSP7RevokableInitAbstract is
     /// @dev Initializes the LSP7DigitalAsset base contract.
     /// @param name_ The name of the token.
     /// @param symbol_ The symbol of the token.
-    /// @param newOwner_ The owner of the contract (implicitly a revoker).
+    /// @param initialOwner_ The owner of the contract (implicitly a revoker).
     /// @param lsp4TokenType_ The token type (see LSP4).
     /// @param isNonDivisible_ Whether the token is non-divisible.
     /// @param isRevokable_ Whether token revocation is enabled.
     function __LSP7Revokable_init(
         string memory name_,
         string memory symbol_,
-        address newOwner_,
+        address initialOwner_,
         uint256 lsp4TokenType_,
         bool isNonDivisible_,
         bool isRevokable_
@@ -55,7 +55,7 @@ abstract contract LSP7RevokableInitAbstract is
         LSP7DigitalAssetInitAbstract._initialize(
             name_,
             symbol_,
-            newOwner_,
+            initialOwner_,
             lsp4TokenType_,
             isNonDivisible_
         );
