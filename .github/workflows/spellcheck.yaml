@@ -21,7 +21,7 @@ jobs:
       - name: Check spelling errors in code snippets 🔍
         uses: codespell-project/actions-codespell@e3258cca84ce02b0bb36a3d41f2c18f719a0cc1a # v2.4.3
         with:
-          path: packages/lsp-smart-contracts/docs
+          path: docs
           check_filenames: true
           ignore_words_list: datas
 

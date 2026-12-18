@@ -64,6 +64,7 @@
     "format": "prettier --write .",
     "lint": "eslint . --ext .ts,.js",
     "lint:solidity": "solhint 'contracts/**/*.sol' && prettier --check 'contracts/**/*.sol'",
+    "build:docs": "hardhat docs",
     "build:package": "hardhat prepare-package",
     "verify-balance": "npx hardhat verify-balance",
     "deploy": "npx hardhat ignition deploy --verify",
@@ -80,6 +81,7 @@
     "@openzeppelin/contracts": "^4.9.6"
   },
   "devDependencies": {
+    "@lukso/hardhat-natspec-docs": "*",
     "@lukso/hardhat-packager-v3": "*",
     "@lukso/hardhat-verify-balance": "*",
     "@nomicfoundation/hardhat-ignition-ethers": "^3.0.0",
