@@ -21,3 +21,15 @@ error LSP4TokenSymbolNotEditable();
  * It can be set only once inside the constructor / initializer when the digital asset contract is being deployed / initialized.
  */
 error LSP4TokenTypeNotEditable();
+
+/**
+ * @dev Reverts when encoding `LSP4Creators[]` if the `creators` array and the
+ * `interfaceIds` array have different lengths.
+ */
+error LSP4CreatorsAndInterfaceIdsLengthMismatch();
+
+/**
+ * @dev Reverts when the number of creators does not fit in the `uint128` LSP2 array length.
+ * The length is not truncated to 16 bytes.
+ */
+error LSP4CreatorsLengthExceedsUint128();

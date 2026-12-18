@@ -3,7 +3,17 @@ pragma solidity ^0.8.4;
 
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
+import {LSP2Utils} from "@lukso/lsp2-contracts/contracts/LSP2Utils.sol";
 import {_KECCAK256_BYTES} from "@lukso/lsp2-contracts/contracts/LSP2Constants.sol";
+
+import {
+    _LSP4_CREATORS_ARRAY_KEY,
+    _LSP4_CREATORS_MAP_KEY_PREFIX
+} from "./LSP4Constants.sol";
+import {
+    LSP4CreatorsAndInterfaceIdsLengthMismatch,
+    LSP4CreatorsLengthExceedsUint128
+} from "./LSP4Errors.sol";
 
 struct Link {
     string title;
@@ -529,5 +539,128 @@ library LSP4Utils {
                 keccak256(bytes(content)),
                 bytes(url)
             );
+    }
+
+    /**
+     * @dev Data key of one `LSP4Creators[]` element.
+     *
+     * `bytes16(keccak256("LSP4Creators[]")) + bytes16(index)`.
+     * The array data key is {_LSP4_CREATORS_ARRAY_KEY}; the caller passes only the index.
+     *
+     * @param index Position of the creator in `LSP4Creators[]`, starting at 0.
+     *
+     * @return The `bytes32` array-element data key at `index`.
+     */
+    function generateLSP4CreatorsElementKey(
+        uint128 index
+    ) internal pure returns (bytes32) {
+        return
+            LSP2Utils.generateArrayElementKeyAtIndex(
+                _LSP4_CREATORS_ARRAY_KEY,
+                index
+            );
+    }
+
+    /**
+     * @dev Data key of `LSP4CreatorsMap:<address>`.
+     *
+     * `bytes10(keccak256("LSP4CreatorsMap")) + bytes2(0) + bytes20(creator)`.
+     * The first 10 bytes are the raw {_LSP4_CREATORS_MAP_KEY_PREFIX}, not
+     * `keccak256` of the creator and not a hash of the array data key.
+     *
+     * @param creator Creator address placed in the last 20 bytes of the key.
+     *
+     * @return The `bytes32` mapping data key for `creator`.
+     */
+    function generateLSP4CreatorsMapKey(
+        address creator
+    ) internal pure returns (bytes32) {
+        return
+            LSP2Utils.generateMappingKey(
+                _LSP4_CREATORS_MAP_KEY_PREFIX,
+                bytes20(creator)
+            );
+    }
+
+    /**
+     * @dev Value stored under `LSP4CreatorsMap:<address>`.
+     *
+     * Packed as `bytes4(interfaceId) + uint128(index)` (20 bytes, no ABI word padding).
+     * `interfaceId` is the creator's ERC165 interface id, or `0xffffffff` for an EOA
+     * or a contract with no ERC165 id. `index` is that creator's position in `LSP4Creators[]`.
+     *
+     * @param interfaceId ERC165 interface id of the creator.
+     * @param index Position of the creator in `LSP4Creators[]`.
+     *
+     * @return The packed `(bytes4,uint128)` map value.
+     */
+    function generateLSP4CreatorsMapValue(
+        bytes4 interfaceId,
+        uint128 index
+    ) internal pure returns (bytes memory) {
+        return abi.encodePacked(interfaceId, index);
+    }
+
+    /**
+     * @dev Generate the ERC725Y data keys and values for a whole `LSP4Creators[]` array
+     * and each creator's `LSP4CreatorsMap:<address>` entry.
+     *
+     * - `[0]` is {_LSP4_CREATORS_ARRAY_KEY}. Its value is the array length as a `uint128` (16 bytes).
+     * - For creator `i`, the next pair is the array element key at index `i`
+     *   (value: the creator address, 20 bytes) and the mapping key for that address
+     *   (value: `bytes4(interfaceId) + uint128(i)`).
+     *
+     * Indexes are the positions in `creators`, starting at 0. This does not read contract
+     * storage, so it encodes the whole array rather than an append.
+     *
+     * @custom:warning Duplicate addresses are kept. They share one mapping key, so if every
+     * returned pair is written, the last duplicate's map value is the one that remains.
+     *
+     * @param creators Creator addresses, in array order.
+     * @param interfaceIds ERC165 interface id of each creator, or `0xffffffff` when the creator
+     * is an EOA or has no ERC165 interface. Must have the same length as `creators`.
+     *
+     * @return dataKeys The array length key, then each element key and mapping key.
+     * @return dataValues The values aligned with `dataKeys`.
+     */
+    function generateLSP4CreatorsArrayAndMap(
+        address[] memory creators,
+        bytes4[] memory interfaceIds
+    )
+        internal
+        pure
+        returns (bytes32[] memory dataKeys, bytes[] memory dataValues)
+    {
+        if (creators.length != interfaceIds.length) {
+            revert LSP4CreatorsAndInterfaceIdsLengthMismatch();
+        }
+        if (creators.length > type(uint128).max) {
+            revert LSP4CreatorsLengthExceedsUint128();
+        }
+
+        uint128 arrayLength = uint128(creators.length);
+        dataKeys = new bytes32[](1 + creators.length * 2);
+        dataValues = new bytes[](dataKeys.length);
+
+        dataKeys[0] = _LSP4_CREATORS_ARRAY_KEY;
+        dataValues[0] = LSP2Utils.generateArrayLengthValue(arrayLength);
+
+        for (uint256 index; index < creators.length; ++index) {
+            uint128 creatorIndex = uint128(index);
+            uint256 elementSlot = 1 + index * 2;
+
+            dataKeys[elementSlot] = generateLSP4CreatorsElementKey(
+                creatorIndex
+            );
+            dataValues[elementSlot] = abi.encodePacked(creators[index]);
+
+            dataKeys[elementSlot + 1] = generateLSP4CreatorsMapKey(
+                creators[index]
+            );
+            dataValues[elementSlot + 1] = generateLSP4CreatorsMapValue(
+                interfaceIds[index],
+                creatorIndex
+            );
+        }
     }
 }
