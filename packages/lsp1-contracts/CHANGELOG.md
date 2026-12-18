@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.4](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp1-contracts-v0.16.3...lsp1-contracts-v0.16.4) (2026-12-18)
+
+
+### Bug Fixes
+
+* **lsp7,lsp8:** forward a fixed gas amount when notifying the holder on `revoke` ([#1172](https://github.com/lukso-network/lsp-smart-contracts/issues/1172)) ([16e8e19](https://github.com/lukso-network/lsp-smart-contracts/commit/16e8e19b3c493289b6606d4a312f558406ec806e))
+* remove `truffle-hdwallet` from dependency tree, cleanup and upgrade dependencies ([#1165](https://github.com/lukso-network/lsp-smart-contracts/issues/1165)) ([cf36bce](https://github.com/lukso-network/lsp-smart-contracts/commit/cf36bce37f4eb9b9dfcfdaf4b3803a9ef7845b21))
+
 ## [0.16.3](https://github.com/lukso-network/lsp-smart-contracts/compare/lsp1-contracts-v0.16.2...lsp1-contracts-v0.16.3) (2026-05-25)
 
 
