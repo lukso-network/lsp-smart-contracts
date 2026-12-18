@@ -22,7 +22,7 @@ import {
     _LSP4_CREATORS_ARRAY_KEY,
     _LSP4_CREATORS_MAP_KEY_PREFIX
 } from "../contracts/LSP4Constants.sol";
-import {LSP4CreatorsInterfaceIdsLengthMismatch} from "../contracts/LSP4Errors.sol";
+import {LSP4CreatorsAndInterfaceIdsLengthMismatch} from "../contracts/LSP4Errors.sol";
 
 // Solidity 0.8.13 file-level binding. `global` is not available: it only applies
 // to a user-defined value type, in the file that defines that type.
@@ -595,12 +595,12 @@ contract LSP4CreatorsEncodingTest is Test {
         bytes4[] memory twoInterfaces = new bytes4[](2);
         oneCreator[0] = _CREATOR_A;
 
-        vm.expectRevert(LSP4CreatorsInterfaceIdsLengthMismatch.selector);
+        vm.expectRevert(LSP4CreatorsAndInterfaceIdsLengthMismatch.selector);
         oneCreator.generateLSP4CreatorsArrayAndMap(twoInterfaces);
 
         address[] memory twoCreators = new address[](2);
         bytes4[] memory noInterfaces = new bytes4[](0);
-        vm.expectRevert(LSP4CreatorsInterfaceIdsLengthMismatch.selector);
+        vm.expectRevert(LSP4CreatorsAndInterfaceIdsLengthMismatch.selector);
         twoCreators.generateLSP4CreatorsArrayAndMap(noInterfaces);
     }
 

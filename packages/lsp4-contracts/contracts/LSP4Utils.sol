@@ -11,7 +11,7 @@ import {
     _LSP4_CREATORS_MAP_KEY_PREFIX
 } from "./LSP4Constants.sol";
 import {
-    LSP4CreatorsInterfaceIdsLengthMismatch,
+    LSP4CreatorsAndInterfaceIdsLengthMismatch,
     LSP4CreatorsLengthExceedsUint128
 } from "./LSP4Errors.sol";
 
@@ -632,7 +632,7 @@ library LSP4Utils {
         returns (bytes32[] memory dataKeys, bytes[] memory dataValues)
     {
         if (creators.length != interfaceIds.length) {
-            revert LSP4CreatorsInterfaceIdsLengthMismatch();
+            revert LSP4CreatorsAndInterfaceIdsLengthMismatch();
         }
         if (creators.length > type(uint128).max) {
             revert LSP4CreatorsLengthExceedsUint128();

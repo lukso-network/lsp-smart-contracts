@@ -5,7 +5,7 @@ import "forge-std/Test.sol";
 
 import {BytesLib} from "solidity-bytes-utils/contracts/BytesLib.sol";
 
-import "../contracts/LSP2Utils.sol";
+import {LSP2Utils} from "../contracts/LSP2Utils.sol";
 
 // Solidity 0.8.13 file-level `using { ... } for Type` (not `global`: that keyword
 // only applies to a user-defined value type in the file that defines it).

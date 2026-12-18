@@ -23,9 +23,10 @@ error LSP4TokenSymbolNotEditable();
 error LSP4TokenTypeNotEditable();
 
 /**
- * @dev Reverts when encoding `LSP4Creators[]` if `creators` and `interfaceIds` have different lengths.
+ * @dev Reverts when encoding `LSP4Creators[]` if the `creators` array and the
+ * `interfaceIds` array have different lengths.
  */
-error LSP4CreatorsInterfaceIdsLengthMismatch();
+error LSP4CreatorsAndInterfaceIdsLengthMismatch();
 
 /**
  * @dev Reverts when the number of creators does not fit in the `uint128` LSP2 array length.
